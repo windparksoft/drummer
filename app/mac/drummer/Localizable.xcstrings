@@ -1,0 +1,5407 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "–" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
+          }
+        }
+      }
+    },
+    "„%@“ exportieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export “%@”…"
+          }
+        }
+      }
+    },
+    "„%@“ gibt es beim %@ nicht; gewählt ist %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "„%1$@“ gibt es beim %2$@ nicht; gewählt ist %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %2$@ has no “%1$@”; %3$@ is chosen instead."
+          }
+        }
+      }
+    },
+    "„%@“ ist kein lesbares PDF." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is not a readable PDF."
+          }
+        }
+      }
+    },
+    "„%@“ ist keine Vorlagendatei von drummer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is not an drummer preset file."
+          }
+        }
+      }
+    },
+    "„%@“ ist verschlüsselt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is encrypted."
+          }
+        }
+      }
+    },
+    "„%@“ löschen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”…"
+          }
+        }
+      }
+    },
+    "„%@“ löschen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”?"
+          }
+        }
+      }
+    },
+    "„%@“ mit den jetzigen Einstellungen überschreiben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace “%@” with Current Settings"
+          }
+        }
+      }
+    },
+    "„%@“ umbenennen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename “%@”…"
+          }
+        }
+      }
+    },
+    "%@ · am USB" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · on USB"
+          }
+        }
+      }
+    },
+    "%@ · kein Riso" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · no Riso"
+          }
+        }
+      }
+    },
+    "%@ · nicht erkannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · not recognized"
+          }
+        }
+      }
+    },
+    "%@ (erkannt am USB)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (detected on USB)"
+          }
+        }
+      }
+    },
+    "%@ (von Hand gewählt)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (chosen by hand)"
+          }
+        }
+      }
+    },
+    "%@ (Vorgabe)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (default)"
+          }
+        }
+      }
+    },
+    "%@ (zuletzt angeschlossen)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (last connected)"
+          }
+        }
+      }
+    },
+    "%@ %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %%"
+          }
+        }
+      }
+    },
+    "%@ × %@ mm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ × %@ mm"
+          }
+        }
+      }
+    },
+    "%@ gibt es beim %@ nur hoch. Querformatige Seiten dreht „Auto“ um 90° gegen den Uhrzeigersinn." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %2$@ has %1$@ in portrait only. “Auto” turns landscape pages 90° counterclockwise."
+          }
+        }
+      }
+    },
+    "%@ gibt es beim %@ nur quer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %2$@ has %1$@ in landscape only."
+          }
+        }
+      }
+    },
+    "%@ in %@ s. " : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in %@ s. "
+          }
+        }
+      }
+    },
+    "%@ mm links" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mm left"
+          }
+        }
+      }
+    },
+    "%@ mm oben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mm up"
+          }
+        }
+      }
+    },
+    "%@ mm rechts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mm right"
+          }
+        }
+      }
+    },
+    "%@ mm unten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mm down"
+          }
+        }
+      }
+    },
+    "%@ quer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ landscape"
+          }
+        }
+      }
+    },
+    "%@, %lld px" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld px"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld px"
+          }
+        }
+      }
+    },
+    "%@, bei %@ von %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, at %@ of %@."
+          }
+        }
+      }
+    },
+    "%@, geändert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, changed"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
+    },
+    "%lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld %%"
+          }
+        }
+      }
+    },
+    "%lld × %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld × %lld"
+          }
+        }
+      }
+    },
+    "%lld × %lld Nutzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld × %lld up"
+          }
+        }
+      }
+    },
+    "%lld Blatt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sheets"
+          }
+        }
+      }
+    },
+    "%lld Blatt drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print %lld Sheets"
+          }
+        }
+      }
+    },
+    "%lld lpi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld lpi"
+          }
+        }
+      }
+    },
+    "%lld Master" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld masters"
+          }
+        }
+      }
+    },
+    "%lld Seiten drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print %lld Pages"
+          }
+        }
+      }
+    },
+    "%lld Stück" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pieces"
+          }
+        }
+      }
+    },
+    "%lld von %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld"
+          }
+        }
+      }
+    },
+    "%lld von %lld auf %lld Blatt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld auf %3$lld Blatt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld on %3$lld sheets"
+          }
+        }
+      }
+    },
+    "%lld von %lld drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print %lld of %lld"
+          }
+        }
+      }
+    },
+    "%lld µm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld µm"
+          }
+        }
+      }
+    },
+    "%lld-fach" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld×"
+          }
+        }
+      }
+    },
+    "%lld°" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld°"
+          }
+        }
+      }
+    },
+    "1 – am hellsten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 – lightest"
+          }
+        }
+      }
+    },
+    "1 – am langsamsten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 – slowest"
+          }
+        }
+      }
+    },
+    "1 Blatt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 sheet"
+          }
+        }
+      }
+    },
+    "1 Blatt drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print 1 Sheet"
+          }
+        }
+      }
+    },
+    "1 Master" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 master"
+          }
+        }
+      }
+    },
+    "1 min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 min"
+          }
+        }
+      }
+    },
+    "1 px ist ein Gerätepixel; ab 2 px quadratische Körner, gröber und ruhiger" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 px is one device pixel; from 2 px square grains, coarser and calmer"
+          }
+        }
+      }
+    },
+    "1 Seite drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print 1 Page"
+          }
+        }
+      }
+    },
+    "2" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2"
+          }
+        }
+      }
+    },
+    "2 Master erstellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make 2 masters"
+          }
+        }
+      }
+    },
+    "2 min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 min"
+          }
+        }
+      }
+    },
+    "2 nebeneinander" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 side by side"
+          }
+        }
+      }
+    },
+    "2 übereinander" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 stacked"
+          }
+        }
+      }
+    },
+    "3" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3"
+          }
+        }
+      }
+    },
+    "4" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4"
+          }
+        }
+      }
+    },
+    "5 – am dunkelsten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 – darkest"
+          }
+        }
+      }
+    },
+    "5 – am schnellsten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 – fastest"
+          }
+        }
+      }
+    },
+    "5 min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 min"
+          }
+        }
+      }
+    },
+    "30 s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 s"
+          }
+        }
+      }
+    },
+    "90° gegen den Uhrzeigersinn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90° counterclockwise"
+          }
+        }
+      }
+    },
+    "90° im Uhrzeigersinn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90° clockwise"
+          }
+        }
+      }
+    },
+    "100 %" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100%"
+          }
+        }
+      }
+    },
+    "100 % (Echtgröße)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100% (actual size)"
+          }
+        }
+      }
+    },
+    "180°" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "180°"
+          }
+        }
+      }
+    },
+    "Abbrechen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Abgebrochen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelled"
+          }
+        }
+      }
+    },
+    "Ablauf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-process"
+          }
+        }
+      }
+    },
+    "Abstand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gap"
+          }
+        }
+      }
+    },
+    "Adaptives FS 3×3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptive FS 3×3"
+          }
+        }
+      }
+    },
+    "Akzentfarbe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accent colour"
+          }
+        }
+      }
+    },
+    "Algorithmus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algorithm"
+          }
+        }
+      }
+    },
+    "Alle abhaken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uncheck all"
+          }
+        }
+      }
+    },
+    "Alle anhaken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check all"
+          }
+        }
+      }
+    },
+    "Alle eigenen Vorlagen exportieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export all your presets"
+          }
+        }
+      }
+    },
+    "Alle exportieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export All…"
+          }
+        }
+      }
+    },
+    "Alle Vorlagen exportieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export All Presets…"
+          }
+        }
+      }
+    },
+    "Allgemein" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        }
+      }
+    },
+    "Am USB: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On USB: %@"
+          }
+        }
+      }
+    },
+    "An den Riso gesendet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent to the Riso"
+          }
+        }
+      }
+    },
+    "Anordnung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout"
+          }
+        }
+      }
+    },
+    "Anteil der eingefärbten Punkte am Bildbereich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share of inked dots in the image area"
+          }
+        }
+      }
+    },
+    "Atkinson" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atkinson"
+          }
+        }
+      }
+    },
+    "Auf „%@“ zurücksetzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset to “%@”"
+          }
+        }
+      }
+    },
+    "Auf Blatt %lld, Trommel %lld (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Auf Blatt %1$lld, Trommel %2$lld (%3$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On sheet %1$lld, drum %2$lld (%3$@)"
+          }
+        }
+      }
+    },
+    "Auf diesem Blatt bleibt Trommel 2 leer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum 2 stays empty on this sheet."
+          }
+        }
+      }
+    },
+    "Auf Trommel %lld: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Auf Trommel %1$lld: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On drum %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "aufgeklappt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "expanded"
+          }
+        }
+      }
+    },
+    "Ausführlich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbose"
+          }
+        }
+      }
+    },
+    "Ausführlich protokolliert jeden gesendeten Block. Der aufgehobene Auftrag kann einem Fehlerbericht beigelegt werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbose logging records every block sent. The kept job can be added to an error report."
+          }
+        }
+      }
+    },
+    "Auto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
+    "Autodruck aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-process off"
+          }
+        }
+      }
+    },
+    "Autodruck ist aus: am Gerät weiter bedienen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-process is off: continue on the machine."
+          }
+        }
+      }
+    },
+    "Automatisch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        }
+      }
+    },
+    "Bei %@ von %@. Am Riso den angefangenen Auftrag abbrechen (Stopp, dann Zurücksetzen)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At %@ of %@. Cancel the partial job on the Riso (Stop, then Reset)."
+          }
+        }
+      }
+    },
+    "Bei %@ von %@. Kabel prüfen, Riso aus- und einschalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At %@ of %@. Check the cable, switch the Riso off and on again."
+          }
+        }
+      }
+    },
+    "Bei %@ von %@. Riso aus- und einschalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At %@ of %@. Switch the Riso off and on again."
+          }
+        }
+      }
+    },
+    "Bei Blauem Rauschen ohne Wirkung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No effect with Blue Noise"
+          }
+        }
+      }
+    },
+    "Bei der Kurve „Linie“ fest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed with the “Line” curve"
+          }
+        }
+      }
+    },
+    "Beim freien Maß ergibt sich die Lage aus Breite und Länge." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With a custom size, the orientation follows from width and length."
+          }
+        }
+      }
+    },
+    "Benutzerdefiniert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        }
+      }
+    },
+    "Benutzerdefiniert (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom (%@)"
+          }
+        }
+      }
+    },
+    "Bereits gesendet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already sent"
+          }
+        }
+      }
+    },
+    "Bis 255 Tonstufen, Verläufe ohne Treppen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to 255 tone steps, gradients without banding."
+          }
+        }
+      }
+    },
+    "Blatt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet"
+          }
+        }
+      }
+    },
+    "Blatt %lld · Trommel %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Blatt %1$lld · Trommel %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet %1$lld · Drum %2$lld"
+          }
+        }
+      }
+    },
+    "Blatt %lld (Seite %@) · %@ · Deckung %@ %% und %@ %%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Blatt %1$lld (Seite %2$@) · %3$@ · Deckung %4$@ %% und %5$@ %%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet %1$lld (page %2$@) · %3$@ · Coverage %4$@ %% and %5$@ %%"
+          }
+        }
+      }
+    },
+    "Blatt %lld, Trommel %lld (Seite %lld) · %@ · Deckung %@ %%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Blatt %1$lld, Trommel %2$lld (Seite %3$lld) · %4$@ · Deckung %5$@ %%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet %1$lld, drum %2$lld (page %3$lld) · %4$@ · Coverage %5$@ %%"
+          }
+        }
+      }
+    },
+    "Blatt %lld: Anteil der eingefärbten Punkte am Bildbereich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet %lld: share of inked dots in the image area"
+          }
+        }
+      }
+    },
+    "Blatt Papier" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheets of paper"
+          }
+        }
+      }
+    },
+    "Blaues Rauschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue Noise"
+          }
+        }
+      }
+    },
+    "Breite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width"
+          }
+        }
+      }
+    },
+    "Charakter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Character"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        }
+      }
+    },
+    "Dank an" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks to"
+          }
+        }
+      }
+    },
+    "Darstellung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        }
+      }
+    },
+    "Das Protokoll enthält den Benutzernamen dieses Macs, aber keine Dateinamen. Ein aufgehobener Auftrag enthält beides, denn beides geht an den Riso. Vor dem Weitergeben ansehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The log contains the user name of this Mac but no file names. A kept job contains both, as both are sent to the Riso. Look it over before passing it on."
+          }
+        }
+      }
+    },
+    "Datei: %@ (höchstens 5 MB, dazu eine Vorgängerdatei)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File: %@ (at most 5 MB, plus one previous file)"
+          }
+        }
+      }
+    },
+    "Deckung %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coverage %@"
+          }
+        }
+      }
+    },
+    "Deckung %@ und %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Deckung %1$@ und %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coverage %1$@ and %2$@"
+          }
+        }
+      }
+    },
+    "Deckung dieser Seite" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coverage of this page"
+          }
+        }
+      }
+    },
+    "Deckung im Mittel" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average coverage"
+          }
+        }
+      }
+    },
+    "Deckung Trommel %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coverage drum %lld"
+          }
+        }
+      }
+    },
+    "Der Datenstrom ist leer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The data stream is empty."
+          }
+        }
+      }
+    },
+    "Der Kern hat abgebrochen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rendering core stopped."
+          }
+        }
+      }
+    },
+    "Der Riso bietet keinen Druckkanal an" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso offers no print channel"
+          }
+        }
+      }
+    },
+    "Der Riso dreht beim Druck; die Vorschau bleibt aufrecht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso rotates while printing; the preview stays upright."
+          }
+        }
+      }
+    },
+    "Der Riso druckt jetzt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso is printing now."
+          }
+        }
+      }
+    },
+    "Der Riso hat den Druckkanal gesperrt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso has stalled the print channel"
+          }
+        }
+      }
+    },
+    "Der Riso hat nichts mehr angenommen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso stopped accepting data"
+          }
+        }
+      }
+    },
+    "Der Riso ist belegt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso is busy"
+          }
+        }
+      }
+    },
+    "Der Riso ist vom USB verschwunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso disappeared from USB"
+          }
+        }
+      }
+    },
+    "Der Riso lässt sich nicht öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot open the Riso"
+          }
+        }
+      }
+    },
+    "Der Riso macht den Master und wartet dann: am Gerät Start drücken." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso makes the master and then waits: press Start on the machine."
+          }
+        }
+      }
+    },
+    "Der Riso nimmt gerade nichts an. Druckt er noch? Es wird bis zu %lld s gewartet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso is not accepting data right now. Is it still printing? Waiting up to %lld s."
+          }
+        }
+      }
+    },
+    "Der Riso wartet vor dem Mastern: am Gerät Start drücken." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso waits before master-making: press Start on the machine."
+          }
+        }
+      }
+    },
+    "Details" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
+          }
+        }
+      }
+    },
+    "Dichte %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "density %lld"
+          }
+        }
+      }
+    },
+    "Dichte Trommel 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Density drum 1"
+          }
+        }
+      }
+    },
+    "Dichte Trommel 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Density drum 2"
+          }
+        }
+      }
+    },
+    "Dichte Trommel 2: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Density drum 2: %lld"
+          }
+        }
+      }
+    },
+    "Die .zip ließ sich nicht anlegen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The .zip could not be created: %@"
+          }
+        }
+      }
+    },
+    "Die Datei enthält keine Vorlagen von drummer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file contains no drummer presets."
+          }
+        }
+      }
+    },
+    "Die Kennung „%@“ passt zu keinem Gerät, das drummer kennt. Es wurde nichts gesendet. Bitte oben unter „Gerät“ das Gerät wählen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ID “%@” matches no device drummer knows. Nothing was sent. Please choose the device under “Device” at the top."
+          }
+        }
+      }
+    },
+    "Die kleine Sierra: drei Nachbarn." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The small Sierra: three neighbours."
+          }
+        }
+      }
+    },
+    "Die Punkte sind kleine, zufällig gedrehte Gesichter." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dots are tiny, randomly rotated faces."
+          }
+        }
+      }
+    },
+    "Die Schnittmarken liegen teils außerhalb des Druckbereichs." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The crop marks lie partly outside the printable area."
+          }
+        }
+      }
+    },
+    "Die Seite ist größer als jedes Format des Riso. Bitte ein Format wählen, dann wird eingepasst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The page is larger than any Riso paper size. Choose a paper size and the page will be scaled to fit."
+          }
+        }
+      }
+    },
+    "Die Testseite passt nicht auf %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The test page does not fit on %@."
+          }
+        }
+      }
+    },
+    "Die Vorlage ist dann weg. Wer sie weitergeben will, exportiert sie vorher." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The preset will be gone. To pass it on, export it first."
+          }
+        }
+      }
+    },
+    "Drehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotate"
+          }
+        }
+      }
+    },
+    "Dreht die Seite um 90° und tauscht Spalten und Reihen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotates the page 90° and swaps columns and rows"
+          }
+        }
+      }
+    },
+    "Druckdichte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print density"
+          }
+        }
+      }
+    },
+    "Drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print"
+          }
+        }
+      }
+    },
+    "Drucken (ohne Kopien)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print (without copies)"
+          }
+        }
+      }
+    },
+    "Drucken auf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print on"
+          }
+        }
+      }
+    },
+    "Drucken ging nicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Printing failed"
+          }
+        }
+      }
+    },
+    "Druckt alle Raster und Körnungen auf DIN A3 mit den aktuellen Druckeinstellungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prints every halftone and grain on A3 using the current print settings."
+          }
+        }
+      }
+    },
+    "drummer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drummer"
+          }
+        }
+      }
+    },
+    "drummer Fehlerbericht %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drummer Error Report %@"
+          }
+        }
+      }
+    },
+    "drummer immer im erweiterten Modus starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always start drummer in Advanced Mode"
+          }
+        }
+      }
+    },
+    "drummer-Vorlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drummer Presets"
+          }
+        }
+      }
+    },
+    "Dunkel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark"
+          }
+        }
+      }
+    },
+    "Echtgröße zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show actual size"
+          }
+        }
+      }
+    },
+    "Eigene Einstellung, keine der vier Vorlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own setting, none of the four presets"
+          }
+        }
+      }
+    },
+    "Eigene Vorlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Presets"
+          }
+        }
+      }
+    },
+    "Eigene Vorlagen wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose one of your presets"
+          }
+        }
+      }
+    },
+    "Eigene Vorlagen wählen, importieren, exportieren, ändern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose, import, export or change your presets"
+          }
+        }
+      }
+    },
+    "Eigene Vorlagen zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show my presets"
+          }
+        }
+      }
+    },
+    "Eigener Wert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        }
+      }
+    },
+    "Ein anderer Riso ist angeschlossen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A different Riso is connected"
+          }
+        }
+      }
+    },
+    "Ein anderes Programm hält ihn fest, meist eine CUPS-Warteschlange für den Riso. Dort die Aufträge löschen und die Warteschlange anhalten (Terminal: lpstat -p zeigt ihren Namen, etwa %@; dann cancel -a %@ und cupsdisable %@). Hält er danach noch fest: Riso aus- und einschalten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ein anderes Programm hält ihn fest, meist eine CUPS-Warteschlange für den Riso. Dort die Aufträge löschen und die Warteschlange anhalten (Terminal: lpstat -p zeigt ihren Namen, etwa %1$@; dann cancel -a %2$@ und cupsdisable %3$@). Hält er danach noch fest: Riso aus- und einschalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another program is holding it, usually a CUPS queue for the Riso. Delete the jobs there and pause the queue (Terminal: lpstat -p shows its name, e.g. %1$@; then cancel -a %2$@ and cupsdisable %3$@). If it is still held after that: switch the Riso off and on."
+          }
+        }
+      }
+    },
+    "Ein Master je Seite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One master per page"
+          }
+        }
+      }
+    },
+    "Ein Punkt je Rasterzelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One dot per screen cell"
+          }
+        }
+      }
+    },
+    "Ein Punkt je Rasterzelle, wächst mit dem Tonwert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One dot per cell, growing with the tone."
+          }
+        }
+      }
+    },
+    "Eine feste Maske verteilt die Körner möglichst gleichmäßig." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fixed mask spreads the grains as evenly as possible."
+          }
+        }
+      }
+    },
+    "Einmal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once"
+          }
+        }
+      }
+    },
+    "Einpassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scale to fit"
+          }
+        }
+      }
+    },
+    "Einstellungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Einstellungen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings…"
+          }
+        }
+      }
+    },
+    "Einstellungen als Vorlage sichern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Settings as Preset"
+          }
+        }
+      }
+    },
+    "Einzugsrichtung: diese Kante läuft zuerst ein" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feed direction: this edge feeds first"
+          }
+        }
+      }
+    },
+    "Entlang einer Kurve, ohne Richtung, leicht wolkig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Along a curve, no direction, slightly cloudy"
+          }
+        }
+      }
+    },
+    "Entwicklung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Development"
+          }
+        }
+      }
+    },
+    "Er hat %@ von %@ angenommen und hat jetzt einen angefangenen Auftrag. Am Riso abbrechen (Stopp, dann Zurücksetzen); hilft das nicht, aus- und einschalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It accepted %@ of %@ and now holds a partial job. Cancel it on the Riso (Stop, then Reset); if that does not help, switch it off and on again."
+          }
+        }
+      }
+    },
+    "Er hat gar nichts angenommen, ein Auftrag ist also nicht angefangen. Druckt er gerade noch? Dann danach neu drucken. Sonst den Riso aus- und einschalten und neu drucken." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It accepted nothing, so no job has started. Is it still printing? Then print again afterwards. Otherwise switch the Riso off and on and print again."
+          }
+        }
+      }
+    },
+    "Erscheinungsbild" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theme"
+          }
+        }
+      }
+    },
+    "Erweitert druckt mehrere Seiten in einem Auftrag, mit Kopien, Druckdichte, Tempo und Ablauf. Dazu kommen Lage, Drehen und Position des Blatts, das Smiley-Raster und der Verbrauch über dem Druckknopf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced prints several pages in one job, with copies, print density, print speed and auto-process. It adds orientation, rotation and position of the sheet, the Smiley screen and the consumption line above the print button."
+          }
+        }
+      }
+    },
+    "Erweiterter Modus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced Mode"
+          }
+        }
+      }
+    },
+    "Erweiterter Modus (⌘+)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced Mode (⌘+)"
+          }
+        }
+      }
+    },
+    "Es ist nichts beim Riso angekommen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing reached the Riso."
+          }
+        }
+      }
+    },
+    "Es wurde nichts an den Riso gesendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing was sent to the Riso."
+          }
+        }
+      }
+    },
+    "Experimentell" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental"
+          }
+        }
+      }
+    },
+    "Exportieren …" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export…"
+          }
+        }
+      }
+    },
+    "Farbcode %lld, Farbwert %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colour code %1$lld, colour value %2$@"
+          }
+        }
+      }
+    },
+    "Farbcodes: Trommel 1 %lld, Trommel 2 %lld. Ändern unter „Drucken“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colour codes: drum 1 %1$lld, drum 2 %2$lld. Change under “Print”."
+          }
+        }
+      }
+    },
+    "Farbzulauf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink spread"
+          }
+        }
+      }
+    },
+    "Fast alles, Fotos wie Text." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almost everything, photos as well as text."
+          }
+        }
+      }
+    },
+    "Fehler beim Senden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error while sending"
+          }
+        }
+      }
+    },
+    "Fehlerbericht sichern …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Error Report…"
+          }
+        }
+      }
+    },
+    "Fehlerdiffusion, Floyd-Steinberg 1 px" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error diffusion, Floyd-Steinberg 1 px"
+          }
+        }
+      }
+    },
+    "Fein und scharf, der Standard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine and sharp, the default"
+          }
+        }
+      }
+    },
+    "Fein und scharf, manchmal leichte Streifen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine and sharp, sometimes slight streaks."
+          }
+        }
+      }
+    },
+    "Fein und scharf; im Hellen leichte Würmer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine and sharp; slight worms in light areas."
+          }
+        }
+      }
+    },
+    "Fenster und Protokolldateien leeren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear the window and log files"
+          }
+        }
+      }
+    },
+    "festgestellt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pinned"
+          }
+        }
+      }
+    },
+    "Flächen ruhig, ohne Rasterpunkte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calm areas, no halftone dots"
+          }
+        }
+      }
+    },
+    "Flächen wie Floyd-Steinberg, Kanten klarer, leichter Saum." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Areas like Floyd-Steinberg, crisper edges, slight halo."
+          }
+        }
+      }
+    },
+    "Flächen, Verläufe, Zweifarbdruck." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Areas, gradients, two-colour printing."
+          }
+        }
+      }
+    },
+    "Flächig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solid"
+          }
+        }
+      }
+    },
+    "Floyd-Steinberg" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Floyd-Steinberg"
+          }
+        }
+      }
+    },
+    "Floyd-Steinberg (Standard)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Floyd-Steinberg (default)"
+          }
+        }
+      }
+    },
+    "Floyd-Steinberg, das an Kanten nachschärft." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Floyd-Steinberg that sharpens at edges."
+          }
+        }
+      }
+    },
+    "Folgt einer Hilbert-Kurve und merkt sich 16 Fehler." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follows a Hilbert curve and remembers 16 errors."
+          }
+        }
+      }
+    },
+    "For when you are having a good day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For when you are having a good day."
+          }
+        }
+      }
+    },
+    "Formate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sizes"
+          }
+        }
+      }
+    },
+    "Foto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      }
+    },
+    "Foto gekörnt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo grainy"
+          }
+        }
+      }
+    },
+    "Foto gerastert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo screened"
+          }
+        }
+      }
+    },
+    "Fotos mit hellen Lichtern und dunklen Schatten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos with bright highlights and deep shadows."
+          }
+        }
+      }
+    },
+    "Fotos mit Schrift, Zeichnungen, Bildschirmfotos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos with type, drawings, screenshots."
+          }
+        }
+      }
+    },
+    "Fotos mit viel Hellem: Haut, Himmel, Nebel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos with lots of light areas: skin, sky, fog."
+          }
+        }
+      }
+    },
+    "Fotos und Flächen klassisch, Zweifarbdruck." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classic photos and areas, two-colour printing."
+          }
+        }
+      }
+    },
+    "Fotos, wenn Floyd-Steinberg zu unruhig ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos, when Floyd-Steinberg is too busy."
+          }
+        }
+      }
+    },
+    "Fun Fun Fun!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fun Fun Fun!"
+          }
+        }
+      }
+    },
+    "Für den Zweifarbendruck am MZ. Je Trommel schwarz-weiß zeigt die Punkte eines Masters, übereinander beide Auszüge in den Ink-Farben (angenähert)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For two-colour printing on the MZ. Black and white per drum shows the dots of one master; overlaid shows both separations in the ink colours (approximate)."
+          }
+        }
+      }
+    },
+    "Ganzes Blatt zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show whole sheet"
+          }
+        }
+      }
+    },
+    "Ganzes Protokoll kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy the entire log"
+          }
+        }
+      }
+    },
+    "Gedreht passt es 1:1 auf %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotated, it fits 1:1 on %@"
+          }
+        }
+      }
+    },
+    "Gedruckte Seiten wieder normal zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Printed Pages Normally"
+          }
+        }
+      }
+    },
+    "Gekörnt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grain"
+          }
+        }
+      }
+    },
+    "Gerastert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen"
+          }
+        }
+      }
+    },
+    "Gerät" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device"
+          }
+        }
+      }
+    },
+    "Gerät für Vorschau, Papierformate und Druck. Automatisch folgt dem Riso am USB." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device for preview, paper sizes and printing. Automatic follows the Riso on USB."
+          }
+        }
+      }
+    },
+    "Gerät nicht erkannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device not recognized"
+          }
+        }
+      }
+    },
+    "Gerät nicht erkannt, bitte oben unter „Gerät“ wählen. Bis dahin zeigt die Vorschau den %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device not recognized, please choose it under “Device” at the top. Until then the preview shows the %@."
+          }
+        }
+      }
+    },
+    "Gerät nicht erkannt, bitte wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device not recognized, please choose"
+          }
+        }
+      }
+    },
+    "Gerät nicht erkannt, Vorschau mit %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device not recognized, preview with %@"
+          }
+        }
+      }
+    },
+    "Gerät: %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device: %@"
+          }
+        }
+      }
+    },
+    "Gerät: %@ (automatisch)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device: %@ (automatic)"
+          }
+        }
+      }
+    },
+    "Gerechnet war der Auftrag für den %@, am USB meldet sich ein %@. Es wurde nichts gesendet. Die App stellt sich jetzt darauf ein; bitte die Vorschau ansehen und noch einmal drucken." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Gerechnet war der Auftrag für den %1$@, am USB meldet sich ein %2$@. Es wurde nichts gesendet. Die App stellt sich jetzt darauf ein; bitte die Vorschau ansehen und noch einmal drucken."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The job was prepared for the %1$@, but a %2$@ reports itself on USB. Nothing was sent. The app is switching to it now; please check the preview and print again."
+          }
+        }
+      }
+    },
+    "gesendet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sent"
+          }
+        }
+      }
+    },
+    "Gesendete ausgrauen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dim Sent Pages"
+          }
+        }
+      }
+    },
+    "Gibt den Fehler jedes Punkts an vier Nachbarn weiter." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passes each dot's error on to four neighbours."
+          }
+        }
+      }
+    },
+    "Gibt nur drei Viertel des Fehlers weiter." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passes on only three quarters of the error."
+          }
+        }
+      }
+    },
+    "Gilt nach einem Neustart von drummer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takes effect after restarting drummer."
+          }
+        }
+      }
+    },
+    "GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub"
+          }
+        }
+      }
+    },
+    "Gleichmäßig gestreut, ohne Würmer und Muster" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evenly scattered, no worms or patterns"
+          }
+        }
+      }
+    },
+    "Grafik, kontrastreiche Motive, früher Mac-Look." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graphics, high-contrast motifs, early Mac look."
+          }
+        }
+      }
+    },
+    "Grobes Korn (2–4 px), Fotos mit Details." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coarse grain (2–4 px), photos with detail."
+          }
+        }
+      }
+    },
+    "Größe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
+          }
+        }
+      }
+    },
+    "Größe der Gesichter; am besten erkennbar bei „Groß“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size of the faces; most recognizable at “Large”"
+          }
+        }
+      }
+    },
+    "Groß (12,5 lpi)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Large (12.5 lpi)"
+          }
+        }
+      }
+    },
+    "Grün" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green"
+          }
+        }
+      }
+    },
+    "Gut für" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good for"
+          }
+        }
+      }
+    },
+    "Hart und offen: Lichter weiß, Tiefen schwarz." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard and open: highlights white, shadows black."
+          }
+        }
+      }
+    },
+    "Hell" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
+          }
+        }
+      }
+    },
+    "Hoch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portrait"
+          }
+        }
+      }
+    },
+    "Hoch: kurze Kante voraus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portrait: short edge first"
+          }
+        }
+      }
+    },
+    "Im Finder zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder"
+          }
+        }
+      }
+    },
+    "Im Mittel Trommel %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average drum %lld"
+          }
+        }
+      }
+    },
+    "Im Mittel Trommel %lld: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Im Mittel Trommel %1$lld: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average drum %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Im Mittel Trommel %lld: wird gerechnet (%lld von %lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Im Mittel Trommel %1$lld: wird gerechnet (%2$lld von %3$lld)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average drum %1$lld: calculating (%2$lld of %3$lld)"
+          }
+        }
+      }
+    },
+    "Im Mittel: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average: %@"
+          }
+        }
+      }
+    },
+    "Im Mittel: wird gerechnet (%lld von %lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Im Mittel: wird gerechnet (%1$lld von %2$lld)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average: calculating (%1$lld of %2$lld)"
+          }
+        }
+      }
+    },
+    "Importieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import…"
+          }
+        }
+      }
+    },
+    "Ink in der Trommel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink in the drum"
+          }
+        }
+      }
+    },
+    "Ink in Trommel 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink in drum 1"
+          }
+        }
+      }
+    },
+    "Ink in Trommel 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink in drum 2"
+          }
+        }
+      }
+    },
+    "Inks" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inks"
+          }
+        }
+      }
+    },
+    "Ist das wirklich ein Riso der Reihe %@ (%@)?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ist das wirklich ein Riso der Reihe %1$@ (%2$@)?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is this really a Riso of the %1$@ series (%2$@)?"
+          }
+        }
+      }
+    },
+    "Ist er eingeschaltet und das USB-Kabel gesteckt? Nach längerem Leerlauf schläft er ein und verschwindet vom USB: dann den Riso aus- und einschalten und noch einmal drucken." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is it switched on and the USB cable plugged in? After a long idle time it falls asleep and disappears from USB: then switch the Riso off and on and print again."
+          }
+        }
+      }
+    },
+    "Jarvis-Judice-Ninke" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jarvis-Judice-Ninke"
+          }
+        }
+      }
+    },
+    "Je Seite" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per page"
+          }
+        }
+      }
+    },
+    "Je Trommel schwarz-weiß" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black and white per drum"
+          }
+        }
+      }
+    },
+    "Je zwei Seiten auf ein Blatt: die erste auf Trommel 1, die zweite auf Trommel 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two pages per sheet: the first on drum 1, the second on drum 2"
+          }
+        }
+      }
+    },
+    "Jetzt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now"
+          }
+        }
+      }
+    },
+    "Jetzt: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now: %@."
+          }
+        }
+      }
+    },
+    "Kante, die zuerst einläuft (10–340 mm)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leading edge (10–340 mm)"
+          }
+        }
+      }
+    },
+    "Kein Raster: was nicht weiß ist, wird voll gedruckt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No screen: anything that is not white is printed solid."
+          }
+        }
+      }
+    },
+    "Kein Riso am USB" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Riso on USB"
+          }
+        }
+      }
+    },
+    "Kein Riso am USB gefunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Riso found on USB"
+          }
+        }
+      }
+    },
+    "Kein Riso gefunden. Gerät einschalten und USB-Kabel prüfen; nach langem Leerlauf aus- und wieder einschalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Riso found. Turn on the device and check the USB cable; after a long idle time, switch it off and on again."
+          }
+        }
+      }
+    },
+    "Keine" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        }
+      }
+    },
+    "Keine eigenen Vorlagen." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No presets."
+          }
+        }
+      }
+    },
+    "Keine Kleinstpunkte, zarte Lichter, offene Tiefen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tiny dots, delicate highlights, open shadows."
+          }
+        }
+      }
+    },
+    "Keine Seiten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pages"
+          }
+        }
+      }
+    },
+    "Keine Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Preview"
+          }
+        }
+      }
+    },
+    "Kennung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID"
+          }
+        }
+      }
+    },
+    "Klein (18,75 lpi)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Small (18.75 lpi)"
+          }
+        }
+      }
+    },
+    "Kleine Gesichter statt Punkten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Small faces instead of dots"
+          }
+        }
+      }
+    },
+    "Kontrastreich, Lichter und Tiefen laufen aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High contrast, highlights and shadows clip"
+          }
+        }
+      }
+    },
+    "Kopien" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies"
+          }
+        }
+      }
+    },
+    "Kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy"
+          }
+        }
+      }
+    },
+    "Kopiert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied."
+          }
+        }
+      }
+    },
+    "Korn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grain size"
+          }
+        }
+      }
+    },
+    "Kurve für Strich und Schrift, gekörnt mit 1 px" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curve for line art and text, grainy at 1 px"
+          }
+        }
+      }
+    },
+    "Kuvert 9 × 12″" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envelope 9 × 12″"
+          }
+        }
+      }
+    },
+    "Kuvert 10 × 13″" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envelope 10 × 13″"
+          }
+        }
+      }
+    },
+    "Kuvert C4" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envelope C4"
+          }
+        }
+      }
+    },
+    "Kuvert C5" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envelope C5"
+          }
+        }
+      }
+    },
+    "Kuvert C6" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envelope C6"
+          }
+        }
+      }
+    },
+    "Kuvert DL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envelope DL"
+          }
+        }
+      }
+    },
+    "Kuvert Nr. 10" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envelope #10"
+          }
+        }
+      }
+    },
+    "Lage" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orientation"
+          }
+        }
+      }
+    },
+    "Lage des Blatts beim Einzug" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet orientation when feeding"
+          }
+        }
+      }
+    },
+    "Länge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Length"
+          }
+        }
+      }
+    },
+    "Länge in Laufrichtung (10–440 mm)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Length in feed direction (10–440 mm)"
+          }
+        }
+      }
+    },
+    "leer" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "empty"
+          }
+        }
+      }
+    },
+    "Leeren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear"
+          }
+        }
+      }
+    },
+    "Legt die jetzigen Einstellungen als eigene Vorlage ab (Raster, Blatt, Drucken, wahlweise); im Menü daneben wieder wählen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves the current settings as a preset (screen, sheet, printing, as you choose); choose it again from the menu next to it."
+          }
+        }
+      }
+    },
+    "Letzten Auftrag aufheben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep last job"
+          }
+        }
+      }
+    },
+    "Letzten Auftrag beilegen (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include last job (%@)"
+          }
+        }
+      }
+    },
+    "Letzten Auftrag beilegen (keiner aufgehoben, siehe Einstellungen)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include last job (none kept, see Settings)"
+          }
+        }
+      }
+    },
+    "Lichter körnig, Mitten ruhig, kein Gitter im Hellen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grainy highlights, calm midtones, no grid in light areas."
+          }
+        }
+      }
+    },
+    "Lila" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lilac"
+          }
+        }
+      }
+    },
+    "Linie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line"
+          }
+        }
+      }
+    },
+    "Löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Löschen …" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete…"
+          }
+        }
+      }
+    },
+    "Lupe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loupe"
+          }
+        }
+      }
+    },
+    "Lupe %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loupe %@"
+          }
+        }
+      }
+    },
+    "Lupe ein- oder ausblenden. Klicken fixiert sie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show or hide the loupe. Click to pin it."
+          }
+        }
+      }
+    },
+    "macOS meldet: %@. Riso aus- und einschalten und noch einmal versuchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS reports: %@. Switch the Riso off and on and try again."
+          }
+        }
+      }
+    },
+    "Marken für den Schnitt. Nur verkleinern und Einpassen lassen Platz dafür." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marks for trimming. Shrink only and Scale to fit leave room for them."
+          }
+        }
+      }
+    },
+    "Maßstab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scale"
+          }
+        }
+      }
+    },
+    "Master erstellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make Master"
+          }
+        }
+      }
+    },
+    "Master insgesamt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masters in total"
+          }
+        }
+      }
+    },
+    "Masters" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masters"
+          }
+        }
+      }
+    },
+    "Mehr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase"
+          }
+        }
+      }
+    },
+    "Mehrere Punkte je Zelle wachsen versetzt nacheinander." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Several dots per cell grow one after another."
+          }
+        }
+      }
+    },
+    "Mehrfachnutzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N-up"
+          }
+        }
+      }
+    },
+    "Meldung schließen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close message"
+          }
+        }
+      }
+    },
+    "Minimieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimize"
+          }
+        }
+      }
+    },
+    "Mittel (15 lpi)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium (15 lpi)"
+          }
+        }
+      }
+    },
+    "mittig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "centred"
+          }
+        }
+      }
+    },
+    "Modus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode"
+          }
+        }
+      }
+    },
+    "Nach rechts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To the right"
+          }
+        }
+      }
+    },
+    "Nach unten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Down"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "nicht drehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no rotation"
+          }
+        }
+      }
+    },
+    "nicht gelesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not read"
+          }
+        }
+      }
+    },
+    "Nichts zu senden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to send"
+          }
+        }
+      }
+    },
+    "Noch keine Aufträge gesendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No jobs sent yet."
+          }
+        }
+      }
+    },
+    "Noch keine eigenen Vorlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Presets Yet"
+          }
+        }
+      }
+    },
+    "Noch keine Protokolldatei." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No log file yet."
+          }
+        }
+      }
+    },
+    "Nur für das Protokoll; der %@ erhält den Farbcode für Schwarz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For the log only; the %@ receives the colour code for black"
+          }
+        }
+      }
+    },
+    "Nur verkleinern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shrink only"
+          }
+        }
+      }
+    },
+    "Nur verkleinern passt zu große Seiten ein, Einpassen füllt das Blatt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shrink only fits oversized pages; Scale to fit fills the sheet."
+          }
+        }
+      }
+    },
+    "Oder auf das Dock-Symbol ziehen, oder mit ⌘O öffnen. Gedruckt wird direkt per USB an den Riso." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or drop it on the Dock icon, or open it with ⌘O. Printing goes directly to the Riso via USB."
+          }
+        }
+      }
+    },
+    "Öffnen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open…"
+          }
+        }
+      }
+    },
+    "Ohne Richtung, organisch, leicht wolkig." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without direction, organic, slightly cloudy."
+          }
+        }
+      }
+    },
+    "Papier" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paper"
+          }
+        }
+      }
+    },
+    "Papier wie gewählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paper as selected"
+          }
+        }
+      }
+    },
+    "Papierformate des %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paper sizes of the %@"
+          }
+        }
+      }
+    },
+    "Papierformate des %@ und freies Maß" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paper sizes of the %@ and custom size"
+          }
+        }
+      }
+    },
+    "Pause vor dem Drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause before printing"
+          }
+        }
+      }
+    },
+    "Pause vor dem Mastern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause before master-making"
+          }
+        }
+      }
+    },
+    "PDF hierher ziehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop a PDF Here"
+          }
+        }
+      }
+    },
+    "PDF öffnen" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open PDF"
+          }
+        }
+      }
+    },
+    "PDF öffnen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open PDF…"
+          }
+        }
+      }
+    },
+    "PDF öffnen (⌘O)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open PDF (⌘O)"
+          }
+        }
+      }
+    },
+    "PDF zum Drucken wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a PDF to print"
+          }
+        }
+      }
+    },
+    "PDF-Seite %lld × %lld mm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF page %lld × %lld mm"
+          }
+        }
+      }
+    },
+    "Porträts, große ruhige Flächen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portraits, large calm areas."
+          }
+        }
+      }
+    },
+    "Position" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        }
+      }
+    },
+    "Postkarte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postcard"
+          }
+        }
+      }
+    },
+    "Protokoll" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log"
+          }
+        }
+      }
+    },
+    "Protokoll sichern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Log"
+          }
+        }
+      }
+    },
+    "Protokoll und Gerätebeschreibung als .zip sichern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the log and device description as a .zip"
+          }
+        }
+      }
+    },
+    "Protokoll und Gerätebeschreibung als .zip, zum Schicken, wenn der Riso nicht druckt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The log and the device description as a .zip, to send when the Riso does not print."
+          }
+        }
+      }
+    },
+    "Protokoll von Rechnen und Senden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log of rendering and sending"
+          }
+        }
+      }
+    },
+    "Protokoll zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Log"
+          }
+        }
+      }
+    },
+    "Punkte auf festem Gitter, der Tonwert steckt in ihrer Größe. Rasterweite und Winkel sind wählbar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dots on a fixed grid; the tone lies in their size. Screen ruling and angle can be chosen."
+          }
+        }
+      }
+    },
+    "Punkte wachsen versetzt, für mehr Tonstufen (bis 255)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dots grow in turn for more tone levels (up to 255)"
+          }
+        }
+      }
+    },
+    "Quer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landscape"
+          }
+        }
+      }
+    },
+    "Quer: lange Kante voraus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landscape: long edge first"
+          }
+        }
+      }
+    },
+    "Raster" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halftone"
+          }
+        }
+      }
+    },
+    "Rasterdatei fehlt: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen file missing: %@"
+          }
+        }
+      }
+    },
+    "Rasterform" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen type"
+          }
+        }
+      }
+    },
+    "Rasterpunkte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halftone dots"
+          }
+        }
+      }
+    },
+    "Rasterpunkte in der Mitte, in Lichtern und Tiefen fehlen Punkte statt zu schrumpfen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halftone dots in the midtones; in highlights and shadows dots drop out instead of shrinking"
+          }
+        }
+      }
+    },
+    "Rasterpunkte in der Mitte, Lichter und Tiefen gestreut wie gekörnt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halftone dots in the midtones, highlights and shadows scattered like grain"
+          }
+        }
+      }
+    },
+    "Rasterpunkte, 71 lpi, 45°" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halftone dots, 71 lpi, 45°"
+          }
+        }
+      }
+    },
+    "Rasterpunkte; in Lichtern und Tiefen fehlen Punkte, statt zu schrumpfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halftone dots; in highlights and shadows dots drop out instead of shrinking."
+          }
+        }
+      }
+    },
+    "Rasterweite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen frequency"
+          }
+        }
+      }
+    },
+    "Rasterwinkel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen angle"
+          }
+        }
+      }
+    },
+    "Rasterwinkel der Trommel 2. 30° Abstand zu Trommel 1 vermeidet Moiré." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen angle of drum 2. 30° apart from drum 1 avoids moiré."
+          }
+        }
+      }
+    },
+    "Rauschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noise"
+          }
+        }
+      }
+    },
+    "Rechne …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendering…"
+          }
+        }
+      }
+    },
+    "Rechne die Testseite …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendering the test page…"
+          }
+        }
+      }
+    },
+    "Rechne die Vorschau …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendering the preview…"
+          }
+        }
+      }
+    },
+    "Rechne Seite %lld von %lld …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendering page %lld of %lld…"
+          }
+        }
+      }
+    },
+    "Rechte Spalte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right column"
+          }
+        }
+      }
+    },
+    "Rechte Spalte ein- und ausblenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show or hide the right column"
+          }
+        }
+      }
+    },
+    "Reihen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rows"
+          }
+        }
+      }
+    },
+    "Riemersma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riemersma"
+          }
+        }
+      }
+    },
+    "Riso am USB" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riso on USB"
+          }
+        }
+      }
+    },
+    "Riso per USB verbunden: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riso connected via USB: %@"
+          }
+        }
+      }
+    },
+    "Ruhig und sauber, Fehler weit verteilt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calm and clean, error spread wide"
+          }
+        }
+      }
+    },
+    "Ruhig wie Jarvis-Judice-Ninke, etwas schärfer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calm like Jarvis-Judice-Ninke, a little sharper"
+          }
+        }
+      }
+    },
+    "Ruhig, sichtbares Punktmuster; bei 106 lpi wenige Tonstufen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calm, visible dot pattern; few tone steps at 106 lpi."
+          }
+        }
+      }
+    },
+    "Ruhiger als Floyd-Steinberg, schärfer als Jarvis-Judice-Ninke." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calmer than Floyd-Steinberg, sharper than Jarvis-Judice-Ninke."
+          }
+        }
+      }
+    },
+    "Satte Flächen, scharfe Kanten, keine Zwischentöne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rich solids, sharp edges, no in-between tones."
+          }
+        }
+      }
+    },
+    "Sauber und klar, ruhig und scharf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clean and clear, calm and sharp."
+          }
+        }
+      }
+    },
+    "Schließen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Schnell und scharf, mit leichten Mustern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast and sharp, with slight patterns"
+          }
+        }
+      }
+    },
+    "Schnittmarken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crop marks"
+          }
+        }
+      }
+    },
+    "Schon gedruckte Seiten ausgrauen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dim Pages Already Printed"
+          }
+        }
+      }
+    },
+    "Schwarz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black"
+          }
+        }
+      }
+    },
+    "Sehr ruhig, ohne Würmer und Richtung, etwas weich." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Very calm, no worms or direction, a little soft."
+          }
+        }
+      }
+    },
+    "Seite %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld"
+          }
+        }
+      }
+    },
+    "Seite %lld · %@ · Deckung %@ %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld · %@ · Coverage %@ %%"
+          }
+        }
+      }
+    },
+    "Seite %lld (T%lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Seite %1$lld (T%2$lld)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld (D%2$lld)"
+          }
+        }
+      }
+    },
+    "Seite %lld drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print page %lld"
+          }
+        }
+      }
+    },
+    "Seite %lld hat kein Gegenstück: auf dem letzten Blatt bleibt Trommel 2 leer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld has no partner: drum 2 stays empty on the last sheet."
+          }
+        }
+      }
+    },
+    "Seite %lld lässt sich nicht rastern (zu wenig Speicher?)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld cannot be rendered (not enough memory?)"
+          }
+        }
+      }
+    },
+    "Seite an die Lage des Blatts anpassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match the page to the sheet orientation"
+          }
+        }
+      }
+    },
+    "Seite wird gedruckt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page will be printed"
+          }
+        }
+      }
+    },
+    "Seite wird nicht gedruckt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page will not be printed"
+          }
+        }
+      }
+    },
+    "Sende …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending…"
+          }
+        }
+      }
+    },
+    "Sende %@ von %@ …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending %@ of %@…"
+          }
+        }
+      }
+    },
+    "Senden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending"
+          }
+        }
+      }
+    },
+    "Senden abgebrochen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending cancelled"
+          }
+        }
+      }
+    },
+    "Sichern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Sichern …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save…"
+          }
+        }
+      }
+    },
+    "Sierra" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sierra"
+          }
+        }
+      }
+    },
+    "Sierra-2-4A" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sierra-2-4A"
+          }
+        }
+      }
+    },
+    "Smiley" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smiley"
+          }
+        }
+      }
+    },
+    "Smiley-Größe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smiley size"
+          }
+        }
+      }
+    },
+    "So lange wartet drummer, bis der Riso den nächsten Auftrag annimmt; danach bricht es ab." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How long drummer waits for the Riso to accept the next job before cancelling."
+          }
+        }
+      }
+    },
+    "Spalten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Columns"
+          }
+        }
+      }
+    },
+    "Spekta (hybrid)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spekta (hybrid)"
+          }
+        }
+      }
+    },
+    "Sprache" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "Stil" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style"
+          }
+        }
+      }
+    },
+    "Stück mit 0 Byte quittiert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chunk acknowledged with 0 bytes"
+          }
+        }
+      }
+    },
+    "Stück nach dem Schneiden" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pieces after cutting"
+          }
+        }
+      }
+    },
+    "Stucki" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stucki"
+          }
+        }
+      }
+    },
+    "Superzelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supercell"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
+    },
+    "Tempo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print speed"
+          }
+        }
+      }
+    },
+    "Tempo %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "speed %lld"
+          }
+        }
+      }
+    },
+    "Testseite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test page"
+          }
+        }
+      }
+    },
+    "Testseite drucken (DIN A3)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print Test Page (A3)"
+          }
+        }
+      }
+    },
+    "Text gekörnt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text grainy"
+          }
+        }
+      }
+    },
+    "Text gerastert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text screened"
+          }
+        }
+      }
+    },
+    "Text, Strich, Grafik." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text, line art, graphics."
+          }
+        }
+      }
+    },
+    "Text, Strich, Logos, Vektorgrafik." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text, line art, logos, vector graphics."
+          }
+        }
+      }
+    },
+    "Text/Linie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text/Line"
+          }
+        }
+      }
+    },
+    "Texturen, Natur, künstlerische Wirkung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textures, nature, artistic effect."
+          }
+        }
+      }
+    },
+    "Tonwertkurve" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original type"
+          }
+        }
+      }
+    },
+    "Trommel" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum"
+          }
+        }
+      }
+    },
+    "Trommel %lld, Farbcode %lld. Ändern unter „Drucken“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %1$lld, colour code %2$lld. Change under “Print”."
+          }
+        }
+      }
+    },
+    "Trommel 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum 1"
+          }
+        }
+      }
+    },
+    "Trommel 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum 2"
+          }
+        }
+      }
+    },
+    "Trommel 2 leer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum 2 empty"
+          }
+        }
+      }
+    },
+    "Trommel 2: %lld°" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drum 2: %lld°"
+          }
+        }
+      }
+    },
+    "Trommel für den einfarbigen Druck" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum for single-colour printing"
+          }
+        }
+      }
+    },
+    "Über" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        }
+      }
+    },
+    "Über die Raster" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About the screens"
+          }
+        }
+      }
+    },
+    "Übereinander in den Ink-Farben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overlaid in the ink colours"
+          }
+        }
+      }
+    },
+    "Um 180° gedreht ausgeben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotate by 180 degrees"
+          }
+        }
+      }
+    },
+    "Umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
+          }
+        }
+      }
+    },
+    "Umbenennen …" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename…"
+          }
+        }
+      }
+    },
+    "Ungerade Seitenzahl: auf dem letzten Blatt bleibt Trommel 2 leer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odd number of pages: drum 2 stays empty on the last sheet."
+          }
+        }
+      }
+    },
+    "Verbinde mit dem Riso …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting to the Riso…"
+          }
+        }
+      }
+    },
+    "Verbrauch" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consumption"
+          }
+        }
+      }
+    },
+    "Verfahren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halftone method"
+          }
+        }
+      }
+    },
+    "Vergrößern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom in"
+          }
+        }
+      }
+    },
+    "Vergrößerung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnification"
+          }
+        }
+      }
+    },
+    "Vergrößerung der Lupe; 100 % ist Echtgröße." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loupe magnification; 100% is actual size."
+          }
+        }
+      }
+    },
+    "Vergrößerung der Lupe; 100 % ist ungefähr Echtgröße (Bildschirmgröße unbekannt)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loupe magnification; 100% is approximately actual size (screen size unknown)."
+          }
+        }
+      }
+    },
+    "Vergrößerung; 100 % ist Echtgröße. Doppelklick wechselt zwischen ganzem Blatt und 100 %." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnification; 100% is actual size. Double-click to switch between the whole sheet and 100%."
+          }
+        }
+      }
+    },
+    "Vergrößerung; 100 % ist ungefähr Echtgröße (Bildschirmgröße unbekannt). Doppelklick wechselt zwischen ganzem Blatt und 100 %." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnification; 100% is approximately actual size (screen size unknown). Double-click to switch between the whole sheet and 100%."
+          }
+        }
+      }
+    },
+    "Verkleinern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom out"
+          }
+        }
+      }
+    },
+    "Verlauf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History"
+          }
+        }
+      }
+    },
+    "Verlauf …" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History …"
+          }
+        }
+      }
+    },
+    "Verläufe, Himmel, Haut, besonders bei 106 lpi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradients, skies, skin, especially at 106 lpi."
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "Verstreute Körner ohne Gitter, ihre Dichte ist der Tonwert. 1 px ist ein Gerätepixel, 2–4 px sind gröbere Körner, die sicherer stehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scattered grains without a grid; their density is the tone. 1 px is one device pixel, 2–4 px are coarser grains that hold up better in print."
+          }
+        }
+      }
+    },
+    "Verteilt auf zehn Nachbarn." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spreads over ten neighbours."
+          }
+        }
+      }
+    },
+    "Verteilt den Fehler weit, auf zwölf Nachbarn." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spreads the error widely, over twelve neighbours."
+          }
+        }
+      }
+    },
+    "Vollbild" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full Screen"
+          }
+        }
+      }
+    },
+    "Vorlage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset"
+          }
+        }
+      }
+    },
+    "Vorlage „%@“ exportieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export preset “%@”"
+          }
+        }
+      }
+    },
+    "Vorlage umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Preset"
+          }
+        }
+      }
+    },
+    "Vorlagen importieren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import Presets…"
+          }
+        }
+      }
+    },
+    "Vorlagen nur wählen, nicht ändern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lock presets (choose only)"
+          }
+        }
+      }
+    },
+    "Vorlagen zum Importieren wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose presets to import"
+          }
+        }
+      }
+    },
+    "Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        }
+      }
+    },
+    "Wählen" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
+          }
+        }
+      }
+    },
+    "Wartezeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait if busy"
+          }
+        }
+      }
+    },
+    "Was nicht angehakt ist, bleibt beim Wählen der Vorlage, wie es gerade ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whatever is not checked stays as it is when the preset is chosen."
+          }
+        }
+      }
+    },
+    "Was soll die Vorlage setzen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What should the preset set?"
+          }
+        }
+      }
+    },
+    "Weich und ruhig, etwas weniger scharf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft and calm, a little less sharp."
+          }
+        }
+      }
+    },
+    "Weich und ruhig, Fehler weit verteilt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft and calm, error spread wide"
+          }
+        }
+      }
+    },
+    "Weniger" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease"
+          }
+        }
+      }
+    },
+    "Wie am Gerät" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As set on machine"
+          }
+        }
+      }
+    },
+    "Wie Floyd-Steinberg, an Kanten nachgeschärft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Like Floyd-Steinberg, sharpened at edges"
+          }
+        }
+      }
+    },
+    "Wie weit die Farbe ins Papier läuft; wird in der Tonwertkurve ausgeglichen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How far the ink spreads into the paper; compensated in the tone curve"
+          }
+        }
+      }
+    },
+    "Wie XM, die Punkte in Lichtern und Tiefen zufällig versetzt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Like XM, with the dots in highlights and shadows randomly placed."
+          }
+        }
+      }
+    },
+    "Winkel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen angle"
+          }
+        }
+      }
+    },
+    "Winkel Trommel 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angle drum 1"
+          }
+        }
+      }
+    },
+    "Winkel Trommel 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angle drum 2"
+          }
+        }
+      }
+    },
+    "Woche %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week %lld"
+          }
+        }
+      }
+    },
+    "XM (hybrid)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XM (hybrid)"
+          }
+        }
+      }
+    },
+    "z. B. Zine-Text oder Foto fein" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Zine text or Fine photo"
+          }
+        }
+      }
+    },
+    "Zeigen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show…"
+          }
+        }
+      }
+    },
+    "Zeigt den Master der gewählten Trommel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the master of the selected drum"
+          }
+        }
+      }
+    },
+    "Zeigt die Übersicht ungefähr so, wie der Druck aussieht: jeder Punkt wächst rundum um den Farbzulauf aus den Raster-Details (Vorgabe 25 µm, beim Korn einstellbar), so wie die Farbe ins Papier läuft. Sie wird dadurch dunkler und ruhiger als die Punkte auf dem Master. Der Wert ist geschätzt und noch nicht am Gerät bestätigt. Die Lupe zeigt immer die Punkte auf dem Master; am Druck ändert sich nichts." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the overview roughly as the print will look: every dot grows on all sides by the ink spread from the screen details (25 µm by default, adjustable for grain), the way ink soaks into paper. The overview becomes darker and calmer than the dots on the master. The value is an estimate and not yet confirmed on the machine. The loupe always shows the dots on the master; the print does not change."
+          }
+        }
+      }
+    },
+    "zugeklappt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "collapsed"
+          }
+        }
+      }
+    },
+    "Zulauf der Farbe zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show ink spread"
+          }
+        }
+      }
+    },
+    "Zurück in die Mitte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to Center"
+          }
+        }
+      }
+    },
+    "Zwei Masters je Blatt, einer je Trommel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two masters per sheet, one per drum"
+          }
+        }
+      }
+    },
+    "Zweifarbig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two colours"
+          }
+        }
+      }
+    },
+    "Zweifarbig ausschalten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off two colours"
+          }
+        }
+      }
+    },
+    "Zweifarbig gewählt (aus einer Vorlage), aber der %@ hat eine Trommel: gedruckt wird einfarbig." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two colours chosen (from a preset), but the %@ has one drum: printing in one colour."
+          }
+        }
+      }
+    },
+    "Zweifarbig zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show two colours"
+          }
+        }
+      }
+    },
+    "Zweifarbig: %@ und %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Zweifarbig: %1$@ und %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two colours: %1$@ and %2$@"
+          }
+        }
+      }
+    },
+    "Zwölf Nachbarn, die nahen stärker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twelve neighbours, the near ones weighted more."
+          }
+        }
+      }
+    },
+    "Felix (für die sehr gute " : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Felix (for the excellent "
+          }
+        }
+      }
+    },
+    "Namensidee" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name idea"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,159 @@
+# drummer
+
+its name is drummer, because you know, you are the one operating the riso drums. ba-dum-tss. (ba-dum-tss.)
+
+drummer is an app for modern macs to connect your riso and print pdfs. drop
+in a pdf, pick pages, paper and halftone, look at the actual dots before the
+master is made, and send the job over usb. it works with the riso ez 5,
+sf 9 and mz 7 series, runs on macs with apple silicon and macOS 14 or
+later, speaks english and german,
+and is written in swift with a small engine in c that turns each page into
+the dots the riso prints.
+
+**status:** early (0.5). the engine has printed on an ez 570; the app itself
+and the sf 9 and mz 7 profiles still wait for their first run on a real
+machine.
+
+
+## what it does
+
+- **machines.** ez 5 (ez 5x0, ez 5x1), sf 9 (sf 9x5x, sf 9x50EII) and
+  mz 7 (mz 7x0, mx 7). drummer reads the machine's id when it appears on
+  usb and picks the profile itself; paper sizes, resolution and drums
+  follow it. the bar at the top shows whether a riso is connected.
+- **pdf in, master out.** drag a pdf onto the window or the dock icon, pick
+  pages in the sidebar. a filter greys out pages that were already sent.
+  every start opens in a simple mode with only halftone and sheet and one
+  button, “Make Master”: the riso makes the master and waits, copies and
+  start stay at the machine. “Advanced Mode” (⌘+) adds copies, density,
+  speed, position and consumption.
+- **halftone.** four presets: “Photo screened” (71 lpi, 45°), “Photo
+  grainy”, “Text/Line” and “Solid”. under “Details”: tone curve (photo or
+  line), screen or grain, screen ruling, angle, grain size, noise and ink
+  spread. grain is error diffusion (floyd–steinberg or stucki) with grains
+  from one to four dots.
+- **new screens.** “Supercell” keeps the dot grid of the usual halftone dots
+  but has 255 tone levels at every ruling. “Smiley” prints the dots as small
+  faces, each turned at random, in three sizes.
+- **two colours.** on the mz 7 two pages in a row go onto one sheet, the
+  first on drum 1, the second on drum 2, each with its own angle and
+  density. the sidebar shows which page lands on which sheet and drum.
+  single colour prints on either drum. a list of 22 riso inks and “Custom”;
+  tick the ones you have as drums.
+- **sheet.** every paper size of the machine and custom sizes from 10 × 10
+  to 340 × 440 mm. size 100 %, “Shrink only”, “Scale to fit” or a value of
+  your own; rotation automatic or fixed; offset in mm. a small arrow next to
+  the sheet shows which edge feeds first.
+- **n-up.** the same page several times on one sheet, up to 10 × 10, with a
+  gap and “Crop marks”.
+- **the actual dots.** the preview is drawn from the very dots that go to
+  the master. the “Loupe” follows the mouse, from 100 % actual size (1 mm on
+  paper is 1 mm on screen) up to 25×, and a click pins it. pinch to zoom the
+  whole sheet up to 1600 %. two colours show per drum or on top of each
+  other in the ink colours. “Show ink spread” lets every dot grow a little,
+  roughly the way ink spreads on paper.
+- **consumption.** coverage of the page and of all printed pages, the number
+  of masters, sheets of paper and, with n-up, pieces after cutting.
+- **my presets.** save the current settings under a name and pick them with
+  one click. share them as `.drummer` files: drag them onto the window or
+  double-click them in the finder. hide or lock them for a shared workshop.
+- **test page.** every screen and grain on one a3 sheet, twenty fields,
+  each with gradients, a sphere, clouds, text from 6 to 16 pt and lines from
+  0.1 to 1 pt.
+- **log.** everything the app does, with timestamps, the usb device and every
+  job laid out line by line. “Save Error Report…” zips the log, a
+  description of the device and, on request, the last job.
+- **and also.** english and german, following macOS or chosen in the
+  settings. a flat, square look with a green, lilac or black accent, light,
+  dark or following macOS. a history with one line per master and its time,
+  summed per week and year (hold alt in “About”).
+
+## limits
+
+drummer prints pdfs on one riso over usb, nothing more.
+
+- **no print dialog.** drummer is not a printer in macOS. other apps reach it
+  through a pdf.
+- **usb only.** no network printing.
+- **one at a time.** a print queue for the same riso set up in macOS can hold
+  the usb port. drummer then says the riso is busy; pause the queue while
+  drummer prints.
+- **ink on the ez 5 and sf 9.** the ink chosen for the drum goes to the log
+  only; the machine is told black.
+- **no ink estimate.** drummer shows coverage, not how much ink a job takes.
+
+## privacy
+
+drummer runs locally. it never goes online: no statistics, no crash reports,
+no ads, no account.
+
+- **log.** `~/Library/Logs/drummer/drummer.log`, at most 5 MB, then it
+  rolls over. it contains your user name but no file names. both do go to
+  the riso, which shows the file name as the job name, so a kept last job
+  (“Keep last job”) contains them. “Clear” empties window and files.
+- **history.** `~/Library/Application Support/drummer/Verlauf.json`: time,
+  masters and machine of each job sent, no file names.
+- **settings and presets.** in the app's user defaults.
+- **error report.** written only when you click “Save Error Report…”, to
+  where you choose. nothing is sent anywhere.
+
+## get it running
+
+there is no release package yet. to build, you need a mac with apple
+silicon, macOS 14 or later,
+Xcode 27, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+(`brew install xcodegen`) and the `python3` that comes with macOS.
+
+```bash
+app/mac/bauen.sh          # builds app/mac/build/drummer.app
+app/mac/bauen.sh Debug    # the same as a debug build
+```
+
+the app is signed ad hoc. on another mac, open it the first time with right
+click › “Open”, or with “Open Anyway” in System Settings › Privacy &
+Security. then connect the riso by usb, switch it on and drop a pdf onto
+drummer.
+
+## more
+
+- [`docs/manual.md`](docs/manual.md), the manual, describes every control,
+  setting and file in detail.
+- [`CHANGELOG.md`](CHANGELOG.md) has one short summary per release.
+
+## q&a
+
+**q: what's with the icon?**<br>
+a: i'm not sure what you mean.
+
+## disclaimer
+
+drummer is an independent, unofficial project. it is not made, endorsed or
+supported by RISO. RISO is a trademark of RISO KAGAKU CORPORATION; the name
+is used here only to say which machines drummer works with. it was built
+with care and tested as far as possible, but every riso, every setup and
+every print job is a little different. use it at your own risk: i can't take
+responsibility for damage, problems or lost prints on your riso, your paper
+or your computer.
+
+## licence
+
+drummer is free software under the
+[GNU General Public License, version 3](LICENSE) or later, without any
+warranty. it uses only the frameworks that come with macOS.
+
+## support
+
+if you get something out of drummer and want to give back, there are a few
+ways:
+
+- mention drummer with a link to this github repo in the imprint of your
+  print project
+- support independent publishers, buy books locally and visit your local
+  library
+- visit independent art book and zine fairs
+- have a look at the catalogue of my small independent publishing project and
+  pick up a book at [windparkbooks.de](https://www.windparkbooks.de/)
+- buy us a coffee at [buymeacoffee.com/windparkbooks](https://buymeacoffee.com/windparkbooks)
+
+found a bug, have an idea or a wish? open an issue or send a pr.
+

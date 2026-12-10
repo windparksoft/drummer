@@ -1,0 +1,69 @@
+name: drummer
+options:
+  bundleIdPrefix: de.windparksoft
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: de
+  createIntermediateGroups: true
+
+settings:
+  base:
+    ARCHS: arm64
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    CLANG_ENABLE_OBJC_ARC: YES
+    GCC_C_LANGUAGE_STANDARD: gnu11
+    GCC_WARN_UNUSED_VARIABLE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    DEAD_CODE_STRIPPING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+targets:
+  drummer:
+    type: application
+    platform: macOS
+    sources:
+      - path: drummer
+      - path: ../../rasterizer/riso_kern.c
+        group: Kern
+      - path: ../../rasterizer/riso_tabellen.c
+        group: Kern
+      - path: ../../rasterizer/riso_kern.h
+        group: Kern
+        buildPhase: none
+      - path: ../../rasterizer/riso_tabellen.h
+        group: Kern
+        buildPhase: none
+    settings:
+      base:
+        PRODUCT_NAME: drummer
+        PRODUCT_MODULE_NAME: drummer
+        PRODUCT_BUNDLE_IDENTIFIER: de.windparksoft.drummer
+        MARKETING_VERSION: "0.5"
+        CURRENT_PROJECT_VERSION: "5"
+        SWIFT_OBJC_BRIDGING_HEADER: drummer/Bruecke.h
+        INFOPLIST_FILE: drummer/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        OTHER_CFLAGS: "-Wno-unused-const-variable"
+    postBuildScripts:
+      - name: Rasterdateien
+        script: |
+          set -e
+          ZIEL="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/screens"
+          rm -rf "$ZIEL"
+          /usr/bin/python3 "$SRCROOT/../../tools/build-screens.py" "$ZIEL" | tail -1
+        inputFiles:
+          - $(SRCROOT)/../../tools/build-screens.py
+          - $(SRCROOT)/../../tools/punktraster.py
+          - $(SRCROOT)/../../tools/screen.py
+          - $(SRCROOT)/../../tools/neuraster.py
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/screens/ht6.hft
