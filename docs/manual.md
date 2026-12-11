@@ -8,6 +8,10 @@ menu paths are written like Settings › General › “Language”. the labels 
 
 ## before you start
 
+### getting drummer
+
+download [`drummer.dmg`](https://github.com/windparksoft/drummer/releases/latest/download/drummer.dmg), the latest release, open it and drag drummer into Applications. it is signed and notarized and opens without a warning. to build it from the source instead, see [get it running](../README.md#get-it-running) in the README.
+
 ### connecting the riso
 
 connect the riso by usb and switch it on. drummer looks for it every two seconds without opening it, so you can plug it in whenever you like. the field at the top of the window tells you what it sees:
@@ -89,7 +93,7 @@ every start of drummer opens in **simple mode**. it shows only what you need to 
 - “Sheet” (without “Position”)
 - on the mz 7, under “Print” only the two-colour switch, “Print on” and the inks of the drums
 
-there is one button, “Make Master” (“Make 2 masters” with two colours). the riso makes the master and then waits: the message says “The Riso makes the master and then waits: press Start on the machine”. copies and start stay at the machine. in simple mode drummer uses fixed defaults for everything it hides: one copy, density and speed as set on the machine, not rotated, no offset, halftone dots instead of smileys, the sheet in portrait and rotation on “Auto”. a size that only exists in landscape stays landscape. the values you set in advanced mode are kept and come back when you switch.
+there is one button, “Make Master” (“Make 2 masters” with two colours). the riso makes the master and then waits; copies and start stay at the machine. after sending, the message says “Sent to the Riso”. below it, “No master being made?” with a question mark: a click shows the riso display with the “Pause” button at the bottom right, which you tap to create the master in the menu that follows. in simple mode drummer uses fixed defaults for everything it hides: one copy, density and speed as set on the machine, not rotated, no offset, halftone dots instead of smileys, the sheet in portrait and rotation on “Auto”. a size that only exists in landscape stays landscape. the values you set in advanced mode are kept and come back when you switch.
 
 “Advanced Mode” (⌘+ in the View menu, or a tick in Settings › General) adds “Print” (copies, density, speed, flow), “Position”, “Portrait | Landscape”, “Rotate”, the “Smiley” screen type, ticks in the sidebar and the “Consumption” line above the print button. when you switch to advanced mode, the pages you had selected are ticked and the others are not.
 
@@ -249,7 +253,7 @@ with advanced mode, the “Print” section has:
 - **“Copies”**: how many copies. in simple mode this stays at the machine.
 - **“Print density”**: 1 (lightest) to 5 (darkest), or “As set on machine”.
 - **“Print speed”**: 1 (slowest) to 5 (fastest), or “As set on machine”.
-- **“Auto-process”**: what the riso does after the master is made. “Automatic”, “Pause before master-making”, “Pause before printing” or “Auto-process off”. with a pause, the machine waits and you press Start there. with “Auto-process off” you carry on at the machine.
+- **“Auto-process”**: what the riso does after the master is made. “Automatic”, “Pause before master-making”, “Pause before printing” or “Auto-process off”. with a pause, the machine waits and you press Start there. with “Auto-process off” you carry on at the machine. if “Always stop after the master” is on in Settings › General, “Automatic” is not offered and the job goes out as “Pause before printing”, the test page too.
 - **“Rotate by 180 degrees”**: turns the print on the sheet. the preview stays upright and says so.
 
 when you press the print button, drummer first works out the whole job, then sends it. a progress bar and “Cancel” show during that. if the riso stops taking data for more than three seconds, drummer says “The Riso is not accepting data right now. Is it still printing?” and waits for up to the time set under “Wait if busy” in Settings › General (30 seconds, 1, 2 or 5 minutes; the default is 1 minute).
@@ -358,7 +362,7 @@ from the top:
 - “Device”: the choice, the line “Now”, the id (“ID”) read from the machine and “Print Test Page (A3)”.
 - “Preview” › “Show two colours”: “Black and white per drum” (default) or “Overlaid in the ink colours”.
 - “Show my presets” and “Lock presets (choose only)”.
-- “Wait if busy”.
+- “Sending”: “Always stop after the master” (off by default; the riso makes the master and waits until you tap “Pause” on the machine, in advanced mode too) and “Wait if busy”.
 - “Log”: “Verbose” and “Keep last job”. see below.
 - “Save Error Report…”.
 

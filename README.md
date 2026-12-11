@@ -10,9 +10,11 @@ later, speaks english and german,
 and is written in swift with a small engine in c that turns each page into
 the dots the riso prints.
 
-**status:** early (0.5). the engine has printed on an ez 570; the app itself
+**status:** early. the engine has printed on an ez 570; the app itself
 and the sf 9 and mz 7 profiles still wait for their first run on a real
-machine.
+machine. to try it, see [get it running](#get-it-running): the notarized
+[`drummer.dmg`](https://github.com/windparksoft/drummer/releases/latest/download/drummer.dmg)
+or a build of your own.
 
 
 ## what it does
@@ -26,7 +28,8 @@ machine.
   every start opens in a simple mode with only halftone and sheet and one
   button, “Make Master”: the riso makes the master and waits, copies and
   start stay at the machine. “Advanced Mode” (⌘+) adds copies, density,
-  speed, position and consumption.
+  speed, position and consumption. with “Always stop after the master” in
+  the settings, the riso waits after the master in advanced mode too.
 - **halftone.** four presets: “Photo screened” (71 lpi, 45°), “Photo
   grainy”, “Text/Line” and “Solid”. under “Details”: tone curve (photo or
   line), screen or grain, screen ruling, angle, grain size, noise and ink
@@ -99,15 +102,19 @@ no ads, no account.
 
 ## get it running
 
-download [`drummer.dmg`](https://github.com/windparksoft/drummer/releases/latest/download/drummer.dmg),
-open it and drag drummer into Applications. it needs a mac with apple
-silicon and macOS 14 or later, and it is signed and notarized, so it opens
-without a warning. then connect the riso by usb, switch it on and drop a pdf
-onto drummer. the link always points to the latest
-[release](https://github.com/windparksoft/drummer/releases); each release
-lists its changes and the checksum of the file in `SHA256SUMS`.
+drummer needs a mac with apple silicon and macOS 14 or later.
 
-to build it yourself, you need Xcode 27,
+**download.** get
+[`drummer.dmg`](https://github.com/windparksoft/drummer/releases/latest/download/drummer.dmg),
+open it and drag drummer into Applications. it is signed and notarized, so
+it opens without a warning. then connect the riso by usb, switch it on and
+drop a pdf onto drummer. the link always points to the
+[latest release](https://github.com/windparksoft/drummer/releases/latest);
+older ones are under [releases](https://github.com/windparksoft/drummer/releases).
+each release lists its changes and comes with `SHA256SUMS`; with both files
+in one folder, `shasum -a 256 -c SHA256SUMS` checks the download.
+
+**build it yourself.** you need Xcode 27,
 [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 and the `python3` that comes with macOS.
 
