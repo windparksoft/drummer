@@ -885,6 +885,16 @@
         }
       }
     },
+    "Angehalten macht der Riso den Master und wartet, bis man am Gerät „Pause“ antippt; im einfachen Modus immer. Die Wartezeit: so lange wartet drummer, bis der Riso den nächsten Auftrag annimmt, danach bricht es ab." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When stopping, the Riso makes the master and waits until you tap “Pause” on the machine; always so in simple mode. Wait time: how long drummer waits for the Riso to accept the next job before giving up."
+          }
+        }
+      }
+    },
     "Anordnung" : {
       "localizations" : {
         "en" : {
@@ -911,16 +921,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atkinson"
-          }
-        }
-      }
-    },
-    "Auf „%@“ zurücksetzen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset to “%@”"
           }
         }
       }
@@ -1455,16 +1455,6 @@
         }
       }
     },
-    "Der Riso macht den Master und wartet dann: am Gerät Start drücken." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The Riso makes the master and then waits: press Start on the machine."
-          }
-        }
-      }
-    },
     "Der Riso nimmt gerade nichts an. Druckt er noch? Es wird bis zu %lld s gewartet." : {
       "localizations" : {
         "en" : {
@@ -1621,6 +1611,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The preset will be gone. To pass it on, export it first."
+          }
+        }
+      }
+    },
+    "Display des Riso: unten rechts den Knopf „Pause“ antippen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riso display: tap the “Pause” button at the bottom right"
           }
         }
       }
@@ -2168,6 +2168,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fine and sharp; slight worms in light areas."
+          }
+        }
+      }
+    },
+    "Felix (für die sehr gute " : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Felix (for the excellent "
           }
         }
       }
@@ -3440,6 +3450,16 @@
         }
       }
     },
+    "Master wird nicht erstellt?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No master being made?"
+          }
+        }
+      }
+    },
     "Masters" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3531,6 +3551,26 @@
         }
       }
     },
+    "Nach dem Master hält der Riso immer an (Einstellungen → Senden)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Riso always stops after the master (Settings → Sending)."
+          }
+        }
+      }
+    },
+    "Nach dem Master immer anhalten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always stop after the master"
+          }
+        }
+      }
+    },
     "Nach rechts" : {
       "localizations" : {
         "en" : {
@@ -3557,6 +3597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name"
+          }
+        }
+      }
+    },
+    "Namensidee" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name idea"
           }
         }
       }
@@ -4469,16 +4519,6 @@
         }
       }
     },
-    "So lange wartet drummer, bis der Riso den nächsten Auftrag annimmt; danach bricht es ab." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How long drummer waits for the Riso to accept the next job before cancelling."
-          }
-        }
-      }
-    },
     "Spalten" : {
       "localizations" : {
         "en" : {
@@ -4667,6 +4707,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Textures, nature, artistic effect."
+          }
+        }
+      }
+    },
+    "Tippe am Riso unten rechts auf „Pause“, um im darauffolgenden Menü den Master zu erstellen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap “Pause” at the bottom right of the Riso to create the master in the menu that follows."
           }
         }
       }
@@ -5216,6 +5266,16 @@
         }
       }
     },
+    "Wo am Riso weitermachen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where to continue on the Riso?"
+          }
+        }
+      }
+    },
     "Woche %lld" : {
       "localizations" : {
         "en" : {
@@ -5306,6 +5366,16 @@
         }
       }
     },
+    "Zurück zu „%@“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset to “%@”"
+          }
+        }
+      }
+    },
     "Zwei Masters je Blatt, einer je Trommel" : {
       "localizations" : {
         "en" : {
@@ -5378,26 +5448,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Twelve neighbours, the near ones weighted more."
-          }
-        }
-      }
-    },
-    "Felix (für die sehr gute " : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Felix (for the excellent "
-          }
-        }
-      }
-    },
-    "Namensidee" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "name idea"
           }
         }
       }

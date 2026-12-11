@@ -219,13 +219,15 @@ private struct AllgemeinReiter: View {
                     .anDerKante()
             }
             Abschnitt("Senden") {
+                Toggle("Nach dem Master immer anhalten", isOn: $m.immerPause)
+                    .anDerKante()
                 LabeledContent("Wartezeit") {
                     WPSegment(auswahl: $zeitlimit, optionen: [
                         WPOption(30.0, "30 s"), WPOption(60.0, "1 min"), WPOption(120.0, "2 min"), WPOption(300.0, "5 min"),
                     ], breite: EinstellungenFenster.feldbreite)
                 }
             } fuss: {
-                Fusstext("So lange wartet drummer, bis der Riso den nächsten Auftrag annimmt; danach bricht es ab.")
+                Fusstext("Angehalten macht der Riso den Master und wartet, bis man am Gerät „Pause“ antippt; im einfachen Modus immer. Die Wartezeit: so lange wartet drummer, bis der Riso den nächsten Auftrag annimmt, danach bricht es ab.")
             }
             Abschnitt("Protokoll") {
                 Toggle("Ausführlich", isOn: $ausfuehrlich)

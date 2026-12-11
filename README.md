@@ -99,20 +99,25 @@ no ads, no account.
 
 ## get it running
 
-there is no release package yet. to build, you need a mac with apple
-silicon, macOS 14 or later,
-Xcode 27, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-(`brew install xcodegen`) and the `python3` that comes with macOS.
+download [`drummer.dmg`](https://github.com/windparksoft/drummer/releases/latest/download/drummer.dmg),
+open it and drag drummer into Applications. it needs a mac with apple
+silicon and macOS 14 or later, and it is signed and notarized, so it opens
+without a warning. then connect the riso by usb, switch it on and drop a pdf
+onto drummer. the link always points to the latest
+[release](https://github.com/windparksoft/drummer/releases); each release
+lists its changes and the checksum of the file in `SHA256SUMS`.
+
+to build it yourself, you need Xcode 27,
+[XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+and the `python3` that comes with macOS.
 
 ```bash
 app/mac/bauen.sh          # builds app/mac/build/drummer.app
 app/mac/bauen.sh Debug    # the same as a debug build
 ```
 
-the app is signed ad hoc. on another mac, open it the first time with right
-click › “Open”, or with “Open Anyway” in System Settings › Privacy &
-Security. then connect the riso by usb, switch it on and drop a pdf onto
-drummer.
+a build of your own is signed ad hoc. on another mac, open it the first time
+with “Open Anyway” in System Settings › Privacy & Security.
 
 ## more
 

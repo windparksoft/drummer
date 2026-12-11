@@ -174,6 +174,16 @@ final class AppModell {
             if zweifarbig { vorschauNeu() }
         }
     }
+    var immerPause = UserDefaults.standard.bool(forKey: AppModell.immerPauseSchluessel) {
+        didSet {
+            guard immerPause != oldValue else { return }
+            if !Einstellungssatz.nurImSpeicher {
+                UserDefaults.standard.set(immerPause, forKey: AppModell.immerPauseSchluessel)
+            }
+            Protokoll.shared.schreib(.app, "Einstellung: nach dem Master immer anhalten \(immerPause ? "an" : "aus")")
+        }
+    }
+    static let immerPauseSchluessel = "immerPause"
     var zulaufZeigen = UserDefaults.standard.bool(forKey: AppModell.zulaufSchluessel) {
         didSet {
             guard zulaufZeigen != oldValue else { return }
@@ -259,6 +269,9 @@ final class AppModell {
                                                          zuletzt: Geraetewahl.zuletztErkannt)
     var profil: Geraeteprofil { geraet.profil }
     private(set) var sendezustand: Sendezustand = .bereit
+    #if DEBUG
+    func fotoGesendet(_ ablauf: Ablauf) { sendezustand = .fertig(bytes: 3_400_000, sekunden: 2.4, ablauf: ablauf) }
+    #endif
     private var druckAbbruch: Abbruch?
     private var risoUhr: Timer?
 
@@ -343,7 +356,11 @@ final class AppModell {
         return r
     }
     var rechenDruck: Druckwahl {
-        guard einfach else { return druck }
+        guard einfach else {
+            var d = druck
+            if immerPause && d.ablauf == .automatisch { d.ablauf = .pauseVorDruck }
+            return d
+        }
         var d = Druckwahl()
         d.zweifarbig = druck.zweifarbig
         d.ablauf = .pauseVorDruck

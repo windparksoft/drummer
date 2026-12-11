@@ -461,6 +461,5 @@ drummer speaks english and german. in Settings › General › “Language” ch
 - a print queue for the same riso in macOS can hold the usb port.
 - on the ez 5 and sf 9, the ink you choose for the drum goes to the log only. the machine is told black.
 - drummer shows coverage, not an ink estimate.
-- no release package yet. to build the app yourself, see “get it running” in the [README](../README.md#get-it-running).
 
 found a bug or have an idea? open an issue or send a pr, as the README says.

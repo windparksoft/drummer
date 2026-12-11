@@ -2,6 +2,22 @@
 
 one summary per release, newest first.
 
+## 0.6
+
+- **download.** each release now comes with a signed and
+  notarized `drummer.dmg`; the readme links to the latest one.
+- **stop after the master.** new under “Settings → Sending”:
+  “Always stop after the master”. the riso then makes the master
+  and waits until you tap “Pause” on its display; “Automatic” goes
+  out as “Pause before printing”, also in advanced mode and for the
+  test page.
+- **no master being made?** below the message after sending, a
+  click on the question mark shows the riso display with the
+  “Pause” button.
+- **sidebar.** wider labels, so they no longer break mid-word.
+- **about.** shows the version with its build number, like
+  “0.6 (56)”.
+
 ## 0.5
 
 the first public release. drummer takes a pdf, turns each page into the

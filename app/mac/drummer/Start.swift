@@ -217,6 +217,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                                               host: NSUserName(), langcode: geraeteSprache())
                         Task { _ = try? await Rechenwerk.rechnen { try auftrag.strom(protokoll: true) } }
                     }
+                case "gesendetpause": m.fotoGesendet(.pauseVorDruck)
+                case "masterhilfe": break
                 case "druckenohneusb":
                     if umgebung["RISO_USB_AUS"] == "1" { m.druckenStarten() }
                 case "einstellungen":
@@ -239,10 +241,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             FileHandle.standardError.write(Data(("Fenster \(Int(f.frame.width)) × \(Int(f.frame.height)) bei "
                 + "\(Int(f.frame.minX)), \(Int(f.frame.minY)); sichtbar \(Int(platz.width)) × \(Int(platz.height)) bei "
                 + "\(Int(platz.minX)), \(Int(platz.minY))\n").utf8))
-            let rep = NSBitmapImageRep(cgImage: bild)
+            let rep = NSBitmapImageRep(cgImage: Self.mitPopovern(bild, fenster: f) ?? bild)
             try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: ziel))
             exit(0)
         }
+    }
+
+    private static func mitPopovern(_ bild: CGImage, fenster f: NSWindow) -> CGImage? {
+        let popover = NSApp.windows.filter { $0.isVisible && $0 !== f && String(describing: type(of: $0)).contains("Popover") }
+        guard !popover.isEmpty else { return nil }
+        let skala = CGFloat(bild.width) / f.frame.width
+        guard let ctx = CGContext(data: nil, width: bild.width, height: bild.height, bitsPerComponent: 8, bytesPerRow: 0,
+                                  space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        ctx.draw(bild, in: CGRect(x: 0, y: 0, width: bild.width, height: bild.height))
+        for p in popover {
+            guard let pb = CGWindowListCreateImage(.null, .optionIncludingWindow, CGWindowID(p.windowNumber),
+                                                   [.boundsIgnoreFraming]) else { continue }
+            let r = CGRect(x: (p.frame.minX - f.frame.minX) * skala, y: (p.frame.minY - f.frame.minY) * skala,
+                           width: p.frame.width * skala, height: p.frame.height * skala)
+            ctx.draw(pb, in: r)
+        }
+        return ctx.makeImage()
     }
     #endif
 }

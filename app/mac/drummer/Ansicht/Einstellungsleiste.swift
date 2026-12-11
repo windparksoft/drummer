@@ -9,7 +9,7 @@ struct Einstellungsleiste: View {
 
     static let wpBreite: CGFloat = 328
 
-    static let wpKante: CGFloat = 80
+    static let wpKante: CGFloat = 90
 
     var body: some View {
         ScrollView {
@@ -215,7 +215,7 @@ private struct RasterDetails: View {
         }
         if Vorlage.zu(r) == nil {
             let v = m.letzteVorlage
-            Button("Auf „\(v.name)“ zurücksetzen") { m.raster = v.raster }
+            Button("Zurück zu „\(v.name)“") { m.raster = v.raster }
                 .anDerKante()
         }
     }
@@ -588,10 +588,12 @@ private struct DruckWahl: View {
             WPMenue(text: Self.stufenName(m.druck.tempo, hell: false)) { Self.stufen($m.druck.tempo, hell: false) }
         }
         LabeledContent("Ablauf") {
-            WPMenue(text: m.druck.ablauf.name) {
-                WPEintrag.wahl($m.druck.ablauf, Ablauf.allCases.map { ($0, $0.name) })
+            WPMenue(text: m.rechenDruck.ablauf.name) {
+                WPEintrag.wahl(Binding(get: { m.rechenDruck.ablauf }, set: { m.druck.ablauf = $0 }),
+                               Ablauf.allCases.filter { !m.immerPause || $0 != .automatisch }.map { ($0, $0.name) })
             }
         }
+        .help(m.immerPause ? String(localized: "Nach dem Master hält der Riso immer an (Einstellungen → Senden).") : "")
         Toggle("Um 180° gedreht ausgeben", isOn: $m.druck.drehen180)
             .help("Der Riso dreht beim Druck; die Vorschau bleibt aufrecht.")
             .anDerKante()
@@ -813,7 +815,8 @@ struct Druckleiste: View {
             meldung(symbol: "checkmark.circle.fill", farbe: .green,
                     titel: String(localized: "An den Riso gesendet"),
                     text: String(localized: "\(USBFehler.mb(bytes)) in \(sekunden, format: .number.precision(.fractionLength(1))) s. ")
-                        + ablaufHinweis(ablauf))
+                        + ablaufHinweis(ablauf),
+                    masterHilfe: true)
         case .fehler(let titel, let hinweis):
             meldung(symbol: "exclamationmark.triangle.fill", farbe: .red, titel: titel, text: hinweis, protokoll: true)
         }
@@ -823,13 +826,14 @@ struct Druckleiste: View {
         switch a {
         case .automatisch: String(localized: "Der Riso druckt jetzt.")
         case .pauseVorMastern: String(localized: "Der Riso wartet vor dem Mastern: am Gerät Start drücken.")
-        case .pauseVorDruck: String(localized: "Der Riso macht den Master und wartet dann: am Gerät Start drücken.")
+        case .pauseVorDruck: ""
         case .autodruckAus: String(localized: "Autodruck ist aus: am Gerät weiter bedienen.")
         }
     }
 
     @ViewBuilder
-    private func meldung(symbol: String, farbe: Color, titel: String, text: String, protokoll: Bool = false) -> some View {
+    private func meldung(symbol: String, farbe: Color, titel: String, text: String, protokoll: Bool = false,
+                         masterHilfe: Bool = false) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Rectangle()
                 .fill(protokoll ? wp.warnung : wp.tinte)
@@ -840,6 +844,9 @@ struct Druckleiste: View {
                 Text(text).font(.system(size: 11)).foregroundStyle(wp.leise)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
+                if masterHilfe {
+                    MasterHilfeZeile()
+                }
                 if protokoll {
                     Button("Protokoll zeigen") { ProtokollFenster.zeigen() }
                         .buttonStyle(WPKnopfStil(klein: true))
@@ -852,5 +859,58 @@ struct Druckleiste: View {
                 .buttonStyle(WPKnopfStil(klein: true))
                 .help("Meldung schließen")
         }
+    }
+}
+
+private struct MasterHilfeZeile: View {
+    @Environment(\.wp) private var wp
+    @State private var offen = false
+
+    private static let bildBreite: CGFloat = 320
+    private static var bildName: String {
+        Bundle.main.preferredLocalizations.first == "en" ? "RisoPauseHilfe-en" : "RisoPauseHilfe"
+    }
+
+    var body: some View {
+        Button { offen.toggle() } label: {
+            HStack(spacing: 5) {
+                Text("Master wird nicht erstellt?").font(.system(size: 11)).foregroundStyle(wp.leise)
+                ZStack {
+                    Circle().strokeBorder(wp.tinte, lineWidth: 1)
+                    Text(verbatim: "?").font(.system(size: 10, weight: .semibold)).foregroundStyle(wp.tinte)
+                }
+                .frame(width: 15, height: 15)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help("Wo am Riso weitermachen?")
+        .popover(isPresented: $offen, arrowEdge: .leading) {
+            VStack(alignment: .leading, spacing: 8) {
+                if let bild = NSImage(named: Self.bildName) {
+                    Image(nsImage: bild)
+                        .resizable()
+                        .interpolation(.high)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: Self.bildBreite)
+                        .accessibilityLabel(Text("Display des Riso: unten rechts den Knopf „Pause“ antippen"))
+                }
+                Text("Tippe am Riso unten rechts auf „Pause“, um im darauffolgenden Menü den Master zu erstellen.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(wp.tinte)
+                    .frame(width: Self.bildBreite, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(12)
+            .background(wp.papier)
+        }
+        #if DEBUG
+        .onAppear {
+            let aktionen = ProcessInfo.processInfo.environment["RISO_FENSTERFOTO_AKTION"] ?? ""
+            if aktionen.split(separator: ",").contains("masterhilfe") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { offen = true }
+            }
+        }
+        #endif
     }
 }
