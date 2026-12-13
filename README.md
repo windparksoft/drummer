@@ -17,6 +17,18 @@ machine. to try it, see [get it running](#get-it-running): the notarized
 or a build of your own.
 
 
+<br>
+
+<p align="center"><sub>photo grainy floyd-steinberg</sub></p>
+
+![The main window with a book imposed on an a3 sheet in “Photo grainy”: page thumbnails in the sidebar on the left, columns of text and a photo in the middle, and the loupe pinned at 100 % on the photo, a hand waving in front of buildings as fine Floyd-Steinberg grain of 1 px.](docs/screenshots/photo-grainy-floyd-steinberg.webp)
+
+<br>
+
+<p align="center"><sub>text/line grainy</sub></p>
+
+![The main window with an eight-page zine of line drawings: page thumbnails in the sidebar on the left, the a3 sheet with the grainy dots in the middle, and the loupe pinned at 100 % on the handwritten title. on the right the “Text/Line” preset with line curve, Floyd-Steinberg and 1 px grain.](docs/screenshots/text-line-grainy.webp)
+
 ## what it does
 
 - **machines.** ez 5 (ez 5x0, ez 5x1), sf 9 (sf 9x5x, sf 9x50EII) and
@@ -33,8 +45,8 @@ or a build of your own.
 - **halftone.** four presets: “Photo screened” (71 lpi, 45°), “Photo
   grainy”, “Text/Line” and “Solid”. under “Details”: tone curve (photo or
   line), screen or grain, screen ruling, angle, grain size, noise and ink
-  spread. grain is error diffusion (floyd–steinberg or stucki) with grains
-  from one to four dots.
+  spread. grain is error diffusion (floyd–steinberg,
+  jarvis–judice–ninke, stucki and others) with grains from one to four dots.
 - **new screens.** “Supercell” keeps the dot grid of the usual halftone dots
   but has 255 tone levels at every ruling. “Smiley” prints the dots as small
   faces, each turned at random, in three sizes.
@@ -70,6 +82,18 @@ or a build of your own.
   settings. a flat, square look with a green, lilac or black accent, light,
   dark or following macOS. a history with one line per master and its time,
   summed per week and year (hold alt in “About”).
+
+<br>
+
+<p align="center"><sub>photo grainy jarvis-judice-ninke 4 px</sub></p>
+
+![A black-and-white photo of a dark hand in front of buildings on an a3 sheet, with Jarvis-Judice-Ninke and a grain of 4 px: the loupe at 100 % shows a plane just above a roof in coarse, clearly visible dots. under “Details” the label “Custom” and a button back to “Photo grainy”.](docs/screenshots/photo-grainy-jarvis-judice-ninke-4px.webp)
+
+<br>
+
+<p align="center"><sub>photo screened spekta 43 lpi, dark mode</sub></p>
+
+![The main window in dark mode with a photo of a hand reaching into a bright sky on an a3 sheet, screened with “Spekta (hybrid)” at 43 lpi and 15°: the loupe at 4× shows a regular grid of round dots in the dark hand, and a small plane among fine, randomly placed dots in the sky.](docs/screenshots/photo-screened-spekta-dark.webp)
 
 ## limits
 
