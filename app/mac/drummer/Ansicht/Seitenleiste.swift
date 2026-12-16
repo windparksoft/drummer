@@ -21,6 +21,7 @@ private struct WPSeitenleiste: View {
             ScrollViewReader { leser in
                 ScrollView {
                     VStack(spacing: 12) {
+                        if m.farbenAngeboten { FarbKopf(f: f) }
                         kopf
                         LazyVStack(spacing: 8) {
                             ForEach(1...m.seitenzahl, id: \.self) { nr in
@@ -80,7 +81,7 @@ private struct WPSeitenleiste: View {
     private func klick(_ nr: Int) {
         let tasten = NSEvent.modifierFlags
         var neu = m.auswahl
-        if tasten.contains(.command) {
+        if tasten.contains(.command) || (m.einfach && m.einfachHoechstens > 1 && !tasten.contains(.shift)) {
             if neu.contains(nr), neu.count > 1 { neu.remove(nr) } else { neu.insert(nr) }
         } else if tasten.contains(.shift) {
             let a = m.aktuelleSeite
@@ -99,13 +100,18 @@ private struct WPSeitenZeile: View {
     let f: WPFarben
     let klick: () -> Void
     @State private var bild: NSImage?
+    @State private var farbbild: NSImage?
 
     static let breite: CGFloat = 110
 
     var body: some View {
         VStack(spacing: 8) {
             Group {
-                if let bild {
+                if m.farbmodus, let farbbild {
+                    Image(nsImage: farbbild)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                } else if !m.farbmodus, let bild {
                     Image(nsImage: bild)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
@@ -138,21 +144,29 @@ private struct WPSeitenZeile: View {
                 }
             }
             .font(.system(size: 12))
-            if m.zweifarbig, let bt = m.blattUndTrommel(nr) {
+            if let ohne = m.ohneFarbeText(nr) {
+                Text(verbatim: ohne)
+                    .font(.system(size: 11))
+                    .foregroundStyle(ausgewaehlt ? f.wahlText : f.leise)
+                    .help(String(localized: "Seite \(nr) hat nichts in den Farben, die gedruckt werden: sie wird nicht gedruckt."))
+            }
+            if m.zweifarbig, !m.farbmodus, let bt = m.blattUndTrommel(nr) {
                 let ink = m.farbauftrag.ink(trommel: bt.trommel)
                 VStack(spacing: 2) {
                     HStack(spacing: 5) {
                         Image(nsImage: Inkmuster.bild(ink, groesse: 8, eckig: true))
                         Text("Blatt \(bt.blatt) · Trommel \(bt.trommel)")
                     }
-                    if trommel2Leer {
-                        Text("Trommel 2 leer")
+                    if let leer = leereTrommel {
+                        Text("Trommel \(leer) leer")
                     }
                 }
                 .font(.system(size: 11))
                 .foregroundStyle(ausgewaehlt ? f.wahlText : f.leise)
-                .help(trommel2Leer
+                .help(leereTrommel == 2
                       ? String(localized: "Seite \(nr) hat kein Gegenstück: auf dem letzten Blatt bleibt Trommel 2 leer.")
+                      : leereTrommel == 1
+                      ? String(localized: "Seite \(nr) liegt allein auf Trommel 2: Trommel 1 bekommt einen leeren Master.")
                       : String(localized: "Auf Blatt \(bt.blatt), Trommel \(bt.trommel) (\(ink.name))"))
             }
         }
@@ -164,7 +178,7 @@ private struct WPSeitenZeile: View {
         .onTapGesture(perform: klick)
         .padding(.horizontal, 12)
         .overlay(alignment: .leading) {
-            if m.zweifarbig, m.blattUndTrommel(nr) != nil, ersteDesBlatts || zweiteDesBlatts {
+            if m.zweifarbig, !m.farbmodus, m.blattUndTrommel(nr) != nil, ersteDesBlatts || zweiteDesBlatts {
                 Rectangle()
                     .fill(f.tinte)
                     .frame(width: 1.5)
@@ -179,6 +193,10 @@ private struct WPSeitenZeile: View {
         .task(id: m.url) {
             bild = m.pdf?.page(at: nr - 1)?.thumbnail(of: CGSize(width: 240, height: 240), for: .cropBox)
         }
+        .task(id: m.farbbildSchluessel(nr)) {
+            guard let k = m.farbbildSchluessel(nr) else { return }
+            if let b = await m.farbbild(k) { farbbild = b }
+        }
     }
 
     private var gedruckt: Bool {
@@ -186,7 +204,9 @@ private struct WPSeitenZeile: View {
     }
     private var ausgewaehlt: Bool { m.auswahl.contains(nr) }
     private var schonGesendet: Bool { m.istGesendet(nr) }
-    private var ausgegraut: Bool { (!m.einfach && !gedruckt) || (m.gesendeteAusgrauen && schonGesendet) }
+    private var ausgegraut: Bool {
+        (!m.einfach && !gedruckt) || (m.gesendeteAusgrauen && schonGesendet) || !m.hatFarbe(nr)
+    }
 
     private var ersteDesBlatts: Bool {
         guard let bt = m.blattUndTrommel(nr), bt.trommel == 1 else { return false }
@@ -199,9 +219,10 @@ private struct WPSeitenZeile: View {
         return m.blaetter[bt.blatt - 1][0] == nr - 1
     }
 
-    private var trommel2Leer: Bool {
-        guard let bt = m.blattUndTrommel(nr) else { return false }
-        return m.blaetter[bt.blatt - 1].count == 1
+    private var leereTrommel: Int? {
+        guard let bt = m.blattUndTrommel(nr) else { return nil }
+        let st = m.blattStellen(bt.blatt)
+        return st[0] == nil ? 1 : st[1] == nil ? 2 : nil
     }
 }
 
@@ -221,5 +242,70 @@ private struct WPTrichter: View {
         .stroke(farbe, style: StrokeStyle(lineWidth: 1, lineJoin: .miter))
         .frame(width: 14, height: 12)
         .accessibilityHidden(true)
+    }
+}
+
+private struct FarbKopf: View {
+    @Environment(AppModell.self) private var m
+    let f: WPFarben
+
+    var body: some View {
+        @Bindable var m = m
+        VStack(alignment: .leading, spacing: 8) {
+            WPSegment(auswahl: $m.seitenansicht, optionen: [
+                WPOption(.seiten, "Seiten", hilfe: String(localized: "Die ganzen Seiten")),
+                WPOption(.farben, "Farben", hilfe: String(localized: "Je Seite der Auszug der Schmuckfarben")),
+            ], breite: nil)
+            if m.farbmodus {
+                if m.profil.trommeln < 2 { farbMenue } else { zuordnen }
+            }
+            Toggle("Alles überdrucken", isOn: $m.allesUeberdrucken)
+                .font(.system(size: 12))
+                .help("Überlappende Farben überdrucken sich, statt sich auszusparen.")
+        }
+        .padding(.horizontal, 12)
+    }
+
+    private var farbMenue: some View {
+        let a = m.farbanalyse
+        let jetzt = m.farbzuordnung.farbe.flatMap { a?.info($0) }
+        return HStack(spacing: 6) {
+            Text("Farbe")
+                .font(.system(size: 12))
+            WPMenue(text: jetzt?.name ?? "–", bild: jetzt.map { Inkmuster.bild($0.muster, groesse: 10, eckig: true) },
+                    breite: 116) {
+                (a?.farben ?? []).map { i in
+                    WPEintrag(titel: i.name, bild: Inkmuster.bild(i.muster, eckig: true), an: i.farbe == jetzt?.farbe) {
+                        m.farbzuordnung.farbe = i.farbe
+                    }
+                }
+            }
+            .help("Welche Farbe des PDF gedruckt wird")
+        }
+    }
+
+    private var zuordnen: some View {
+        let fa = m.farbauftrag
+        let trommeln: [(Int, Ink)] = fa.zweifarbig ? [(1, fa.ink), (2, fa.ink2)] : [(fa.trommel, fa.ink)]
+        return VStack(alignment: .leading, spacing: 4) {
+            Button("Farben zuordnen …") { FarbenZuordnenFenster.zeigen(m) }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .help("PDF-Farben auf die Inks verteilen")
+            ForEach(trommeln, id: \.0) { t, ink in
+                let farben = m.farbenFuer(trommel: t)
+                let namen = (m.farbanalyse?.farben ?? []).filter { farben.contains($0.farbe) }.map(\.name)
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Image(nsImage: Inkmuster.bild(ink, groesse: 8, eckig: true))
+                    Text(verbatim: "\(t)")
+                        .monospacedDigit()
+                    Text(verbatim: namen.isEmpty ? "–" : namen.joined(separator: ", "))
+                        .lineLimit(2)
+                        .foregroundStyle(namen.isEmpty ? f.leise : f.tinte)
+                }
+                .font(.system(size: 11))
+                .help(namen.isEmpty ? String(localized: "Trommel \(t) (\(ink.name)): keine Farbe zugeordnet")
+                                    : String(localized: "Trommel \(t) (\(ink.name)): \(namen.joined(separator: ", "))"))
+            }
+        }
     }
 }

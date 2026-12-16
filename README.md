@@ -10,8 +10,8 @@ later, speaks english and german,
 and is written in swift with a small engine in c that turns each page into
 the dots the riso prints.
 
-**status:** early. the engine has printed on an ez 570; the app itself
-and the sf 9 and mz 7 profiles still wait for their first run on a real
+**status:** early. the engine has printed on an ez 570 and an mz 770; the
+app itself and the sf 9 profile still wait for their first run on a real
 machine. to try it, see [get it running](#get-it-running): the notarized
 [`drummer.dmg`](https://github.com/windparksoft/drummer/releases/latest/download/drummer.dmg)
 or a build of your own.
@@ -55,6 +55,10 @@ or a build of your own.
   density. the sidebar shows which page lands on which sheet and drum.
   single colour prints on either drum. a list of 22 riso inks and “Custom”;
   tick the ones you have as drums.
+- **spot colours.** a pdf with spot colours prints one master per colour,
+  with knockouts and overprinting as the pdf says. on the mz 7 the colours
+  go onto your inks, two of them in one pass. see
+  [spot colours](#spot-colours).
 - **sheet.** every paper size of the machine and custom sizes from 10 × 10
   to 340 × 440 mm. size 100 %, “Shrink only”, “Scale to fit” or a value of
   your own; rotation automatic or fixed; offset in mm. a small arrow next to
@@ -78,6 +82,8 @@ or a build of your own.
 - **log.** everything the app does, with timestamps, the usb device and every
   job laid out line by line. “Save Error Report…” zips the log, a
   description of the device and, on request, the last job.
+- **new versions.** if you want, drummer checks at launch whether there is a
+  newer release and shows a yellow banner with a link to it. off by default.
 - **and also.** english and german, following macOS or chosen in the
   settings. a flat, square look with a green, lilac or black accent, light,
   dark or following macOS. a history with one line per master and its time,
@@ -95,6 +101,56 @@ or a build of your own.
 
 ![The main window in dark mode with a photo of a hand reaching into a bright sky on an a3 sheet, screened with “Spekta (hybrid)” at 43 lpi and 15°: the loupe at 4× shows a regular grid of round dots in the dark hand, and a small plane among fine, randomly placed dots in the sky.](docs/screenshots/photo-screened-spekta-dark.webp)
 
+## spot colours
+
+a pdf from illustrator, indesign or affinity can carry its colours as spot
+colours: one named colour for each ink, such as “Riso Fluorescent Pink”.
+drummer prints each of them as its own master and keeps knockouts and
+overprinting as the pdf says. it uses MuPDF for this; pages without spot
+colours stay with macOS as before.
+
+- **pages | colours.** if a page has two or more separations, the sidebar
+  shows “Pages | Colours” and the pdf opens in “Colours”. every page then
+  shows as the separation that will be printed. a page with nothing in that
+  colour is grey and is not printed. grey, rgb and cmyk together form one
+  more colour, “Other colours”.
+- **one drum.** on the ez 5 and sf 9, the menu “Colour” picks one colour for
+  the whole pdf. print it, change the drum, pick the next colour and print
+  again.
+- **two drums.** on the mz 7, “Assign Colours…” opens a small window with
+  one row for each colour of the pdf: pick its ink from the menu next to it.
+  the inks in your drums come first. a colour named like an ink starts on
+  it. each drum prints the colours of its ink, and with “Print on: Both”
+  every page is one sheet with two masters, one per drum. several colours on
+  one ink make one master; what is not assigned is not printed.
+- **overprint all.** without it, overlapping colours knock each other out as
+  the pdf says. with it, every colour prints in full, as if the whole file
+  were set to overprint.
+- **swatches.** Settings › Inks › “Save as Swatches…” saves the ticked inks
+  as an .ase file for illustrator, indesign or affinity. lay out with these
+  swatches, and every colour is already on its ink.
+
+<br>
+
+<p align="center"><sub>spot colours on the ez 5: knocked out, then “Overprint All”</sub></p>
+
+<p align="center">
+<img src="docs/screenshots/spot-colours-ez5-knockout.webp" width="49%" alt="The main window on an ez 5 in “Colours”, with the menu “Colour” on “Riso Fluorescent Pink”: the a4 page shows as its pink separation in black and white, a grid of tints with a white half disc where the blue disc on top knocks the pink out. the loupe, pinned at 4× on the edge of the disc, shows white on the left and screen dots on the right.">
+<img src="docs/screenshots/spot-colours-ez5-overprint-all.webp" width="49%" alt="The same page with “Overprint All” ticked: the disc is gone from the pink separation, and the loupe on its edge shows screen dots on both sides.">
+</p>
+
+<br>
+
+<p align="center"><sub>assign colours on the mz 7</sub></p>
+
+<p align="center"><img src="docs/screenshots/spot-colours-mz7-assign.webp" width="360" alt="The small window “Assign Colours”: one row for each of the three colours of the pdf, with its ink in a menu on the right. Riso Medium Blue is on Medium Blue, marked as drum 1, Riso Fluorescent Pink on Fluorescent Pink, drum 2, and Riso Yellow on Yellow."></p>
+
+<br>
+
+<p align="center"><sub>spot colours on the mz 7: one page, both drums</sub></p>
+
+![The main window on an mz 7 with “Print on: Both”: the sidebar lists 1 Riso Medium Blue and 2 Riso Fluorescent Pink, and the one-page pdf makes one a3 sheet with two masters, shown on top of each other in the ink colours. the loupe, pinned at 4× on the blue disc, shows blue dots alone on the left, where the pink is knocked out, and blue and pink dots at two angles on the right.](docs/screenshots/spot-colours-mz7-both-drums.webp)
+
 ## limits
 
 drummer prints pdfs on one riso over usb, nothing more.
@@ -111,9 +167,14 @@ drummer prints pdfs on one riso over usb, nothing more.
 
 ## privacy
 
-drummer runs locally. it never goes online: no statistics, no crash reports,
-no ads, no account.
+drummer runs locally: no statistics, no crash reports, no ads, no account. it
+never goes online unless you switch on “Check for a new version at launch”
+(off by default).
 
+- **new versions.** with the check on, drummer asks github at every launch
+  for the latest release. it sends nothing about you, your mac or your jobs;
+  github sees your ip address, as with any web page. nothing is downloaded or
+  installed by itself.
 - **log.** `~/Library/Logs/drummer/drummer.log`, at most 5 MB, then it
   rolls over. it contains your user name but no file names. both do go to
   the riso, which shows the file name as the job name, so a kept last job
@@ -175,7 +236,27 @@ or your computer.
 
 drummer is free software under the
 [GNU General Public License, version 3](LICENSE) or later, without any
-warranty. it uses only the frameworks that come with macOS.
+warranty.
+
+for spot colours, drummer contains [MuPDF](https://mupdf.com) 1.28.7 by
+Artifex Software, under the GNU Affero General Public License, version 3.
+`tools/mupdf-holen.sh` downloads and builds it; each release has the
+unchanged MuPDF source archive next to the DMG. MuPDF brings these, each
+under its own licence:
+
+- FreeType (FreeType License). portions of this software are copyright ©
+  The FreeType Project (https://freetype.org). all rights reserved.
+- jbig2dec (AGPL-3.0)
+- Little CMS, Artifex's lcms2mt fork (MIT)
+- libjpeg (IJG). this software is based in part on the work of the
+  Independent JPEG Group.
+- OpenJPEG (BSD-2-Clause)
+- zlib (zlib License)
+- the URW++ base 14 fonts (SIL Open Font License 1.1)
+
+the app carries all these licence texts in one file, `Lizenzen.txt` (in
+drummer under Settings › About › “Licences” › “Licence Texts”); the build
+puts it together from the MuPDF source. everything else comes with macOS.
 
 ## support
 

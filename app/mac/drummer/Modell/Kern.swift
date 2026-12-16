@@ -107,9 +107,9 @@ nonisolated final class KernLauf {
         return .kern(t)
     }
 
-    func seite(_ grau: Graubild, format f: Papierformat, vorschauNummer: Int? = nil) throws -> Punktbild {
-        if let nummer = vorschauNummer { riso_kern_seitennummer(k, Int32(nummer)) }
-        let rc: Int32 = f.ppd.withCString { ppd in
+    private func mitMass(_ grau: Graubild, _ f: Papierformat,
+                         _ arbeit: (inout riso_seitenmass) -> Int32) -> Int32 {
+        f.ppd.withCString { ppd in
             var m = riso_seitenmass()
             m.px_breite = UInt32(grau.breite)
             m.px_hoehe = UInt32(grau.hoehe)
@@ -124,6 +124,19 @@ nonisolated final class KernLauf {
             m.blatt_breite_pt = Int32(f.ptBreite)
             m.blatt_hoehe_pt = Int32(f.ptLaenge)
             m.ganzes_blatt = 0
+            return arbeit(&m)
+        }
+    }
+
+    func leererAuszug(_ grau: Graubild, format f: Papierformat) throws {
+        let rc = mitMass(grau, f) { m in riso_kern_leerer_auszug(k, &m) }
+        if rc != 0 { throw fehler() }
+        if protokoll { Protokoll.shared.schreib(.auftrag, "  leerer Auszug (leerer Master)") }
+    }
+
+    func seite(_ grau: Graubild, format f: Papierformat, vorschauNummer: Int? = nil) throws -> Punktbild {
+        if let nummer = vorschauNummer { riso_kern_seitennummer(k, Int32(nummer)) }
+        let rc: Int32 = mitMass(grau, f) { m in
             if protokoll {
                 Protokoll.shared.schreib(.auftrag, String(
                     format: "  an den Kern: Graubild %u × %u px, %u × %u dpi, Format %@, Blatt %d × %d mm, Ränder links %.2f / oben %.2f / unten %.2f pt",

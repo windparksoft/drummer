@@ -15,13 +15,12 @@ enum ProtokollFenster {
 
     static func zeigen() {
         if fenster == nil {
-            let inhalt = NSHostingController(rootView: ProtokollAnsicht())
-            let f = NSWindow(contentViewController: inhalt)
-            f.title = String(localized: "Protokoll")
-            f.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+            let f = wpFensterAnlegen(String(localized: "Protokoll"),
+                                     stil: [.closable, .miniaturizable, .resizable]) {
+                ProtokollAnsicht()
+            }
             f.setContentSize(NSSize(width: 860, height: 560))
             f.minSize = NSSize(width: 560, height: 320)
-            f.isReleasedWhenClosed = false
             f.setFrameAutosaveName("Protokoll")
             if !f.setFrameUsingName("Protokoll") { f.center() }
             fenster = f

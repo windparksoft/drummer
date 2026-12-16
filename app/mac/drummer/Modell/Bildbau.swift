@@ -32,14 +32,15 @@ nonisolated enum Bildbau {
 
     struct Feinraster: Sendable, Equatable {
         let sx, sy, r: Int
+        private static let dpi = 4800
 
         init(_ a: Aufloesung, zulauf: Int?) {
-            let zelle = 25_400.0 / 2400
+            let zelle = 25_400.0 / Double(Self.dpi)
             let r = Int((Double(zulauf ?? 0) / zelle).rounded())
             guard r > 0 else { sx = 1; sy = 1; self.r = 0; return }
             self.r = r
-            sx = max(1, Int((Double(2400) / Double(a.x)).rounded()))
-            sy = max(1, Int((Double(2400) / Double(a.y)).rounded()))
+            sx = max(1, Int((Double(Self.dpi) / Double(a.x)).rounded()))
+            sy = max(1, Int((Double(Self.dpi) / Double(a.y)).rounded()))
         }
     }
 
@@ -54,6 +55,9 @@ nonisolated enum Bildbau {
         let woerter = max(1, (feinBreite + 63) / 64)
         let feinZeilen = pb.zeilen * sy
 
+        let passtInsWort = sx < 64 && 64 % sx == 0
+        let punktmaske: UInt64 = passtInsWort ? (1 << UInt64(sx)) - 1 : 0
+
         var zeilen: [Int: [UInt64]] = [:]
         func zeile(_ y: Int, _ b: UnsafeBufferPointer<UInt8>) -> [UInt64] {
             if let z = zeilen[y] { return z }
@@ -66,19 +70,25 @@ nonisolated enum Bildbau {
                     if byte == 0 { c = (c | 7) + 1; continue }
                     if byte & (0x80 >> UInt8(c & 7)) != 0 {
                         let i0 = (c - spA) * sx
-                        for i in i0..<(i0 + sx) { z[i >> 6] |= 1 << UInt64(i & 63) }
+                        if passtInsWort {
+                            z[i0 >> 6] |= punktmaske << UInt64(i0 & 63)
+                        } else {
+                            for i in i0..<(i0 + sx) { z[i >> 6] |= 1 << UInt64(i & 63) }
+                        }
                     }
                     c += 1
                 }
-                if r > 0 {
+                var rest = r, stueck = sx
+                while rest > 0 {
+                    let k = min(rest, stueck, 63)
                     let q = z
-                    for k in 1...r {
-                        for j in 0..<woerter {
-                            let hoch = q[j] << UInt64(k) | (j > 0 ? q[j - 1] >> UInt64(64 - k) : 0)
-                            let tief = q[j] >> UInt64(k) | (j + 1 < woerter ? q[j + 1] << UInt64(64 - k) : 0)
-                            z[j] |= hoch | tief
-                        }
+                    for j in 0..<woerter {
+                        let hoch = q[j] << UInt64(k) | (j > 0 ? q[j - 1] >> UInt64(64 - k) : 0)
+                        let tief = q[j] >> UInt64(k) | (j + 1 < woerter ? q[j + 1] << UInt64(64 - k) : 0)
+                        z[j] |= hoch | tief
                     }
+                    rest -= k
+                    stueck += 2 * k
                 }
             }
             zeilen[y] = z
@@ -88,6 +98,8 @@ nonisolated enum Bildbau {
         var aus = [UInt8](repeating: 255, count: w * h)
         var zaehler = [Int](repeating: 0, count: w)
         var feld = [UInt64](repeating: 0, count: woerter)
+        var jeZeile = [Int](repeating: 0, count: w)
+        var davor: ClosedRange<Int>?
         pb.bits.withUnsafeBytes { roh in
             let b = roh.bindMemory(to: UInt8.self)
             for zy in 0..<h {
@@ -96,15 +108,20 @@ nonisolated enum Bildbau {
                 for t in ta..<tb {
                     let ga = max(0, t - r), gb = min(feinZeilen - 1, t + r)
                     guard ga <= gb, spB > spA else { continue }
-                    for j in 0..<woerter { feld[j] = 0 }
-                    for y in (ga / sy)...(gb / sy) {
-                        let z = zeile(y, b)
-                        for j in 0..<woerter { feld[j] |= z[j] }
+                    let zeilenHier = (ga / sy)...(gb / sy)
+                    if zeilenHier != davor {
+                        davor = zeilenHier
+                        for j in 0..<woerter { feld[j] = 0 }
+                        for y in zeilenHier {
+                            let z = zeile(y, b)
+                            for j in 0..<woerter { feld[j] |= z[j] }
+                        }
+                        for i in 0..<w {
+                            let a = max(0, x0 + i * kx - ursprung), e = min(feinBreite, x0 + (i + 1) * kx - ursprung)
+                            jeZeile[i] = a < e ? Self.bits(feld, von: a, bis: e) : 0
+                        }
                     }
-                    for i in 0..<w {
-                        let a = max(0, x0 + i * kx - ursprung), e = min(feinBreite, x0 + (i + 1) * kx - ursprung)
-                        if a < e { zaehler[i] += Self.bits(feld, von: a, bis: e) }
-                    }
+                    for i in 0..<w { zaehler[i] += jeZeile[i] }
                 }
                 let bleibt = max(0, (y0 + (zy + 1) * ky - r) / sy)
                 for y in zeilen.keys where y < bleibt { zeilen[y] = nil }

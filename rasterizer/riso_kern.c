@@ -36,6 +36,13 @@ struct seite {
     size_t bpl_out;
 };
 
+struct zelt {
+    int w, pos;
+    uint32_t *h, *r, *s1, *s2;
+};
+
+#define ZEICH_RING 80
+
 struct riso_kern {
     struct riso_optionen o;
     riso_senke senke;
@@ -77,6 +84,18 @@ struct riso_kern {
     float rhist[16];
     unsigned char hilbert[32 * 32][2];
     unsigned rnd_state;
+
+    int zn, zul_um;
+    float frei;
+    float *deck;
+    unsigned char *tinte, *tz[5];
+    uint16_t *maske, *mz[5];
+
+    int zeich_ein, zeich_rx1, zeich_rx2;
+    struct zelt zt[4];
+    uint32_t *zeich_tmp;
+    unsigned char *zeich_grau, *zeich_aus;
+    uint16_t *zeich_mittel;
 };
 
 static void meld(riso_kern_t *k, int stufe, const char *fmt, ...)
@@ -406,6 +425,10 @@ void riso_optionen_pruefen(struct riso_optionen *o, riso_log log, void *logziel)
         o->noise = 0;
     if (o->noise > 100)
         o->noise = 100;
+    if (o->zeichnung < 0)
+        o->zeichnung = 0;
+    if (o->zeichnung > 100)
+        o->zeichnung = 100;
     if (o->copies < 1)
         o->copies = 1;
     if (!o->xdpi && !o->ydpi) {
@@ -760,6 +783,8 @@ static void auszug_kopf(riso_kern_t *k)
     cmd(k, "&1&M");
 }
 
+static void zeichnung_frei(riso_kern_t *k);
+
 static void seite_frei(riso_kern_t *k)
 {
     free(k->grau);   k->grau = NULL;
@@ -772,6 +797,10 @@ static void seite_frei(riso_kern_t *k)
     free(k->on);     k->on = NULL;
     free(k->band);   k->band = NULL;
     free(k->ebuf);   k->ebuf = NULL;
+    free(k->deck);   k->deck = NULL;
+    free(k->tinte);  k->tinte = NULL;
+    free(k->maske);  k->maske = NULL;
+    zeichnung_frei(k);
 }
 
 #define RIEM_B 32
@@ -791,6 +820,7 @@ const char *riso_diffusion_name(int d)
     case RISO_DIFF_RIEMERSMA:    return "Riemersma";
     case RISO_DIFF_SIERRA_LITE:  return "Sierra-2-4A";
     case RISO_DIFF_SIERRA:       return "Sierra";
+    case RISO_DIFF_ZULAUF:       return "Diffusion mit Zulauf";
     default:                     return "wie bisher";
     }
 }
@@ -815,6 +845,95 @@ static void hilbert_punkt(int n, int d, int *x, int *y)
         t /= 4;
     }
 }
+
+#define ZUL_BEZUG 25
+
+#define ZUL_FLACH 50
+
+#define ZUL_MAX 14
+static const signed char zul_dx[ZUL_MAX] = { -1, 0, 1, -1, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1 };
+static const signed char zul_dy[ZUL_MAX] = { -1, -1, -1, 0, 0, 1, 1, 1, -2, -2, -2, 2, 2, 2 };
+static const unsigned char zul_gegen[ZUL_MAX] = { 7, 6, 5, 4, 3, 2, 1, 0, 13, 12, 11, 10, 9, 8 };
+
+#define ZUL_LICHT 0.3f
+#define ZUL_TIEF 0.2f
+
+#define ZUL_SX 32
+#define ZUL_SY 16
+#define ZUL_WORTE (ZUL_SX * ZUL_SY / 64)
+
+static int zulauf_vorbereiten(riso_kern_t *k)
+{
+#pragma STDC FP_CONTRACT OFF
+    double a = k->gx * 25400.0 / k->xdpi, b = k->gy * 25400.0 / k->ydpi;
+    double s = a > 1.5 * b ? ZUL_FLACH : a;
+    uint64_t nachbar[ZUL_MAX][ZUL_WORTE], *menge;
+    size_t breit = (size_t)k->ncx + 2, m, anzahl;
+    int n, i, j;
+
+    if (k->o.spread < s)
+        s = k->o.spread;
+    k->zul_um = (int)(s + 0.5);
+    k->zn = s >= b ? 14 : 8;
+    anzahl = (size_t)1 << k->zn;
+    k->deck = malloc(anzahl * sizeof(float));
+    k->tinte = malloc(5 * breit);
+    k->maske = calloc(5 * breit, sizeof(uint16_t));
+    menge = malloc(anzahl * sizeof *menge * ZUL_WORTE);
+    if (!k->deck || !k->tinte || !k->maske || !menge) {
+        free(menge);
+        return -1;
+    }
+
+    memset(nachbar, 0, sizeof nachbar);
+    for (n = 0; n < k->zn; n++)
+        for (j = 0; j < ZUL_SY; j++)
+            for (i = 0; i < ZUL_SX; i++) {
+                double x = (i + 0.5) * a / ZUL_SX, y = (j + 0.5) * b / ZUL_SY;
+                double dx = zul_dx[n] < 0 ? x : zul_dx[n] > 0 ? a - x : 0;
+                double dy = zul_dy[n] < 0 ? y - (zul_dy[n] + 1) * b
+                          : zul_dy[n] > 0 ? zul_dy[n] * b - y : 0;
+                int bit = j * ZUL_SX + i;
+
+                if (dx * dx + dy * dy <= s * s)
+                    nachbar[n][bit >> 6] |= (uint64_t)1 << (bit & 63);
+            }
+    memset(menge, 0, sizeof *menge * ZUL_WORTE);
+    k->deck[0] = 0;
+    for (m = 1; m < anzahl; m++) {
+        const uint64_t *vor = menge + (m & (m - 1)) * ZUL_WORTE;
+        uint64_t *hier = menge + m * ZUL_WORTE;
+        int zahl = 0;
+
+        n = __builtin_ctz((unsigned)m);
+        for (i = 0; i < ZUL_WORTE; i++) {
+            hier[i] = vor[i] | nachbar[n][i];
+            zahl += __builtin_popcountll(hier[i]);
+        }
+        k->deck[m] = (float)zahl / (ZUL_SX * ZUL_SY);
+    }
+    free(menge);
+    k->frei = 1;
+    for (n = 0; n < k->zn; n++)
+        k->frei += k->deck[(size_t)1 << n];
+
+    memset(k->tinte, 1, 5 * breit);
+    for (i = 0; i < 5; i++) {
+        k->tz[i] = k->tinte + i * breit + 1;
+        k->mz[i] = k->maske + i * breit + 1;
+        if (i >= 2 && i - 2 < k->ncy)
+            memset(k->tz[i], 0, (size_t)k->ncx);
+    }
+
+    a = 25400.0 / k->xdpi;
+    b = 25400.0 / k->ydpi;
+    s = (a + 2 * ZUL_BEZUG) * (b + 2 * ZUL_BEZUG) / (a * b);
+    for (i = 0; i < 256; i++)
+        k->lut[i] = (float)(1.0 - pow(1.0 - k->kurve_korn[i] / 65535.0, s));
+    return 0;
+}
+
+static int zeichnung_vorbereiten(riso_kern_t *k);
 
 static int korn_vorbereiten(riso_kern_t *k)
 {
@@ -855,12 +974,14 @@ static int korn_vorbereiten(riso_kern_t *k)
     k->on   = calloc((size_t)k->zr * k->ncx, 1);
     k->band = malloc((size_t)W * k->gy * k->zr);
     k->ebuf = calloc(3 * (size_t)(k->ncx + 4), sizeof(float));
-    if (k->verf == RISO_DIFF_ADAPTIV) {
+    if (k->verf == RISO_DIFF_ADAPTIV || k->verf == RISO_DIFF_ZULAUF)
         k->voll = calloc((size_t)k->zr * k->ncx, sizeof(float));
+    if (k->verf == RISO_DIFF_ADAPTIV)
         k->vvor = calloc((size_t)k->ncx, sizeof(float));
-    }
     if (!k->sum || !k->cnt || !k->on || !k->band || !k->ebuf ||
-        (k->verf == RISO_DIFF_ADAPTIV && (!k->voll || !k->vvor))) {
+        (k->verf == RISO_DIFF_ADAPTIV && (!k->voll || !k->vvor)) ||
+        (k->verf == RISO_DIFF_ZULAUF && (!k->voll || zulauf_vorbereiten(k))) ||
+        (k->o.zeichnung && zeichnung_vorbereiten(k))) {
         meld(k, 2, "kein Speicher");
         return -1;
     }
@@ -885,8 +1006,12 @@ static int korn_vorbereiten(riso_kern_t *k)
               ? blau_breit : blau_quadratisch;
 
     meld(k, 0, "Korn %dx%d px, %s, Tonwertexponent %.3f, Rauschen %d %%",
-         k->gx, k->gy, riso_diffusion_name(k->verf), ex,
+         k->gx, k->gy, riso_diffusion_name(k->verf), k->verf == RISO_DIFF_ZULAUF ? 1.0 : ex,
          k->verf == RISO_DIFF_BLAURAUSCHEN ? 0 : k->o.noise);
+    if (k->verf == RISO_DIFF_ZULAUF)
+        meld(k, 0, "  Zulauf %d um, gerechnet mit %d, %d Nachbarn", k->o.spread, k->zul_um, k->zn);
+    if (k->o.zeichnung)
+        meld(k, 0, "  Zeichnung %d %%", k->o.zeichnung);
     return 0;
 }
 
@@ -1259,6 +1384,101 @@ static void korn_riemersma(riso_kern_t *k)
     k->zf = 0;
 }
 
+static void zulauf_tinte(riso_kern_t *k, int c)
+{
+    int n;
+
+    k->tz[2][c] = 1;
+    for (n = 0; n < k->zn; n++)
+        k->mz[2 + zul_dy[n]][c + zul_dx[n]] |= (uint16_t)(1u << zul_gegen[n]);
+}
+
+static void korn_zulauf(riso_kern_t *k)
+{
+#pragma STDC FP_CONTRACT OFF
+    float amp = k->frei * k->amp, ganz = 1.0f / (float)(k->gx * k->gy);
+    int dir = (k->cy & 1) ? -1 : 1;
+    int flach = k->gx * (double)k->ydpi > 1.5 * k->gy * (double)k->xdpi;
+    int i, n;
+    float *tmp;
+    unsigned char *t0;
+    uint16_t *m0;
+
+    for (i = 0; i < k->ncx; i++) {
+        int c = dir > 0 ? i : k->ncx - 1 - i;
+        float teil = (float)k->cnt[c] * ganz, ziel, t, neu, e;
+
+        if (!k->cnt[c]) {
+            k->on[c] = 0;
+            if (k->voll[c] > 0)
+                zulauf_tinte(k, c);
+            continue;
+        }
+        ziel = k->sum[c] / (float)k->cnt[c];
+        neu = 1.0f - k->deck[k->mz[2][c]];
+        for (n = 0; n < k->zn; n++) {
+            const int x = c + zul_dx[n], z = 2 + zul_dy[n];
+
+            if (!k->tz[z][x]) {
+                unsigned m = k->mz[z][x];
+
+                neu += k->deck[m | 1u << zul_gegen[n]] - k->deck[m];
+            }
+        }
+        t = ziel < ZUL_LICHT ? ZUL_TIEF + (0.5f - ZUL_TIEF) / ZUL_LICHT * ziel : 0.5f;
+        t *= neu;
+        if (amp > 0)
+            t += amp * (rnd01(k) - 0.5f);
+        k->on[c] = ziel + k->e0[c] > t;
+        if (k->on[c] || k->voll[c] * ganz >= 0.5f)
+            zulauf_tinte(k, c);
+        e = ziel * teil + k->e0[c] - (k->on[c] ? neu * teil : 0.0f);
+        if (e > k->frei) e = k->frei;
+        if (e < -k->frei) e = -k->frei;
+        if (flach) {
+            e *= 1.0f / 32.0f;
+            k->e0[c + dir] += 10 * e;
+            k->e1[c - dir] += 5 * e;
+            k->e1[c]       += 8 * e;
+            k->e1[c + dir] += 3 * e;
+            k->e2[c - dir] += 1 * e;
+            k->e2[c]       += 4 * e;
+            k->e2[c + dir] += 1 * e;
+        } else {
+            e *= 1.0f / 42.0f;
+            k->e0[c + dir]     += 8 * e;
+            k->e0[c + 2 * dir] += 4 * e;
+            k->e1[c - 2 * dir] += 2 * e;
+            k->e1[c - dir]     += 4 * e;
+            k->e1[c]           += 8 * e;
+            k->e1[c + dir]     += 4 * e;
+            k->e1[c + 2 * dir] += 2 * e;
+            k->e2[c - 2 * dir] += 1 * e;
+            k->e2[c - dir]     += 2 * e;
+            k->e2[c]           += 4 * e;
+            k->e2[c + dir]     += 2 * e;
+            k->e2[c + 2 * dir] += 1 * e;
+        }
+    }
+
+    tmp = k->e0 - 2;
+    k->e0 = k->e1;
+    k->e1 = k->e2;
+    k->e2 = tmp + 2;
+    memset(k->e2 - 2, 0, (size_t)(k->ncx + 4) * sizeof(float));
+
+    t0 = k->tz[0];
+    m0 = k->mz[0];
+    for (i = 0; i < 4; i++) {
+        k->tz[i] = k->tz[i + 1];
+        k->mz[i] = k->mz[i + 1];
+    }
+    k->tz[4] = t0;
+    k->mz[4] = m0;
+    memset(t0, k->cy + 3 >= k->ncy, (size_t)k->ncx);
+    memset(m0 - 1, 0, ((size_t)k->ncx + 2) * sizeof(uint16_t));
+}
+
 static void korn_zellreihe(riso_kern_t *k)
 {
     k->zrows[k->zf++] = k->band_rows;
@@ -1270,7 +1490,10 @@ static void korn_zellreihe(riso_kern_t *k)
         if (k->zf == 2)
             korn_adaptiv_reihe(k, 1);
     } else {
-        korn_diffundieren(k, 0, NULL);
+        if (k->verf == RISO_DIFF_ZULAUF)
+            korn_zulauf(k);
+        else
+            korn_diffundieren(k, 0, NULL);
         korn_ausgabe(k, 0);
         k->cy++;
         k->zf = 0;
@@ -1285,6 +1508,293 @@ static void korn_rest(riso_kern_t *k)
         korn_riemersma(k);
     if (k->verf == RISO_DIFF_ADAPTIV && k->zf)
         korn_adaptiv_reihe(k, 0);
+}
+
+static void korn_zeile(riso_kern_t *k, const unsigned char *grau)
+{
+    size_t z0 = (size_t)k->zf * k->ncx;
+    unsigned char *gr = k->band + ((size_t)k->zf * k->gy + k->band_rows) * k->px_breite;
+    float *sum = k->sum + z0, *voll = k->voll ? k->voll + z0 : NULL;
+    int *cnt = k->cnt + z0;
+    unsigned x;
+
+    if (k->band_rows == 0) {
+        memset(sum, 0, (size_t)k->ncx * sizeof(float));
+        memset(cnt, 0, (size_t)k->ncx * sizeof(int));
+        if (voll)
+            memset(voll, 0, (size_t)k->ncx * sizeof(float));
+    }
+    memcpy(gr, grau, k->px_breite);
+    for (x = 0; x < k->px_breite; x++)
+        if (gr[x] != 0 && gr[x] != 255) {
+            sum[x / k->gx] += k->lut[gr[x]];
+            cnt[x / k->gx]++;
+        }
+    if (voll && k->verf == RISO_DIFF_ZULAUF)
+        for (x = 0; x < k->px_breite; x++)
+            voll[x / k->gx] += gr[x] == 0;
+    else if (voll)
+        for (x = 0; x < k->px_breite; x++)
+            voll[x / k->gx] += gr[x] == 0 ? 1.0f : gr[x] == 255 ? 0.0f : k->lut[gr[x]];
+    k->band_rows++;
+    if (k->band_rows == k->gy)
+        korn_zellreihe(k);
+}
+
+#define ZEICH_RY1 10
+#define ZEICH_RY2 28
+#define ZEICH_MAX 2.0f
+#define ZEICH_ZIEL 45.0f
+#define ZEICH_KORN 6.5f
+#define ZEICH_SCHARF 1.0f
+#define ZEICH_GRENZE 90.0f
+
+static void zeichnung_frei(riso_kern_t *k)
+{
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        free(k->zt[i].h);
+        k->zt[i].h = NULL;
+    }
+    free(k->zeich_tmp);    k->zeich_tmp = NULL;
+    free(k->zeich_grau);   k->zeich_grau = NULL;
+    free(k->zeich_aus);    k->zeich_aus = NULL;
+    free(k->zeich_mittel); k->zeich_mittel = NULL;
+}
+
+static int zeichnung_vorbereiten(riso_kern_t *k)
+{
+    size_t n = k->px_breite;
+    int i;
+
+    k->zeich_ein = 0;
+    k->zeich_rx1 = k->xdpi * 2 == k->ydpi ? ZEICH_RY1 / 2 : ZEICH_RY1;
+    k->zeich_rx2 = k->xdpi * 2 == k->ydpi ? ZEICH_RY2 / 2 : ZEICH_RY2;
+    for (i = 0; i < 4; i++) {
+        struct zelt *z = &k->zt[i];
+
+        z->w = 2 * (i < 2 ? ZEICH_RY1 : ZEICH_RY2) + 1;
+        z->pos = 0;
+        z->h = malloc((2 * (size_t)z->w + 2) * n * sizeof(uint32_t));
+        if (!z->h)
+            return -1;
+        z->r = z->h + (size_t)z->w * n;
+        z->s1 = z->r + (size_t)z->w * n;
+        z->s2 = z->s1 + n;
+    }
+    k->zeich_tmp = malloc(6 * n * sizeof(uint32_t));
+    k->zeich_grau = malloc(ZEICH_RING * n);
+    k->zeich_aus = malloc(n ? n : 1);
+    k->zeich_mittel = malloc(ZEICH_RING * n * sizeof(uint16_t));
+    return k->zeich_tmp && k->zeich_grau && k->zeich_aus && k->zeich_mittel ? 0 : -1;
+}
+
+static void kasten(const uint64_t *ein, uint64_t *aus, int n, int r)
+{
+    uint64_t s = ein[0] * (uint64_t)(r + 1);
+    int x;
+
+    for (x = 1; x <= r; x++)
+        s += ein[x < n ? x : n - 1];
+    for (x = 0; x < n && x <= r; x++) {
+        aus[x] = s;
+        s += ein[x + r + 1 < n ? x + r + 1 : n - 1] - ein[0];
+    }
+    for (; x < n - r - 1; x++) {
+        aus[x] = s;
+        s += ein[x + r + 1] - ein[x - r];
+    }
+    for (; x < n; x++) {
+        aus[x] = s;
+        s += ein[n - 1] - ein[x - r];
+    }
+}
+
+static void zelt_waagrecht(uint64_t *z, uint64_t *hilf, int n, int r, uint32_t *a, uint32_t *b)
+{
+    int x;
+
+    kasten(z, hilf, n, r);
+    kasten(hilf, z, n, r);
+    for (x = 0; x < n; x++) {
+        a[x] = (uint32_t)(z[x] >> 32);
+        b[x] = (uint32_t)z[x];
+    }
+}
+
+static void zelt_schieben(struct zelt *z, int n, const uint32_t *zeile, int erste)
+{
+    uint32_t *h, *r, *s1 = z->s1, *s2 = z->s2;
+    uint32_t w = (uint32_t)z->w;
+    int x, i;
+
+    if (erste) {
+        for (i = 0; i < z->w; i++) {
+            h = z->h + (size_t)i * n;
+            r = z->r + (size_t)i * n;
+            for (x = 0; x < n; x++) {
+                h[x] = zeile[x];
+                r[x] = zeile[x] * w;
+            }
+        }
+        for (x = 0; x < n; x++) {
+            s1[x] = zeile[x] * w;
+            s2[x] = zeile[x] * w * w;
+        }
+        z->pos = 0;
+    }
+    h = z->h + (size_t)z->pos * n;
+    r = z->r + (size_t)z->pos * n;
+    for (x = 0; x < n; x++) {
+        uint32_t neu = zeile[x], s = s1[x] + neu - h[x];
+
+        h[x] = neu;
+        s1[x] = s;
+        s2[x] += s - r[x];
+        r[x] = s;
+    }
+    if (++z->pos == z->w)
+        z->pos = 0;
+}
+
+static void zeichnung_aus(riso_kern_t *k, int y, int letzte)
+{
+#pragma STDC FP_CONTRACT OFF
+    static const uint32_t g7[7] = { 1, 3, 6, 7, 6, 3, 1 };
+    const int n = (int)k->px_breite;
+    const unsigned char *g = k->zeich_grau + (size_t)(y % ZEICH_RING) * n;
+    const uint16_t *mi = k->zeich_mittel + (size_t)(y % ZEICH_RING) * n;
+    const uint32_t *q = k->zt[2].s2, *qw = k->zt[3].s2;
+    uint32_t *sg = k->zeich_tmp, *sw = sg + n, *a = sw + n, *b = a + n;
+    unsigned char *aus = k->zeich_aus;
+    const int wx = 2 * k->zeich_rx2 + 1;
+    const float qn = (float)(wx * wx) / 16.0f, st = k->o.zeichnung / 100.0f;
+    const float korn4 = ZEICH_KORN * ZEICH_KORN * ZEICH_KORN * ZEICH_KORN;
+    int x, i;
+
+    memset(sg, 0, 2 * (size_t)n * sizeof(uint32_t));
+    for (i = -3; i <= 3; i++) {
+        int z = y + i < 0 ? 0 : y + i > letzte ? letzte : y + i;
+        const unsigned char *gz = k->zeich_grau + (size_t)(z % ZEICH_RING) * n;
+        uint32_t w = g7[i + 3];
+
+        for (x = 0; x < n; x++) {
+            uint32_t v = gz[x], zwischen = (v != 0) & (v != 255);
+
+            sg[x] += w * zwischen * v;
+            sw[x] += w * zwischen;
+        }
+    }
+    if (k->xdpi == k->ydpi) {
+        for (x = 0; x < n; x++) {
+            int innen = x >= 3 && x + 3 < n;
+
+            a[x] = b[x] = 0;
+            for (i = -3; i <= 3; i++) {
+                int z = innen ? x + i : x + i < 0 ? 0 : x + i >= n ? n - 1 : x + i;
+
+                a[x] += g7[i + 3] * sg[z];
+                b[x] += g7[i + 3] * sw[z];
+            }
+        }
+    } else {
+        for (x = 1; x < n - 1; x++) {
+            a[x] = sg[x - 1] + 2 * sg[x] + sg[x + 1];
+            b[x] = sw[x - 1] + 2 * sw[x] + sw[x + 1];
+        }
+        for (x = 0; x < n; x += n > 1 ? n - 1 : 1) {
+            int l = x ? x - 1 : 0, r = x + 1 < n ? x + 1 : x;
+
+            a[x] = sg[l] + 2 * sg[x] + sg[r];
+            b[x] = sw[l] + 2 * sw[x] + sw[r];
+        }
+    }
+
+    for (x = 0; x < n; x++) {
+        float v = (float)(int)g[x];
+        float d = v - (float)(int)mi[x] * (1.0f / 16.0f);
+        float f = v - (float)a[x] / (float)(b[x] | (b[x] == 0));
+        float var = (float)q[x] / (float)(qw[x] | (qw[x] == 0)) * qn;
+        float kern = var * var / (var * var + korn4), plus, platz;
+
+        plus = ZEICH_ZIEL / (sqrtf(var) + ZEICH_ZIEL / (1 + ZEICH_MAX)) - 1;
+        plus = plus > 0 ? plus * st * kern : 0;
+        plus = plus * d + st * ZEICH_SCHARF * kern * (1 + plus) * f;
+        platz = plus < 0 ? v - 1 : 254 - v;
+        platz = platz > ZEICH_GRENZE ? ZEICH_GRENZE : platz;
+        platz = platz < 0.5f ? 0.5f : platz;
+        plus /= platz;
+        v += platz * plus / sqrtf(1 + plus * plus);
+        v = v < 1 ? 1 : v;
+        v = v > 254 ? 254 : v;
+        aus[x] = (unsigned char)(int)(v + 0.5f);
+    }
+    for (x = 0; x < n; x++)
+        aus[x] = (g[x] == 0 || g[x] == 255) ? g[x] : aus[x];
+}
+
+static void zeichnung_schritt(riso_kern_t *k, const unsigned char *grau, int hoehe)
+{
+    const int n = (int)k->px_breite, y = k->zeich_ein++;
+    const int y1 = y - 2 * ZEICH_RY1, y2 = y1 - 2 * ZEICH_RY2;
+    uint32_t *a = k->zeich_tmp, *b = a + n;
+    uint64_t *z2 = (uint64_t *)(void *)(b + n), *hilf = z2 + n;
+    int x;
+
+    if (grau) {
+        memcpy(k->zeich_grau + (size_t)(y % ZEICH_RING) * n, grau, (size_t)n);
+    } else {
+        grau = k->zeich_grau + (size_t)((hoehe - 1) % ZEICH_RING) * n;
+    }
+    for (x = 0; x < n; x++) {
+        uint32_t v = grau[x], zwischen = (v != 0) & (v != 255);
+
+        z2[x] = (uint64_t)(v * zwischen) << 32 | zwischen;
+    }
+    zelt_waagrecht(z2, hilf, n, k->zeich_rx1, a, b);
+    zelt_schieben(&k->zt[0], n, a, y == 0);
+    zelt_schieben(&k->zt[1], n, b, y == 0);
+
+    if (y1 >= 0) {
+        int z = hoehe && y1 >= hoehe ? hoehe - 1 : y1;
+        const unsigned char *g = k->zeich_grau + (size_t)(z % ZEICH_RING) * n;
+        uint16_t *mi = k->zeich_mittel + (size_t)(z % ZEICH_RING) * n;
+        const uint32_t *sg = k->zt[0].s2, *sw = k->zt[1].s2;
+        const uint32_t wx = 2 * (uint32_t)k->zeich_rx2 + 1, kehr = 0xffffffffu / (wx * wx);
+
+        if (z == y1)
+            for (x = 0; x < n; x++)
+                mi[x] = (uint16_t)(int)((float)sg[x] / (float)(sw[x] | (sw[x] == 0)) * 16.0f + 0.5f);
+        for (x = 0; x < n; x++) {
+            uint32_t v = g[x], zwischen = (v != 0) & (v != 255);
+            int e = (int)v * 16 - mi[x];
+
+            z2[x] = (uint64_t)(zwischen * ((uint32_t)(e * e) >> 4)) << 32 | zwischen;
+        }
+        zelt_waagrecht(z2, hilf, n, k->zeich_rx2, a, b);
+        for (x = 0; x < n; x++)
+            a[x] = (uint32_t)((uint64_t)a[x] * kehr >> 32);
+        zelt_schieben(&k->zt[2], n, a, y1 == 0);
+        zelt_schieben(&k->zt[3], n, b, y1 == 0);
+    }
+    if (y2 >= 0) {
+        zeichnung_aus(k, y2, hoehe ? hoehe - 1 : y);
+        korn_zeile(k, k->zeich_aus);
+    }
+}
+
+static void zeichnung_zeile(riso_kern_t *k, const unsigned char *grau)
+{
+    zeichnung_schritt(k, grau, 0);
+}
+
+static void zeichnung_rest(riso_kern_t *k)
+{
+    int hoehe = k->zeich_ein, i;
+
+    for (i = 0; hoehe && i < 2 * ZEICH_RY1 + 2 * ZEICH_RY2; i++)
+        zeichnung_schritt(k, NULL, hoehe);
 }
 
 int riso_kern_zeile(riso_kern_t *k, unsigned y, const unsigned char *rgb)
@@ -1313,33 +1823,13 @@ int riso_kern_zeile_grau(riso_kern_t *k, unsigned y, const unsigned char *grau)
     }
 
     if (k->o.halftone == 4) {
-        size_t z0 = (size_t)k->zf * k->ncx;
-        unsigned char *gr = k->band + ((size_t)k->zf * k->gy + k->band_rows) * k->px_breite;
-        float *sum = k->sum + z0, *voll = k->voll ? k->voll + z0 : NULL;
-        int *cnt = k->cnt + z0;
-        unsigned x;
-
-        if (k->band_rows == 0) {
-            memset(sum, 0, (size_t)k->ncx * sizeof(float));
-            memset(cnt, 0, (size_t)k->ncx * sizeof(int));
-            if (voll)
-                memset(voll, 0, (size_t)k->ncx * sizeof(float));
-        }
-        memcpy(gr, grau, k->px_breite);
         while (k->thumb_j < THUMB_H &&
                (unsigned)((long)k->thumb_j * k->px_hoehe / THUMB_H) == y)
-            thumb_zeile(k, gr);
-        for (x = 0; x < k->px_breite; x++)
-            if (gr[x] != 0 && gr[x] != 255) {
-                sum[x / k->gx] += k->lut[gr[x]];
-                cnt[x / k->gx]++;
-            }
-        if (voll)
-            for (x = 0; x < k->px_breite; x++)
-                voll[x / k->gx] += gr[x] == 0 ? 1.0f : gr[x] == 255 ? 0.0f : k->lut[gr[x]];
-        k->band_rows++;
-        if (k->band_rows == k->gy)
-            korn_zellreihe(k);
+            thumb_zeile(k, grau);
+        if (k->o.zeichnung)
+            zeichnung_zeile(k, grau);
+        else
+            korn_zeile(k, grau);
         return k->fehler ? -1 : 0;
     }
 
@@ -1367,8 +1857,27 @@ int riso_kern_seite_ende(riso_kern_t *k)
 {
     if (k->fehler)
         return -1;
-    if (k->o.halftone == 4)
+    if (k->o.halftone == 4) {
+        if (k->o.zeichnung)
+            zeichnung_rest(k);
         korn_rest(k);
+    }
+    thumbnail_write(k, k->thumb);
+    byte(k, 0x0c);
+    return k->fehler ? -1 : 0;
+}
+
+int riso_kern_leerer_auszug(riso_kern_t *k, const struct riso_seitenmass *m)
+{
+    if (!k->o.zweifarbig) {
+        meld(k, 2, "leerer Auszug geht nur zweifarbig");
+        k->fehler = 1;
+        return -1;
+    }
+    if (riso_kern_seite(k, m))
+        return -1;
+    meld(k, 0, "Blatt %d: Trommel %d bleibt leer", (k->page + 1) / 2, k->trommel);
+    memset(k->thumb, 0xff, THUMB_W * THUMB_H);
     thumbnail_write(k, k->thumb);
     byte(k, 0x0c);
     return k->fehler ? -1 : 0;

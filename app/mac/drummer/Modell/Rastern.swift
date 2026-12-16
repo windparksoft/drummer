@@ -221,4 +221,49 @@ nonisolated enum Raster {
         }
         return Graubild(breite: w, hoehe: h, aufloesung: aufl, pixel: grau)
     }
+
+    static func lagen(_ seite: CGPDFPage, format f: Papierformat, layout: Layout,
+                      aufloesung aufl: Aufloesung) -> (matrizen: [CGAffineTransform], marken: [Strich]) {
+        let layout = layout.wirksam(seite: seitengroesse(seite), format: f)
+        var blatt = CGAffineTransform(scaleX: Double(aufl.x) / 72, y: Double(aufl.y) / 72)
+        blatt = CGAffineTransform(translationX: -f.randLinksPt, y: -f.randUntenPt).concatenating(blatt)
+        let g0 = seitengroesse(seite)
+        let g = gedrehteGroesse(seite, drehung: layout.drehung)
+        let a = anordnung(seite: g, format: f, layout: layout)
+        let drehen: CGAffineTransform = switch layout.drehung {
+        case 90: CGAffineTransform(a: 0, b: -1, c: 1, d: 0, tx: 0, ty: g0.width)
+        case 180: CGAffineTransform(a: -1, b: 0, c: 0, d: -1, tx: g0.width, ty: g0.height)
+        case 270: CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: g0.height, ty: 0)
+        default: .identity
+        }
+        let matrizen = a.lagen.map { l -> CGAffineTransform in
+            var t = blatt
+            if l.ursprung != .zero { t = CGAffineTransform(translationX: l.ursprung.x, y: l.ursprung.y).concatenating(t) }
+            t = CGAffineTransform(scaleX: l.massstab, y: l.massstab).concatenating(t)
+            return drehen.concatenating(t)
+        }
+        return (matrizen, a.marken)
+    }
+
+    static func markenZeichnen(_ marken: [Strich], in px: inout [UInt8], breite w: Int, hoehe h: Int,
+                               format f: Papierformat, aufloesung aufl: Aufloesung) {
+        guard !marken.isEmpty else { return }
+        px.withUnsafeMutableBytes { roh in
+            guard let cg = CGContext(data: roh.baseAddress, width: w, height: h, bitsPerComponent: 8,
+                                     bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(),
+                                     bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return }
+            cg.setShouldAntialias(false)
+            cg.scaleBy(x: Double(aufl.x) / 72, y: Double(aufl.y) / 72)
+            cg.translateBy(x: -f.randLinksPt, y: -f.randUntenPt)
+            cg.setStrokeColor(gray: 0, alpha: 1)
+            cg.setLineWidth(markeBreite)
+            cg.setLineCap(.butt)
+            for m in marken {
+                cg.move(to: m.von)
+                cg.addLine(to: m.bis)
+            }
+            cg.strokePath()
+            cg.flush()
+        }
+    }
 }

@@ -48,6 +48,8 @@ struct riso_optionen {
     const char *raster2;
 
     int diffusion;
+
+    int zeichnung;
 };
 
 enum {
@@ -61,7 +63,8 @@ enum {
     RISO_DIFF_RIEMERSMA      = 7,
     RISO_DIFF_SIERRA_LITE    = 8,
     RISO_DIFF_SIERRA         = 9,
-    RISO_DIFF_ANZAHL         = 10
+    RISO_DIFF_ZULAUF         = 10,
+    RISO_DIFF_ANZAHL         = 11
 };
 
 const char *riso_diffusion_name(int diffusion);
@@ -139,5 +142,7 @@ int riso_kern_zeile_grau(riso_kern_t *k, unsigned y, const unsigned char *grau);
 int riso_kern_seite_ende(riso_kern_t *k);
 int riso_kern_ende(riso_kern_t *k);
 void riso_kern_frei(riso_kern_t *k);
+
+int riso_kern_leerer_auszug(riso_kern_t *k, const struct riso_seitenmass *m);
 
 #endif

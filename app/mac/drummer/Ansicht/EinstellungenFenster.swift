@@ -1,8 +1,12 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct EinstellungenFenster: View {
     private static var fenster: NSWindow?
     private static let wache = Bildschirmwache()
+
+    static var reiterAmAnfang = "allgemein"
+    static var inkBearbeitenAmAnfang = false
 
     static func zeigen(_ modell: AppModell) {
         if fenster == nil {
@@ -15,9 +19,15 @@ struct EinstellungenFenster: View {
             f.delegate = wache
             f.title = String(localized: "Einstellungen")
             f.isReleasedWhenClosed = false
-            f.setFrameAutosaveName("Einstellungen")
-            if !f.setFrameUsingName("Einstellungen") { f.center() }
+            wache.platzMessen(f)
+            inhalt.view.layoutSubtreeIfNeeded()
+            let groesse = inhalt.view.fittingSize
+            if groesse.width > 0, groesse.height > 0 { f.setContentSize(groesse) }
+            f.center()
+            UserDefaults.standard.removeObject(forKey: "NSWindow Frame Einstellungen")
+            UserDefaults.standard.removeObject(forKey: "einstellungenReiter")
             wache.oben = f.frame.maxY
+            wache.platzMessen(f)
             fenster = f
         }
         fenster?.makeKeyAndOrderFront(nil)
@@ -26,6 +36,19 @@ struct EinstellungenFenster: View {
 
     private final class Bildschirmwache: NSObject, NSWindowDelegate {
         var oben: CGFloat?
+
+        func platzMessen(_ f: NSWindow) {
+            func flaeche(_ s: NSScreen) -> CGFloat {
+                let r = s.frame.intersection(f.frame)
+                return r.isNull ? 0 : r.width * r.height
+            }
+            let s = f.screen ?? NSScreen.screens.max { flaeche($0) < flaeche($1) }
+            if let h = s?.visibleFrame.height { Platz.shared.hoehe = h }
+        }
+
+        func windowDidChangeScreen(_ n: Notification) {
+            if let f = n.object as? NSWindow { platzMessen(f) }
+        }
 
         func windowDidMove(_ n: Notification) {
             if let f = n.object as? NSWindow { oben = f.frame.maxY }
@@ -42,6 +65,12 @@ struct EinstellungenFenster: View {
         }
     }
 
+    @Observable
+    final class Platz {
+        static let shared = Platz()
+        var hoehe: CGFloat = 800
+    }
+
     static let breite: CGFloat = 580
     static let wpKante: CGFloat = 130
     static let feldbreite: CGFloat = 280
@@ -52,16 +81,20 @@ struct EinstellungenFenster: View {
 }
 
 private struct EinstellungenInhalt: View {
-    @AppStorage("einstellungenReiter") private var reiter = "allgemein"
+    @State private var reiter = EinstellungenFenster.reiterAmAnfang
     @Environment(\.wp) private var f
+    private static let alle = ["allgemein", "formate", "inks", "ueber"]
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 0) {
+            HStack(spacing: 16) {
                 WPAmpel()
-                    .padding(.leading, fensterEcke - WPAmpel.durchmesser / 2)
+                Text("Einstellungen")
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
                 Spacer(minLength: 0)
             }
+            .padding(.leading, fensterEcke - WPAmpel.durchmesser / 2)
             .frame(height: 2 * fensterEcke)
             .background { f.papier.modifier(FensterZiehen()) }
             WPSegment(auswahl: $reiter, optionen: [
@@ -69,15 +102,16 @@ private struct EinstellungenInhalt: View {
                 WPOption("formate", "Formate"),
                 WPOption("inks", "Inks"),
                 WPOption("ueber", "Über"),
-                WPOption("experimentell", "Experimentell"),
             ], breite: nil)
+            .onChange(of: reiter, initial: true) {
+                if !Self.alle.contains(reiter) { reiter = "allgemein" }
+            }
             .padding(EdgeInsets(top: 0, leading: 16, bottom: 16, trailing: 16))
             WPLinie(farbe: f.linie)
             switch reiter {
             case "formate": FormateReiter()
             case "inks": InkReiter()
             case "ueber": UeberReiter()
-            case "experimentell": ExperimentellReiter()
             default: AllgemeinReiter()
             }
         }
@@ -93,18 +127,25 @@ private struct HoechstensBildschirmhoch: ViewModifier {
     @State private var inhaltHoehe: CGFloat?
 
     func body(content: Content) -> some View {
-        ScrollView(.vertical) {
-            content
-                .fixedSize(horizontal: false, vertical: true)
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { inhaltHoehe = $0 }
+        ScrollViewReader { leser in
+            ScrollView(.vertical) {
+                content
+                    .fixedSize(horizontal: false, vertical: true)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { inhaltHoehe = $0 }
+                    .id("inhalt")
+            }
+            .frame(height: inhaltHoehe.map { min($0, Self.hoehe) })
+            #if DEBUG
+            .onChange(of: inhaltHoehe) {
+                guard ProcessInfo.processInfo.environment["RISO_LEISTE_UNTEN"] != nil else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { leser.scrollTo("inhalt", anchor: .bottom) }
+            }
+            #endif
         }
-        .defaultScrollAnchor(ProcessInfo.processInfo.environment["RISO_LEISTE_UNTEN"] != nil ? .bottom : nil)
-        .frame(height: inhaltHoehe.map { min($0, Self.hoehe) })
     }
 
     static var hoehe: CGFloat {
-        let platz = (NSApp.keyWindow?.screen ?? NSScreen.main)?.visibleFrame.height ?? 800
-        return max(300, platz - fensterrand)
+        max(300, EinstellungenFenster.Platz.shared.hoehe - fensterrand)
     }
 }
 
@@ -156,6 +197,7 @@ private struct AllgemeinReiter: View {
     @AppStorage("zeitlimit") private var zeitlimit = 60.0
     @AppStorage("protokollAusfuehrlich") private var ausfuehrlich = false
     @AppStorage("stromAufheben") private var stromAufheben = false
+    @AppStorage(Versionspruefung.schluessel) private var versionSuchen = false
 
     var body: some View {
         @Bindable var m = m
@@ -200,7 +242,8 @@ private struct AllgemeinReiter: View {
                     Text(s).foregroundStyle(wp.leise).fixedSize(horizontal: false, vertical: true)
                         .anDerKante()
                 }
-                TestseiteKnopf()
+                BlattKnopf("Testseite", "Testseite drucken (DIN A3)", art: .testseite) { m.testseiteDrucken() }
+                    .help("Druckt alle Raster und Körnungen auf DIN A3 mit den aktuellen Druckeinstellungen.")
             }
             Abschnitt("Vorschau") {
                 LabeledContent("Zweifarbig zeigen") {
@@ -209,7 +252,7 @@ private struct AllgemeinReiter: View {
                     }
                 }
             } fuss: {
-                Fusstext("Für den Zweifarbendruck am MZ. Je Trommel schwarz-weiß zeigt die Punkte eines Masters, übereinander beide Auszüge in den Ink-Farben (angenähert).")
+                Fusstext("Für den Zweifarbendruck am MZ. In den Ink-Farben: beide Master übereinander, die Farben angenähert. Schwarz-weiß: beide Master schwarz übereinander, unter der Vorschau auch einer allein.")
             }
             Abschnitt("Eigene Vorlagen") {
                 Toggle("Eigene Vorlagen zeigen", isOn: $eigeneVorlagenZeigen)
@@ -228,6 +271,13 @@ private struct AllgemeinReiter: View {
                 }
             } fuss: {
                 Fusstext("Angehalten macht der Riso den Master und wartet, bis man am Gerät „Pause“ antippt; im einfachen Modus immer. Die Wartezeit: so lange wartet drummer, bis der Riso den nächsten Auftrag annimmt, danach bricht es ab.")
+            }
+            Abschnitt("Neue Versionen") {
+                Toggle("Beim Start nach einer neuen Version suchen", isOn: $versionSuchen)
+                    .anDerKante()
+                    .onChange(of: versionSuchen) { _, an in Versionspruefung.shared.umgeschaltet(an) }
+            } fuss: {
+                Fusstext("Fragt GitHub nach der neuesten Version von drummer. Sonst geht drummer nie ins Netz.")
             }
             Abschnitt("Protokoll") {
                 Toggle("Ausführlich", isOn: $ausfuehrlich)
@@ -249,6 +299,7 @@ private struct AllgemeinReiter: View {
             } fuss: {
                 Fusstext("Ausführlich protokolliert jeden gesendeten Block. Der aufgehobene Auftrag kann einem Fehlerbericht beigelegt werden.")
             }
+            ExperimentellAbschnitt()
         }
     }
 
@@ -261,37 +312,78 @@ private struct AllgemeinReiter: View {
     }
 }
 
-private struct TestseiteKnopf: View {
+private struct ExperimentellAbschnitt: View {
     @Environment(AppModell.self) private var m
     @Environment(\.wp) private var wp
 
     var body: some View {
-        LabeledContent("Testseite") {
-            HStack(spacing: 8) {
-                Button("Testseite drucken (DIN A3)") { m.testseiteDrucken() }
-                    .disabled(!m.kannTestseite)
-                if let z = zustand { zustandText(z) }
+        @Bindable var m = m
+        Abschnitt("Experimentell") {
+            Toggle("Druckansicht und Probeblatt", isOn: $m.druckansichtAn)
+                .anDerKante()
+            if m.druckansichtAn {
+                BlattKnopf("Messblatt", "Messblatt drucken (DIN A3)", art: .messblatt) { m.messblattDrucken() }
+                    .help("Druckt dreizehn Felder von 10 bis 70 µm. Wo die Grenze im Feld verschwindet, steht der Farbzulauf.")
+                LabeledContent("Farbzulauf \(m.profil.name)") {
+                    HStack(spacing: 8) {
+                        Zahlenfeld(ganz: Binding(get: { m.zulaufGemessen ?? Druckansicht.geschaetzt },
+                                                 set: { m.zulaufGemessen = $0 }),
+                                   bereich: Druckansicht.messbereich, einheit: "µm")
+                            .frame(width: 150)
+                        Button("Zurück auf \(Druckansicht.geschaetzt) µm") { m.zulaufGemessen = nil }
+                            .disabled(m.zulaufGemessen == nil)
+                            .help("Verwirft den Messwert dieses Geräts; es gilt wieder der geschätzte Wert.")
+                    }
+                }
+                Text(m.zulaufGemessen == nil ? "Geschätzt, noch nicht gemessen" : "Gemessen")
+                    .font(.system(size: 11))
+                    .foregroundStyle(wp.leise)
+                    .anDerKante()
             }
+        } fuss: {
+            Fusstext(m.druckansichtAn
+                     ? "Unter der Vorschau schaltet „Master | Druck“ um: die Punkte auf dem Master oder ungefähr der Druck, jeder Punkt um den Farbzulauf gewachsen. Im erweiterten Modus steht unter „Raster“ das Probeblatt. Der gemessene Farbzulauf ist die Vorgabe in den Raster-Details."
+                     : "Zeigt die Vorschau auf Wunsch so, wie der Druck ungefähr aussieht, druckt einen Ausschnitt der Seite mit sechs Rastern nebeneinander und misst, wie weit die Farbe ins Papier läuft.")
         }
-        .help(hilfe)
+    }
+}
+
+private struct BlattKnopf: View {
+    @Environment(AppModell.self) private var m
+    @Environment(\.wp) private var wp
+    let bezeichnung: LocalizedStringKey
+    let titel: LocalizedStringKey
+    let art: Sonderblatt.Art
+    let drucken: () -> Void
+
+    init(_ bezeichnung: LocalizedStringKey, _ titel: LocalizedStringKey, art: Sonderblatt.Art,
+         drucken: @escaping () -> Void) {
+        self.bezeichnung = bezeichnung
+        self.titel = titel
+        self.art = art
+        self.drucken = drucken
     }
 
-    private func zustandText(_ z: String) -> some View {
-        Text(z)
-            .font(.system(size: 11))
-            .foregroundStyle(wp.leise)
+    var body: some View {
+        LabeledContent(bezeichnung) {
+            HStack(spacing: 8) {
+                Button(titel) { drucken() }
+                    .disabled(!m.kannTestseite)
+                if let z = zustand {
+                    Text(z)
+                        .font(.system(size: 11))
+                        .foregroundStyle(wp.leise)
+                }
+            }
+        }
     }
 
     private var zustand: String? {
         switch m.sendezustand {
-        case .testseite: String(localized: "Rechne …")
+        case .blatt(let a, _, _): a == art ? String(localized: "Rechne …") : nil
         case .verbinden, .senden: String(localized: "Sende …")
         default: m.risoDa ? nil : String(localized: "Kein Riso am USB")
         }
-    }
-
-    private var hilfe: String {
-        String(localized: "Druckt alle Raster und Körnungen auf DIN A3 mit den aktuellen Druckeinstellungen.")
     }
 }
 
@@ -331,6 +423,8 @@ private struct FormateReiter: View {
 
 private struct InkReiter: View {
     @Environment(AppModell.self) private var m
+    @State private var exportFehler: String?
+    @FocusState private var fokus: String?
 
     private let spalten = [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading),
                            GridItem(.flexible(), alignment: .leading)]
@@ -339,18 +433,62 @@ private struct InkReiter: View {
         @Bindable var m = m
         Blaetter {
             Abschnitt("Inks") {
-                LazyVGrid(columns: spalten, alignment: .leading, spacing: 6) {
-                    ForEach(m.inks.alle) { ink in
-                        haken(ink) { Text(verbatim: ink.name) }
+                VStack(alignment: .leading, spacing: 6) {
+                    LazyVGrid(columns: spalten, alignment: .leading, spacing: 6) {
+                        ForEach(Ink.standard) { ink in
+                            haken(ink) { Text(verbatim: ink.name) }
+                        }
                     }
+                    ForEach(m.inks.eigene) { ink in
+                        EigeneInkZeile(id: ink.id, name: ink.name, farbe: ink.farbe, fokus: $fokus)
+                    }
+                    haken(Ink.custom) { Text(verbatim: Ink.custom.name) }
                 }
+                Button { hinzufuegen() } label: {
+                    Text(verbatim: "+").frame(width: 10)
+                }
+                .help("Eigene Ink hinzufügen")
+                .accessibilityLabel(Text("Eigene Ink hinzufügen"))
+                Button("Als Farbfelder sichern …") { fokus = nil; exportieren() }
+                    .padding(.top, 4)
+                    .disabled(ASE.inks(m.inks.zurWahl).isEmpty)
+                    .help("Die angehakten Inks als Schmuckfarben (ASE), für Illustrator, InDesign und Affinity")
             }
+            .background(Color.clear.contentShape(Rectangle()).onTapGesture { fokus = nil })
+        }
+        .onAppear {
+            guard EinstellungenFenster.inkBearbeitenAmAnfang, let id = m.inks.eigene.first?.id else { return }
+            DispatchQueue.main.async { fokus = id }
+        }
+        .alert("Farbfelder nicht gesichert", isPresented: Binding(get: { exportFehler != nil },
+                                                                  set: { if !$0 { exportFehler = nil } })) {
+            Button("OK") { exportFehler = nil }
+        } message: {
+            Text(verbatim: exportFehler ?? "")
+        }
+    }
+
+    private func hinzufuegen() {
+        let id = m.inks.eigeneHinzufuegen(name: String(localized: "Neue Ink"), farbe: 0x808080)
+        DispatchQueue.main.async { fokus = id }
+    }
+
+    private func exportieren() {
+        let p = NSSavePanel()
+        p.allowedContentTypes = [UTType(filenameExtension: "ase") ?? .data]
+        p.nameFieldStringValue = ASE.dateiname
+        guard p.runModal() == .OK, let url = p.url else { return }
+        do {
+            try ASE.daten(m.inks.zurWahl).write(to: url, options: .atomic)
+            Protokoll.shared.schreib(.app, "Inks als ASE gesichert: \(ASE.inks(m.inks.zurWahl).map(\.name).joined(separator: ", "))")
+        } catch {
+            exportFehler = error.localizedDescription
         }
     }
 
     private func haken<L: View>(_ ink: Ink, @ViewBuilder name: () -> L) -> some View {
         let an = m.inks.angehakt.contains(ink.id)
-        return Toggle(isOn: Binding(get: { an }, set: { m.inks.haken(ink.id, an: $0) })) {
+        return Toggle(isOn: Binding(get: { an }, set: { fokus = nil; m.inks.haken(ink.id, an: $0) })) {
             HStack(spacing: 5) {
                 Image(nsImage: Inkmuster.bild(ink, eckig: true))
                 name()
@@ -362,19 +500,164 @@ private struct InkReiter: View {
     }
 }
 
-private struct ExperimentellReiter: View {
+private struct EigeneInkZeile: View {
     @Environment(AppModell.self) private var m
+    @Environment(\.wp) private var wp
+    let id: String
+    @State private var name: String
+    @State private var farbe: UInt32
+    var fokus: FocusState<String?>.Binding
+
+    init(id: String, name: String, farbe: UInt32, fokus: FocusState<String?>.Binding) {
+        self.id = id
+        _name = State(initialValue: name)
+        _farbe = State(initialValue: farbe)
+        self.fokus = fokus
+    }
+
+    private var bearbeitet: Bool { fokus.wrappedValue == id }
 
     var body: some View {
-        @Bindable var m = m
-        Blaetter {
-            Abschnitt("Vorschau") {
-                Toggle("Zulauf der Farbe zeigen", isOn: $m.zulaufZeigen)
-                    .anDerKante()
-            } fuss: {
-                Fusstext("Zeigt die Übersicht ungefähr so, wie der Druck aussieht: jeder Punkt wächst rundum um den Farbzulauf aus den Raster-Details (Vorgabe 25 µm, beim Korn einstellbar), so wie die Farbe ins Papier läuft. Sie wird dadurch dunkler und ruhiger als die Punkte auf dem Master. Der Wert ist geschätzt und noch nicht am Gerät bestätigt. Die Lupe zeigt immer die Punkte auf dem Master; am Druck ändert sich nichts.")
+        let an = m.inks.angehakt.contains(id)
+        HStack(spacing: 8) {
+            Toggle(isOn: Binding(get: { an }, set: { fokus.wrappedValue = nil; m.inks.haken(id, an: $0) })) {
+                EmptyView()
+            }
+            .hakenStil()
+            .disabled(an && m.inks.angehakt.count == 1)
+            .accessibilityLabel(Text(verbatim: name))
+            .help(String(localized: "Farbcode \(Ink.custom.code), Farbwert \(Ink.eigene(id: id, name: name, farbe: farbe).hex)"))
+            Button {
+                fokus.wrappedValue = nil
+                Farbfenster.shared.oeffnen(id, farbe) { farbe = $0 }
+            } label: {
+                Image(nsImage: Inkmuster.bild(Ink.eigene(id: id, name: name, farbe: farbe), eckig: true))
+                    .frame(width: 24, height: 24)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.leading, -6)
+            .padding(.trailing, -9)
+            .help("Farbe für die Vorschau")
+            .accessibilityLabel(Text("Farbe für die Vorschau"))
+            HStack(spacing: 2) {
+                namensfeld
+                Button { loeschen() } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 8, weight: .semibold))
+                        .foregroundStyle(wp.leise)
+                        .frame(width: 14, height: 16)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help("Löschen")
+                .accessibilityLabel(Text("Löschen"))
             }
         }
+        .frame(minHeight: 24)
+        .contextMenu {
+            Button("Löschen") { loeschen() }
+        }
+        .onChange(of: fokus.wrappedValue) { alt, neu in
+            if alt == id, neu != id { beenden() }
+        }
+        .task(id: farbe) {
+            try? await Task.sleep(for: .milliseconds(300))
+            if !Task.isCancelled { farbeUebernehmen() }
+        }
+        .onDisappear {
+            beenden()
+            farbeUebernehmen()
+            Farbfenster.shared.loslassen(id)
+        }
+    }
+
+    private var namensfeld: some View {
+        Text(verbatim: name.isEmpty ? String(localized: "Name") : name)
+            .lineLimit(1)
+            .padding(.trailing, 3)
+            .fixedSize()
+            .hidden()
+            .overlay(alignment: .leading) {
+                TextField("Name", text: $name)
+                    .textFieldStyle(.plain)
+                    .labelsHidden()
+                    .focused(fokus, equals: id)
+                    .onSubmit { fokus.wrappedValue = nil }
+                    .onExitCommand {
+                        name = m.inks.ink(id: id)?.name ?? name
+                        fokus.wrappedValue = nil
+                    }
+            }
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(bearbeitet ? (fehler == nil ? wp.tinte : wp.warnung) : .clear)
+                .frame(height: 1)
+                .offset(y: 3)
+        }
+        .help(bearbeitet ? (fehler ?? "") : "")
+    }
+
+    private var fehler: String? {
+        if Ink.vergleichsname(name).isEmpty { return String(localized: "Name fehlt") }
+        if !m.inks.nameFrei(name, ohne: id) { return String(localized: "Name schon vergeben") }
+        return nil
+    }
+
+    private func beenden() {
+        guard let ink = m.inks.ink(id: id) else { return }
+        let n = name.trimmingCharacters(in: .whitespaces)
+        if fehler == nil {
+            name = n
+            if ink.name != n { m.inks.eigeneAendern(id, name: n) }
+        } else {
+            name = ink.name
+        }
+    }
+
+    private func loeschen() {
+        if bearbeitet { fokus.wrappedValue = nil }
+        Farbfenster.shared.loslassen(id)
+        m.inks.eigeneEntfernen(id)
+    }
+
+    private func farbeUebernehmen() {
+        guard let ink = m.inks.ink(id: id), ink.farbe != farbe else { return }
+        m.inks.eigeneAendern(id, farbe: farbe)
+    }
+}
+
+@MainActor
+private final class Farbfenster: NSObject {
+    static let shared = Farbfenster()
+    private var aendern: ((UInt32) -> Void)?
+
+    private var inkID: String?
+
+    func oeffnen(_ id: String, _ farbe: UInt32, aendern: @escaping (UInt32) -> Void) {
+        let p = NSColorPanel.shared
+        self.aendern = nil
+        p.showsAlpha = false
+        p.color = NSColor(srgbRed: CGFloat((farbe >> 16) & 0xff) / 255, green: CGFloat((farbe >> 8) & 0xff) / 255,
+                          blue: CGFloat(farbe & 0xff) / 255, alpha: 1)
+        p.setTarget(self)
+        p.setAction(#selector(geaendert(_:)))
+        p.isContinuous = true
+        self.aendern = aendern
+        inkID = id
+        p.orderFront(nil)
+    }
+
+    func loslassen(_ id: String) {
+        guard inkID == id else { return }
+        aendern = nil
+        inkID = nil
+    }
+
+    @objc private func geaendert(_ p: NSColorPanel) {
+        guard let s = p.color.usingColorSpace(.sRGB) else { return }
+        func teil(_ v: CGFloat) -> UInt32 { UInt32((min(1, max(0, v)) * 255).rounded()) }
+        aendern?(teil(s.redComponent) << 16 | teil(s.greenComponent) << 8 | teil(s.blueComponent))
     }
 }
 
@@ -382,18 +665,71 @@ struct UeberReiter: View {
     @Environment(\.wp) private var wp
     @State private var maus = false
     @State private var dankMaus = false
-    @State private var rasterOffen = UeberReiter.rasterOffenAmAnfang
+    @State private var lizenzenOffen = UeberReiter.lizenzenOffenAmAnfang
 
-    static var rasterOffenAmAnfang = false
+    static var lizenzenOffenAmAnfang = false
 
     private static let windpark = URL(string: "https://www.windparkbooks.de")!
     private static let github = URL(string: "https://github.com/windparksoft/drummer")!
+    private static let skeuomorph = URL(string: "https://en.wikipedia.org/wiki/Skeuomorph")!
+
+    private static let lizenzen: [(name: String, ziel: URL, lizenz: String)] = [
+        ("drummer", URL(string: "https://github.com/windparksoft/drummer/blob/main/LICENSE")!, "GPL 3"),
+        ("MuPDF \(String(cString: auszug_mupdf_version()))", URL(string: "https://mupdf.com")!, "AGPL 3"),
+        ("FreeType", URL(string: "https://freetype.org")!, "FreeType License"),
+        ("jbig2dec", URL(string: "https://jbig2dec.com")!, "AGPL 3"),
+        ("Little CMS", URL(string: "https://www.littlecms.com")!, "MIT"),
+        ("libjpeg", URL(string: "https://ijg.org")!, "IJG"),
+        ("OpenJPEG", URL(string: "https://www.openjpeg.org")!, "BSD 2"),
+        ("zlib", URL(string: "https://zlib.net")!, "zlib License"),
+        ("URW++", URL(string: "https://github.com/ArtifexSoftware/urw-base35-fonts")!, "SIL OFL 1.1"),
+    ]
 
     private var version: String {
         let info = Bundle.main.infoDictionary
         let v = info?["CFBundleShortVersionString"] as? String ?? "?"
         let b = info?["CFBundleVersion"] as? String ?? "?"
         return "\(v) (\(b))"
+    }
+
+    private var masterText: String {
+        let verlauf = Verlauf.shared
+        guard let erster = verlauf.eintraege.last?.zeit else { return "0" }
+        let datum = Self.tagMonatJahr.string(from: erster)
+        return "\(verlauf.summe) " + String(localized: "(seit \(datum))")
+    }
+
+    private static let tagMonatJahr: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "dd.MM.yyyy"
+        return f
+    }()
+
+    private var kopf: some View {
+        HStack(alignment: .center, spacing: 10) {
+            Link(destination: Self.skeuomorph) {
+                Image("UeberFoto")
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: 56, height: 56)
+                    .overlay {
+                        if !wp.dunkel {
+                            Rectangle().strokeBorder(wp.linie, lineWidth: 1)
+                        }
+                    }
+            }
+            .buttonStyle(.plain)
+            .zeigerHand()
+            .help(Self.skeuomorph.absoluteString)
+            .accessibilityLabel(Text(verbatim: "Skeuomorph"))
+            VStack(alignment: .leading, spacing: 0) {
+                name
+                Text(verbatim: version)
+                    .foregroundStyle(wp.leise)
+                    .textSelection(.enabled)
+            }
+        }
     }
 
     private var name: some View {
@@ -419,30 +755,32 @@ struct UeberReiter: View {
         }
     }
 
-    private func verweis(_ text: String, _ ziel: URL) -> some View {
+    private func verweis(_ text: String, _ ziel: URL, hilfe: String? = nil) -> some View {
         Link(destination: ziel) {
             Text(verbatim: text).underline()
         }
         .buttonStyle(.plain)
         .foregroundStyle(wp.tinte)
         .zeigerHand()
-        .help(ziel.absoluteString)
+        .help(hilfe ?? ziel.absoluteString)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            name
-                .padding(.bottom, 4)
+            kopf
+                .padding(.bottom, 2)
             zeile(Text("Entwicklung")) { verweis("windpark soft", Self.windpark) }
             zeile(Text("GitHub")) { verweis("windparksoft/drummer", Self.github) }
-            zeile("Version", version)
             zeile(dankMaus ? Text(verbatim: "ba-dum-tss") : Text("Dank an")) {
                 HStack(alignment: .firstTextBaseline, spacing: 0) {
-                    Text("Felix (für die sehr gute ")
-                    Text("Namensidee").onHover { dankMaus = $0 }
-                    Text(verbatim: ")")
+                    Text(verbatim: "Felix")
+                        .onHover { dankMaus = $0 }
+                        .help("für die sehr gute Namensidee")
+                    Text(verbatim: ", Johannes")
                 }
             }
+            zeile("Master", masterText)
+            lizenzAufklapper
             NurMitAlt {
                 zeile(Text("Verlauf")) {
                     Button { VerlaufFenster.zeigen() } label: {
@@ -452,27 +790,65 @@ struct UeberReiter: View {
                     .zeigerHand()
                 }
             }
-            rasterAufklapper
-                .padding(.top, 14)
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(EdgeInsets(top: 32, leading: 32, bottom: 40, trailing: 32))
         .frame(width: EinstellungenFenster.breite)
+        .onAppear { Verlauf.shared.laden() }
         .hoechstensBildschirmhoch()
     }
 
-    private var rasterAufklapper: some View {
-        DisclosureGroup("Über die Raster", isExpanded: $rasterOffen) {
-            RasterInfo().padding(.top, 8)
-        }
-    }
-}
-
-private extension View {
-    func zeigerHand() -> some View {
-        onHover { ueber in
-            if ueber { NSCursor.pointingHand.push() } else { NSCursor.pop() }
+    private var lizenzAufklapper: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                lizenzenOffen.toggle()
+            } label: {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Lizenzen")
+                        .foregroundStyle(lizenzenOffen ? wp.wahlText : wp.leise)
+                    Spacer(minLength: 16)
+                    Text(lizenzenOffen ? "Schließen" : "Zeigen")
+                        .foregroundStyle(lizenzenOffen ? wp.wahlText : wp.tinte)
+                }
+                .contentShape(Rectangle())
+                .background(
+                    RoundedRectangle(cornerRadius: 6)
+                        .fill(lizenzenOffen ? wp.wahl : .clear)
+                        .padding(EdgeInsets(top: -3, leading: -8, bottom: -3, trailing: -8))
+                )
+            }
+            .buttonStyle(.plain)
+            .zeigerHand()
+            .accessibilityValue(lizenzenOffen ? Text("aufgeklappt") : Text("zugeklappt"))
+            if lizenzenOffen {
+                VStack(alignment: .leading, spacing: 3) {
+                    ForEach(Self.lizenzen, id: \.name) { l in
+                        HStack(alignment: .firstTextBaseline) {
+                            verweis(l.name, l.ziel)
+                            Spacer(minLength: 16)
+                            Text(verbatim: l.lizenz)
+                                .foregroundStyle(wp.leise)
+                        }
+                    }
+                    if let datei = Bundle.main.url(forResource: "Lizenzen", withExtension: "txt") {
+                        HStack(alignment: .firstTextBaseline) {
+                            Button { NSWorkspace.shared.open(datei) } label: {
+                                Text("Lizenztexte").underline()
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(wp.tinte)
+                            .zeigerHand()
+                            .help("Alle Lizenztexte in einer Datei")
+                            Spacer(minLength: 16)
+                            Text("alle in einer Datei")
+                                .foregroundStyle(wp.leise)
+                        }
+                    }
+                }
+                .padding(.leading, 16)
+                .padding(.top, 3)
+            }
         }
     }
 }

@@ -32,8 +32,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             modell.oeffnen(URL(fileURLWithPath: pfad))
         }
         #if DEBUG
-        fensterfotoPlanen()
+        if ProcessInfo.processInfo.environment["RISO_FENSTERFOTO"] != nil {
+            fensterfotoPlanen()
+            return
+        }
         #endif
+        Versionspruefung.shared.beimStart()
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
@@ -90,6 +94,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         Einstellungssatz.nurImSpeicher = true
         Verlauf.shared.nurImSpeicher = umgebung["RISO_VERLAUF_ORDNER"] == nil
         modell.eigeneVorlagen = []
+        Versionspruefung.shared.fuerFoto()
+        if !CommandLine.arguments.contains("-vorschauZulauf") { modell.druckansichtFuerFoto() }
         modell.einfach = false
         let sek = Double(umgebung["RISO_FENSTERFOTO_SEK"] ?? "") ?? 4
         if umgebung["RISO_DUNKEL"] == "1" { NSApp.appearance = NSAppearance(named: .darkAqua) }
@@ -103,16 +109,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             for a in aktionen {
                 switch a {
                 case "einfach": m.einfach = true
+                case "ohnet1":
+                    if let s = m.stellen.first, let s, m.auswahl.count > 1 {
+                        m.auswahlSetzen(m.auswahl.subtracting([s]))
+                    }
                 case "cmdklick3":
                     m.auswahlSetzen(m.auswahl.union([3]))
                     m.seiteAngeklickt(3)
-                case "koernig": m.raster = Vorlage.fotoGekoernt.raster
-                case "textlinie": m.raster = Vorlage.textLinie.raster
+                case "koernig": m.vorlageWaehlen(.fotoGekoernt)
+                case "textlinie": m.vorlageWaehlen(.textLinie)
                 case "fein": m.raster.form = .superzelle; m.raster.lpi = 106
                 case "smiley": m.raster.form = .smiley
                 case "smileygrob": m.raster.smiley = .grob
                 case "xm": m.raster.form = .xm
                 case "atkinson3": m.raster.halbton = .gekoernt; m.raster.verfahren = .atkinson; m.raster.korn = 3
+                case "stucki4": m.raster.halbton = .gekoernt; m.raster.verfahren = .stucki; m.raster.korn = 4
+                case "diffzulauf": m.raster.halbton = .gekoernt; m.raster.verfahren = .zulauf; m.raster.zeichnung = 50
                 case "blaurauschen": m.raster.halbton = .gekoernt; m.raster.verfahren = .blaurauschen
                 case "details": UserDefaults.standard.set(true, forKey: "detailsOffen")
                 case "a3": m.layout.formatPPD = "RA3"
@@ -150,8 +162,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 case "trommel2": m.trommelwahl.trommel = 2
                 case "zweifarbig": m.druck.zweifarbig = true
                 case "vorschaufarbig": m.zweifarbvorschau = .farbig
-                case "vorschautrommel": m.zweifarbvorschau = .jeTrommel
-                case "vorschaut2": m.vorschauTrommel(2)
+                case "vorschautrommel": m.zweifarbvorschau = .schwarzweiss
+                case "vorschaueiner": m.vorschauEinMaster = true
+                case "vorschaut2": m.vorschauTrommel(2); m.vorschauEinMaster = true
                 case "seite3": m.aktuelleSeite = 3
                 case "auswahl":
                     m.auswahlSetzen([2, 3, 4])
@@ -178,17 +191,47 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                     m.inks = InkListe(angehakt: ["black", "red", "blue", "fluopink", "teal", "yellow", Ink.eigenID])
                     m.trommelwahl.ink1 = "blue"
                     m.trommelwahl.ink2 = "fluopink"
-                case "inksreiter": UserDefaults.standard.set("inks", forKey: "einstellungenReiter")
-                case "experimentellreiter": UserDefaults.standard.set("experimentell", forKey: "einstellungenReiter")
-                case "zulauf": m.zulaufZeigen = true
-                case "allgemeinreiter": UserDefaults.standard.set("allgemein", forKey: "einstellungenReiter")
-                case "formatereiter": UserDefaults.standard.set("formate", forKey: "einstellungenReiter")
-                case "ueberreiter": UserDefaults.standard.set("ueber", forKey: "einstellungenReiter")
-                case "rasterinfo": UeberReiter.rasterOffenAmAnfang = true
+                case "inksreiter": EinstellungenFenster.reiterAmAnfang = "inks"
+                case "inkbearbeiten": EinstellungenFenster.inkBearbeitenAmAnfang = true
+                case "experimentellreiter": EinstellungenFenster.reiterAmAnfang = "experimentell"
+                case "gruppe": m.druckansichtAn = true
+                case "gruppeaus": m.druckansichtAn = false
+                case "zulauf35": var r = m.raster; r.zulauf = 35; m.rasterVonHand(r)
+                case "korn2": var r = m.raster; r.korn = 2; m.rasterVonHand(r)
+                case "druckansicht": m.druckansichtAn = true; m.vorschauansicht = .druck
+                case "gemessen40": m.druckansichtAn = true; m.zulaufGemessen = 40
+                case "gemessen32": m.druckansichtAn = true; m.zulaufGemessen = 32
+                case "probeblatt": m.druckansichtAn = true; m.probeblattOeffnen()
+                case "probeblattlinks": m.probeblatt?.mitte = CGPoint(x: 90, y: 90)
+                case "probefeld6": m.probeblatt?.offen = 5
+                case "probefeld6korn1": m.probeblatt?.offen = 5; m.probeblatt?.felder[5].korn = 1
+                case "probeblattgedruckt":
+                    m.druckansichtAn = true
+                    m.probeblattMerken(LetztesProbeblatt(zeit: Date(), geraet: m.profil.name,
+                                                         spalten: m.probeblattAnordnung?.spalten ?? 2,
+                                                         felder: Probeblatt.vorbelegt(aktuell: m.rechenRaster)))
+                case "probefeld5waehlen":
+                    if let r = m.letztesProbeblatt?.felder[4] { m.rasterUebernehmen(r) }
+                case "probeblattohneusb": if umgebung["RISO_USB_AUS"] == "1" { m.probeblattDrucken() }
+                case "allgemeinreiter": EinstellungenFenster.reiterAmAnfang = "allgemein"
+                case "formatereiter": EinstellungenFenster.reiterAmAnfang = "formate"
+                case "ueberreiter": EinstellungenFenster.reiterAmAnfang = "ueber"
+                case let a where a == "rasterinfo" || a.hasPrefix("rasterinfo="):
+                    RasterInfoAnsicht.fotoEintrag = Int(a.dropFirst("rasterinfo=".count))
+                    RasterInfoFenster.zeigen(m)
+                    if let b = umgebung["RISO_FENSTER_BREITE"].flatMap(Double.init),
+                       let h = umgebung["RISO_FENSTER_HOEHE"].flatMap(Double.init) {
+                        RasterInfoFenster.setzeGroesse(NSSize(width: b, height: h))
+                    }
+                case "lizenzen": UeberReiter.lizenzenOffenAmAnfang = true
                 case "formateaus": m.formateAus = ["ra3", "rb4", "rlegal", "rletter", "rtabloid", "rfoolscap"]
                 case "inkvorgabe":
                     m.inks = InkListe()
                     m.trommelwahl = Trommelwahl()
+                case "eigeneinks":
+                    let gold = m.inks.eigeneHinzufuegen(name: "Gold", farbe: 0xC9A13B)
+                    m.inks.eigeneHinzufuegen(name: "Neon Mint", farbe: 0x3EE6B0)
+                    m.trommelwahl.ink1 = gold
                 case "verlauf":
                     Verlauf.shared.testdatenSetzen()
                     VerlaufFenster.zeigen()
@@ -201,7 +244,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 case "verlaufknopf": VerlaufKnopf.immer = true
                 case "verlaufeintrag":
                     Verlauf.shared.eintragen(master: Verlauf.master(seiten: 3, zweifarbig: true), geraet: "MZ 7")
-                    Verlauf.shared.eintragen(master: 1, testseite: true, geraet: "MZ 7")
+                    Verlauf.shared.eintragen(master: 1, blatt: .testseite, geraet: "MZ 7")
+                    Verlauf.shared.eintragen(master: 1, blatt: .probeblatt, geraet: "MZ 7")
+                    Verlauf.shared.eintragen(master: 1, blatt: .messblatt, geraet: "MZ 7")
                 case "protokoll":
                     ProtokollFenster.zeigen()
                     if let b = umgebung["RISO_FENSTER_BREITE"].flatMap(Double.init),
@@ -209,15 +254,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                         ProtokollFenster.setzeGroesse(NSSize(width: b, height: h))
                     }
                 case "auftrag":
-                    if let doc = m.dokument, let f = m.format, let url = m.url {
-                        let auftrag = Auftrag(dokument: doc, seiten: m.gedruckteSeiten, format: f, layout: m.rechenLayout,
-                                              raster: m.rechenRaster, druck: m.rechenDruck, geraet: m.geraet,
-                                              farbe: m.farbauftrag,
-                                              jobname: url.lastPathComponent,
-                                              host: NSUserName(), langcode: geraeteSprache())
-                        Task { _ = try? await Rechenwerk.rechnen { try auftrag.strom(protokoll: true) } }
+                    if let doc = m.dokument, let f = m.format, let url = m.url,
+                       let auftrag = m.auftragBauen(dokument: doc, format: f, url: url) {
+                        let ziel = umgebung["RISO_FOTO_STROM"].map { URL(fileURLWithPath: $0) }
+                        Task {
+                            let e = try? await Rechenwerk.rechnen { try auftrag.strom(protokoll: true) }
+                            if let e, let ziel { try? e.strom.write(to: ziel) }
+                        }
                     }
                 case "gesendetpause": m.fotoGesendet(.pauseVorDruck)
+                case "neueversion": Versionspruefung.shared.fotoSetzen("9.9")
+                case "bannerweg": Versionspruefung.shared.wegklicken()
+                case "versionsuchen": Versionspruefung.shared.fotoSuchen()
                 case "masterhilfe": break
                 case "druckenohneusb":
                     if umgebung["RISO_USB_AUS"] == "1" { m.druckenStarten() }
@@ -225,6 +273,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                     if let app = NSApp.mainMenu?.items.first?.submenu,
                        let i = app.items.firstIndex(where: { $0.keyEquivalent == "," }) {
                         app.performActionForItem(at: i)
+                    }
+                case "allesueberdrucken": m.allesUeberdrucken = true
+                case "farbenzuordnen": FarbenZuordnenFenster.zeigen(m)
+                case let a where a.hasPrefix("farbe="):
+                    let name = String(a.dropFirst(6))
+                    Task { @MainActor in
+                        for _ in 0..<100 where m.farbanalyse == nil { try? await Task.sleep(for: .milliseconds(200)) }
+                        m.farbzuordnung.farbe = .schmuck(name)
                     }
                 default: break
                 }
@@ -236,15 +292,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             guard let f = andere ?? self?.fenster,
                   let bild = CGWindowListCreateImage(.null, .optionIncludingWindow,
                                                      CGWindowID(f.windowNumber), [.boundsIgnoreFraming])
+                      ?? Self.gezeichnet(f)
             else { exit(1) }
             let platz = (f.screen ?? NSScreen.main)?.visibleFrame ?? .zero
             FileHandle.standardError.write(Data(("Fenster \(Int(f.frame.width)) × \(Int(f.frame.height)) bei "
                 + "\(Int(f.frame.minX)), \(Int(f.frame.minY)); sichtbar \(Int(platz.width)) × \(Int(platz.height)) bei "
                 + "\(Int(platz.minX)), \(Int(platz.minY))\n").utf8))
+            if let app = NSApp.mainMenu?.items.first?.submenu { app.delegate?.menuNeedsUpdate?(app) }
+            let menue = NSApp.mainMenu?.items.first?.submenu?.items.filter { !$0.isSeparatorItem }.map(\.title) ?? []
+            FileHandle.standardError.write(Data("App-Menü: \(menue.joined(separator: " | "))\n".utf8))
             let rep = NSBitmapImageRep(cgImage: Self.mitPopovern(bild, fenster: f) ?? bild)
             try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: ziel))
             exit(0)
         }
+    }
+
+    private static func gezeichnet(_ f: NSWindow) -> CGImage? {
+        guard let v = f.contentView?.superview ?? f.contentView,
+              let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else { return nil }
+        v.cacheDisplay(in: v.bounds, to: rep)
+        return rep.cgImage
     }
 
     private static func mitPopovern(_ bild: CGImage, fenster f: NSWindow) -> CGImage? {
@@ -273,6 +340,11 @@ struct DrummerApp: App {
     var body: some Scene {
         Settings { EmptyView() }
             .commands {
+                CommandGroup(after: .appInfo) {
+                    if let v = Versionspruefung.shared.neue {
+                        Button("Neue Version \(v) laden …") { NSWorkspace.shared.open(Versionspruefung.download) }
+                    }
+                }
                 CommandGroup(replacing: .appSettings) {
                     Button("Einstellungen …") { EinstellungenFenster.zeigen(delegate.modell) }
                         .keyboardShortcut(",")

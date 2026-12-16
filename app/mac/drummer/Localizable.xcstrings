@@ -118,6 +118,16 @@
         }
       }
     },
+    "(seit %@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(since %@)"
+          }
+        }
+      }
+    },
     "%@ · am USB" : {
       "localizations" : {
         "en" : {
@@ -288,6 +298,22 @@
         }
       }
     },
+    "%@ und %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ und %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ and %2$@"
+          }
+        }
+      }
+    },
     "%@, %lld px" : {
       "localizations" : {
         "de" : {
@@ -336,6 +362,7 @@
       }
     },
     "%lld %%" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -463,6 +490,7 @@
       }
     },
     "%lld µm" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -538,6 +566,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 master"
+          }
+        }
+      }
+    },
+    "1 Master · 1 Blatt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 master · 1 sheet"
           }
         }
       }
@@ -845,6 +883,26 @@
         }
       }
     },
+    "alle in einer Datei" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "all in one file"
+          }
+        }
+      }
+    },
+    "Alle Lizenztexte in einer Datei" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All licence texts in one file"
+          }
+        }
+      }
+    },
     "Alle Vorlagen exportieren …" : {
       "localizations" : {
         "en" : {
@@ -855,12 +913,32 @@
         }
       }
     },
+    "Alles überdrucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overprint All"
+          }
+        }
+      }
+    },
     "Allgemein" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "General"
+          }
+        }
+      }
+    },
+    "Als Farbfelder sichern …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save as Swatches…"
           }
         }
       }
@@ -925,6 +1003,16 @@
         }
       }
     },
+    "Auf %@ ist kein Platz für sechs Felder." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no room for six fields on %@."
+          }
+        }
+      }
+    },
     "Auf Blatt %lld, Trommel %lld (%@)" : {
       "localizations" : {
         "de" : {
@@ -937,6 +1025,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On sheet %1$lld, drum %2$lld (%3$@)"
+          }
+        }
+      }
+    },
+    "Auf diesem Blatt bekommt Trommel 1 einen leeren Master." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum 1 gets an empty master on this sheet."
           }
         }
       }
@@ -973,6 +1071,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "expanded"
+          }
+        }
+      }
+    },
+    "Ausblenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide"
+          }
+        }
+      }
+    },
+    "Ausblenden. Die neue Version bleibt im Menü „drummer“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide. The new version stays in the “drummer” menu."
           }
         }
       }
@@ -1087,12 +1205,72 @@
         }
       }
     },
+    "Bei Korn 1 px ohne Wirkung auf den Druck" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No effect on the print with 1 px grain"
+          }
+        }
+      }
+    },
+    "Beide" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both"
+          }
+        }
+      }
+    },
+    "Beide Master übereinander" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both masters on top of each other"
+          }
+        }
+      }
+    },
+    "Beide Master übereinander in den Ink-Farben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both masters on top of each other in the ink colours"
+          }
+        }
+      }
+    },
+    "Beide Trommeln haben %@: beide bekommen denselben Auszug." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both drums have %@: both get the same separation."
+          }
+        }
+      }
+    },
     "Beim freien Maß ergibt sich die Lage aus Breite und Länge." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "With a custom size, the orientation follows from width and length."
+          }
+        }
+      }
+    },
+    "Beim Start nach einer neuen Version suchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for a new version at launch"
           }
         }
       }
@@ -1276,6 +1454,36 @@
         }
       }
     },
+    "Das beste Feld anklicken, seine Einstellung gilt dann." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click the best field to use its settings."
+          }
+        }
+      }
+    },
+    "Das Messblatt passt nicht auf %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ink spread chart does not fit on %@."
+          }
+        }
+      }
+    },
+    "Das Papier ist zu klein für sechs Felder." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The paper is too small for six fields."
+          }
+        }
+      }
+    },
     "Das Protokoll enthält den Benutzernamen dieses Macs, aber keine Dateinamen. Ein aufgehobener Auftrag enthält beides, denn beides geht an den Riso. Vor dem Weitergeben ansehen." : {
       "localizations" : {
         "en" : {
@@ -1351,6 +1559,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coverage drum %lld"
+          }
+        }
+      }
+    },
+    "Den Rahmen auf der Vorschau ziehen. Der Ausschnitt (%lld × %lld mm) kommt sechsmal aufs Blatt, so groß wie später im Druck." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Den Rahmen auf der Vorschau ziehen. Der Ausschnitt (%1$lld × %2$lld mm) kommt sechsmal aufs Blatt, so groß wie später im Druck."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag the frame on the preview. The crop (%1$lld × %2$lld mm) goes on the sheet six times, at the size it will be printed."
+          }
+        }
+      }
+    },
+    "Der Auszug von Seite %lld ließ sich nicht rechnen (%@)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Der Auszug von Seite %1$lld ließ sich nicht rechnen (%2$@)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The separation of page %1$lld could not be rendered (%2$@)."
           }
         }
       }
@@ -1475,6 +1715,16 @@
         }
       }
     },
+    "Der Wert gilt für diese Farbe, Dichte und Papiersorte." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The value holds for this ink, density and kind of paper."
+          }
+        }
+      }
+    },
     "Details" : {
       "localizations" : {
         "en" : {
@@ -1525,6 +1775,16 @@
         }
       }
     },
+    "Dichte wie am Gerät" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Density as set on the machine"
+          }
+        }
+      }
+    },
     "Die .zip ließ sich nicht anlegen: %@" : {
       "localizations" : {
         "en" : {
@@ -1535,12 +1795,52 @@
         }
       }
     },
+    "Die aktuelle Einstellung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The current settings"
+          }
+        }
+      }
+    },
+    "Die angehakten Inks als Schmuckfarben (ASE), für Illustrator, InDesign und Affinity" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The checked inks as spot colours (ASE), for Illustrator, InDesign and Affinity"
+          }
+        }
+      }
+    },
     "Die Datei enthält keine Vorlagen von drummer." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The file contains no drummer presets."
+          }
+        }
+      }
+    },
+    "Die Farben des PDF ließen sich nicht lesen (%@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The colours of the PDF could not be read (%@)."
+          }
+        }
+      }
+    },
+    "Die ganzen Seiten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The whole pages"
           }
         }
       }
@@ -1561,6 +1861,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The small Sierra: three neighbours."
+          }
+        }
+      }
+    },
+    "Die Proben: Kugel und Verlauf von Weiß nach Schwarz, gerechnet wie für den Master und 8-fach vergrößert. Gerastert mit 71 lpi und 45°, gekörnt mit 1 px." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The samples: a sphere and a ramp from white to black, computed as for the master and magnified 8×. Screen at 71 lpi and 45°, grain at 1 px."
+          }
+        }
+      }
+    },
+    "Die Punkte auf dem Master" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dots on the master"
           }
         }
       }
@@ -1615,6 +1935,26 @@
         }
       }
     },
+    "Dieses PDF hat keine Schmuckfarben." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This PDF has no spot colours."
+          }
+        }
+      }
+    },
+    "Diffusion mit Zulauf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink-Spread Diffusion"
+          }
+        }
+      }
+    },
     "Display des Riso: unten rechts den Knopf „Pause“ antippen" : {
       "localizations" : {
         "en" : {
@@ -1641,6 +1981,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotates the page 90° and swaps columns and rows"
+          }
+        }
+      }
+    },
+    "Druck" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print"
+          }
+        }
+      }
+    },
+    "Druckansicht und Probeblatt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print view and proof sheet"
           }
         }
       }
@@ -1705,12 +2065,32 @@
         }
       }
     },
+    "Druckt dreizehn Felder von 10 bis 70 µm. Wo die Grenze im Feld verschwindet, steht der Farbzulauf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prints thirteen fields from 10 to 70 µm. The field whose dividing line disappears shows the ink spread."
+          }
+        }
+      }
+    },
     "drummer" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "drummer"
+          }
+        }
+      }
+    },
+    "drummer %@ ist da." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drummer %@ is here."
           }
         }
       }
@@ -1755,6 +2135,26 @@
         }
       }
     },
+    "Dunkle Stellen offen und scharf, helle etwas körniger." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark areas open and sharp, light ones slightly grainier."
+          }
+        }
+      }
+    },
+    "Dunkle und flache Fotos, Mauerwerk, Laub." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark and flat photos, brickwork, foliage."
+          }
+        }
+      }
+    },
     "Echtgröße zeigen" : {
       "localizations" : {
         "en" : {
@@ -1771,6 +2171,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your own setting, none of the four presets"
+          }
+        }
+      }
+    },
+    "Eigene Ink hinzufügen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Own Ink"
           }
         }
       }
@@ -1847,6 +2257,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Another program is holding it, usually a CUPS queue for the Riso. Delete the jobs there and pause the queue (Terminal: lpstat -p shows its name, e.g. %1$@; then cancel -a %2$@ and cupsdisable %3$@). If it is still held after that: switch the Riso off and on."
+          }
+        }
+      }
+    },
+    "Ein Ausschnitt der Seite sechsmal auf einem Blatt, jedes Feld mit einem anderen Raster. Ein Master." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A crop of the page six times on one sheet, each field with a different halftone. One master."
+          }
+        }
+      }
+    },
+    "Ein Master für Trommel 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One master for drum 1"
+          }
+        }
+      }
+    },
+    "Ein Master für Trommel 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One master for drum 2"
           }
         }
       }
@@ -1937,6 +2377,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save Settings as Preset"
+          }
+        }
+      }
+    },
+    "Eintragen in drummer unter Einstellungen → Allgemein → Experimentell." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter it in drummer under Settings → General → Experimental."
           }
         }
       }
@@ -2092,12 +2542,102 @@
         }
       }
     },
+    "Farbe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colour"
+          }
+        }
+      }
+    },
+    "Farbe für die Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color for the preview"
+          }
+        }
+      }
+    },
+    "Farbe im PDF" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colour in the PDF"
+          }
+        }
+      }
+    },
+    "Farben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colours"
+          }
+        }
+      }
+    },
+    "Farben zuordnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assign Colours"
+          }
+        }
+      }
+    },
+    "Farben zuordnen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assign Colours…"
+          }
+        }
+      }
+    },
+    "Farbfelder nicht gesichert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swatches not saved"
+          }
+        }
+      }
+    },
     "Farbzulauf" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ink spread"
+          }
+        }
+      }
+    },
+    "Farbzulauf %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink spread %@"
+          }
+        }
+      }
+    },
+    "Farbzulauf messen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measure the ink spread"
           }
         }
       }
@@ -2172,12 +2712,12 @@
         }
       }
     },
-    "Felix (für die sehr gute " : {
+    "Feld %lld" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Felix (for the excellent "
+            "value" : "Field %lld"
           }
         }
       }
@@ -2382,6 +2922,16 @@
         }
       }
     },
+    "Fragt GitHub nach der neuesten Version von drummer. Sonst geht drummer nie ins Netz." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks GitHub for the latest version of drummer. Otherwise drummer never goes online."
+          }
+        }
+      }
+    },
     "Fun Fun Fun!" : {
       "localizations" : {
         "en" : {
@@ -2392,12 +2942,33 @@
         }
       }
     },
+    "Für den Zweifarbendruck am MZ. In den Ink-Farben: beide Master übereinander, die Farben angenähert. Schwarz-weiß: beide Master schwarz übereinander, unter der Vorschau auch einer allein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For two-colour printing on the MZ. In the ink colours: both masters on top of each other, the colours approximated. Black and white: both masters in black on top of each other; below the preview also one on its own."
+          }
+        }
+      }
+    },
     "Für den Zweifarbendruck am MZ. Je Trommel schwarz-weiß zeigt die Punkte eines Masters, übereinander beide Auszüge in den Ink-Farben (angenähert)." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "For two-colour printing on the MZ. Black and white per drum shows the dots of one master; overlaid shows both separations in the ink colours (approximate)."
+          }
+        }
+      }
+    },
+    "für die sehr gute Namensidee" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "for the excellent name idea"
           }
         }
       }
@@ -2442,12 +3013,42 @@
         }
       }
     },
+    "Gegenprobe mit den weißen Linien: Eine Linie ist zu, sobald der Zulauf halb so breit ist wie sie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cross-check with the white lines: a line is closed once the spread is half as wide as the line."
+          }
+        }
+      }
+    },
+    "Geht erst ab zwei PDF-Seiten. Dieses PDF hat eine." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs at least two PDF pages. This PDF has one."
+          }
+        }
+      }
+    },
     "Gekörnt" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grain"
+          }
+        }
+      }
+    },
+    "Gemessen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measured"
           }
         }
       }
@@ -2560,6 +3161,16 @@
         }
       }
     },
+    "Geschätzt, noch nicht gemessen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated, not measured yet"
+          }
+        }
+      }
+    },
     "gesendet" : {
       "localizations" : {
         "en" : {
@@ -2650,6 +3261,16 @@
         }
       }
     },
+    "Groß (12,5 lpi)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Large (12.5 lpi)"
+          }
+        }
+      }
+    },
     "Größe" : {
       "localizations" : {
         "en" : {
@@ -2666,16 +3287,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Size of the faces; most recognizable at “Large”"
-          }
-        }
-      }
-    },
-    "Groß (12,5 lpi)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Large (12.5 lpi)"
           }
         }
       }
@@ -2706,6 +3317,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hard and open: highlights white, shadows black."
+          }
+        }
+      }
+    },
+    "Hebt schwachen Kontrast an, für flache und dunkle Bilder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boosts weak contrast, for flat and dark images"
           }
         }
       }
@@ -2829,6 +3450,16 @@
         }
       }
     },
+    "Ink" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink"
+          }
+        }
+      }
+    },
     "Ink in der Trommel" : {
       "localizations" : {
         "en" : {
@@ -2916,7 +3547,18 @@
         }
       }
     },
+    "Je Seite der Auszug der Schmuckfarben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each page as a separation of its spot colours"
+          }
+        }
+      }
+    },
     "Je Trommel schwarz-weiß" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2927,6 +3569,7 @@
       }
     },
     "Je zwei Seiten auf ein Blatt: die erste auf Trommel 1, die zweite auf Trommel 2" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3016,6 +3659,42 @@
         }
       }
     },
+    "Keine der Seiten hat %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of the pages has %@."
+          }
+        }
+      }
+    },
+    "Keine der Seiten hat eine Farbe für %@ oder %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keine der Seiten hat eine Farbe für %1$@ oder %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of the pages has a colour for %1$@ or %2$@."
+          }
+        }
+      }
+    },
+    "Keine der Seiten hat eine Farbe für %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of the pages has a colour for %@."
+          }
+        }
+      }
+    },
     "Keine eigenen Vorlagen." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3023,6 +3702,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No presets."
+          }
+        }
+      }
+    },
+    "keine Farbe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no colour"
+          }
+        }
+      }
+    },
+    "keine Farbe gewählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no colour chosen"
+          }
+        }
+      }
+    },
+    "Keine Farbe gewählt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No colour chosen."
           }
         }
       }
@@ -3319,6 +4028,16 @@
         }
       }
     },
+    "Letztes Probeblatt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last proof sheet"
+          }
+        }
+      }
+    },
     "Lichter körnig, Mitten ruhig, kein Gitter im Hellen." : {
       "localizations" : {
         "en" : {
@@ -3345,6 +4064,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Line"
+          }
+        }
+      }
+    },
+    "Links im Feld liegen feine Punkte, rechts dicke Linien. Ist links dunkler, läuft die Farbe weiter, als unter dem Feld steht; ist links heller, weniger weit. Wo die Grenze verschwindet, steht der Wert. Verschwindet sie zwischen zwei Feldern, gilt die Mitte." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each field has fine dots on the left and thick lines on the right. If the left half is darker, the ink spreads further than the number below says; if it is lighter, less far. The field whose dividing line disappears shows the value. If that happens between two fields, take the middle."
+          }
+        }
+      }
+    },
+    "Lizenzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licences"
+          }
+        }
+      }
+    },
+    "Lizenztexte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence Texts"
           }
         }
       }
@@ -3430,12 +4179,32 @@
         }
       }
     },
+    "Master" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Master"
+          }
+        }
+      }
+    },
     "Master erstellen" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Make Master"
+          }
+        }
+      }
+    },
+    "Master für Trommel %lld erstellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make Master for Drum %lld"
           }
         }
       }
@@ -3511,6 +4280,26 @@
         }
       }
     },
+    "Messblatt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ink spread chart"
+          }
+        }
+      }
+    },
+    "Messblatt drucken (DIN A3)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print Ink Spread Chart (A3)"
+          }
+        }
+      }
+    },
     "Minimieren" : {
       "localizations" : {
         "en" : {
@@ -3571,6 +4360,16 @@
         }
       }
     },
+    "Nach etwa 20 Kopien ablesen, bei Tageslicht und aus rund zwei Metern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read it after about 20 copies, in daylight and from about two metres away."
+          }
+        }
+      }
+    },
     "Nach rechts" : {
       "localizations" : {
         "en" : {
@@ -3601,12 +4400,62 @@
         }
       }
     },
-    "Namensidee" : {
+    "Name fehlt" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "name idea"
+            "value" : "Name missing"
+          }
+        }
+      }
+    },
+    "Name schon vergeben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name already taken"
+          }
+        }
+      }
+    },
+    "Neue Ink" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Ink"
+          }
+        }
+      }
+    },
+    "Neue Version %@ laden …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download New Version %@…"
+          }
+        }
+      }
+    },
+    "Neue Version laden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download new version"
+          }
+        }
+      }
+    },
+    "Neue Versionen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Versions"
           }
         }
       }
@@ -3617,6 +4466,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "no rotation"
+          }
+        }
+      }
+    },
+    "Nicht drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't print"
           }
         }
       }
@@ -3671,6 +4530,26 @@
         }
       }
     },
+    "Nur der Master für Trommel 1, schwarz-weiß" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the master for drum 1, black and white"
+          }
+        }
+      }
+    },
+    "Nur der Master für Trommel 2, schwarz-weiß" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the master for drum 2, black and white"
+          }
+        }
+      }
+    },
     "Nur für das Protokoll; der %@ erhält den Farbcode für Schwarz" : {
       "localizations" : {
         "en" : {
@@ -3721,12 +4600,32 @@
         }
       }
     },
+    "ohne %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "without %@"
+          }
+        }
+      }
+    },
     "Ohne Richtung, organisch, leicht wolkig." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Without direction, organic, slightly cloudy."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -3842,6 +4741,16 @@
         }
       }
     },
+    "PDF-Farben auf die Inks verteilen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assign the PDF colours to the inks"
+          }
+        }
+      }
+    },
     "PDF-Seite %lld × %lld mm" : {
       "localizations" : {
         "en" : {
@@ -3878,6 +4787,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Postcard"
+          }
+        }
+      }
+    },
+    "Probeblatt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proof sheet"
+          }
+        }
+      }
+    },
+    "Probeblatt …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proof Sheet…"
+          }
+        }
+      }
+    },
+    "Probeblatt drucken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print Proof Sheet"
           }
         }
       }
@@ -4102,12 +5041,42 @@
         }
       }
     },
+    "Rauschen %lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noise %lld %%"
+          }
+        }
+      }
+    },
     "Rechne …" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rendering…"
+          }
+        }
+      }
+    },
+    "Rechne das Messblatt …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendering the ink spread chart…"
+          }
+        }
+      }
+    },
+    "Rechne das Probeblatt …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendering the proof sheet…"
           }
         }
       }
@@ -4138,6 +5107,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rendering page %lld of %lld…"
+          }
+        }
+      }
+    },
+    "Rechnet den Farbzulauf mit ein, dunkle Stellen bleiben offen und scharf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allows for ink spread, dark areas stay open and sharp"
+          }
+        }
+      }
+    },
+    "Rechnet mit, wie die Farbe auf dem Papier zuläuft." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takes into account how the ink spreads on the paper."
           }
         }
       }
@@ -4313,6 +5302,16 @@
         }
       }
     },
+    "Schwarz-weiß" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black and white"
+          }
+        }
+      }
+    },
     "Sehr ruhig, ohne Würmer und Richtung, etwas weich." : {
       "localizations" : {
         "en" : {
@@ -4379,12 +5378,32 @@
         }
       }
     },
+    "Seite %lld hat nichts in den Farben, die gedruckt werden: sie wird nicht gedruckt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld has nothing in the colours being printed: it will not be printed."
+          }
+        }
+      }
+    },
     "Seite %lld lässt sich nicht rastern (zu wenig Speicher?)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Page %lld cannot be rendered (not enough memory?)"
+          }
+        }
+      }
+    },
+    "Seite %lld liegt allein auf Trommel 2: Trommel 1 bekommt einen leeren Master." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld is alone on drum 2: drum 1 gets an empty master."
           }
         }
       }
@@ -4415,6 +5434,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Page will not be printed"
+          }
+        }
+      }
+    },
+    "Seiten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pages"
           }
         }
       }
@@ -4742,12 +5771,138 @@
         }
       }
     },
+    "Trommel %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %lld"
+          }
+        }
+      }
+    },
+    "Trommel %lld (%@): %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Trommel %1$lld (%2$@): %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %1$lld (%2$@): %3$@"
+          }
+        }
+      }
+    },
+    "Trommel %lld (%@): keine Farbe zugeordnet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Trommel %1$lld (%2$@): keine Farbe zugeordnet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %1$lld (%2$@): no colour assigned"
+          }
+        }
+      }
+    },
+    "Trommel %lld leer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %lld empty"
+          }
+        }
+      }
+    },
     "Trommel %lld, Farbcode %lld. Ändern unter „Drucken“." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drum %1$lld, colour code %2$lld. Change under “Print”."
+          }
+        }
+      }
+    },
+    "Trommel %lld: %@, Farbcode %lld. Ändern unter „Drucken“." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Trommel %1$lld: %2$@, Farbcode %3$lld. Ändern unter „Drucken“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %1$lld: %2$@, colour code %3$lld. Change under “Print”."
+          }
+        }
+      }
+    },
+    "Trommel %lld: auf Seite %@ keine Farbe für %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Trommel %1$lld: auf Seite %2$@ keine Farbe für %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %1$lld: no colour for %3$@ on page %2$@"
+          }
+        }
+      }
+    },
+    "Trommel %lld: keine Farbe für %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Trommel %1$lld: keine Farbe für %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %1$lld: no colour for %2$@"
+          }
+        }
+      }
+    },
+    "Trommel %lld: leerer Master" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %lld: empty master"
+          }
+        }
+      }
+    },
+    "Trommel %lld: PDF-Seite %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Trommel %1$lld: PDF-Seite %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drum %1$lld: PDF page %2$lld"
           }
         }
       }
@@ -4762,22 +5917,22 @@
         }
       }
     },
+    "Trommel 1 und 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drums 1 and 2"
+          }
+        }
+      }
+    },
     "Trommel 2" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drum 2"
-          }
-        }
-      }
-    },
-    "Trommel 2 leer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drum 2 empty"
           }
         }
       }
@@ -4793,6 +5948,7 @@
       }
     },
     "Trommel für den einfarbigen Druck" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4832,6 +5988,36 @@
         }
       }
     },
+    "Überlappende Farben überdrucken sich, statt sich auszusparen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overlapping colours overprint instead of knocking out."
+          }
+        }
+      }
+    },
+    "Übrige Farben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other colours"
+          }
+        }
+      }
+    },
+    "Übrige Farben: alles in CMYK, RGB und Grau." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other colours: everything in CMYK, RGB and grey."
+          }
+        }
+      }
+    },
     "Um 180° gedreht ausgeben" : {
       "localizations" : {
         "en" : {
@@ -4863,12 +6049,32 @@
         }
       }
     },
+    "Ungefähr der Druck: jeder Punkt um %lld µm Farbzulauf gewachsen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roughly the print: every dot grown by %lld µm of ink spread"
+          }
+        }
+      }
+    },
     "Ungerade Seitenzahl: auf dem letzten Blatt bleibt Trommel 2 leer." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odd number of pages: drum 2 stays empty on the last sheet."
+          }
+        }
+      }
+    },
+    "Unter der Vorschau schaltet „Master | Druck“ um: die Punkte auf dem Master oder ungefähr der Druck, jeder Punkt um den Farbzulauf gewachsen. Im erweiterten Modus steht unter „Raster“ das Probeblatt. Der gemessene Farbzulauf ist die Vorgabe in den Raster-Details." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Master | Print” below the preview switches between the dots on the master and roughly the print, every dot grown by the ink spread. In advanced mode the proof sheet is under “Halftone”. The measured ink spread is the default in the halftone details."
           }
         }
       }
@@ -5006,6 +6212,7 @@
       }
     },
     "Version" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5041,6 +6248,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spreads the error widely, over twelve neighbours."
+          }
+        }
+      }
+    },
+    "Verwirft den Messwert dieses Geräts; es gilt wieder der geschätzte Wert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discards the measured value of this machine; the estimate applies again."
           }
         }
       }
@@ -5186,6 +6403,46 @@
         }
       }
     },
+    "Weiße Linien, senkrecht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White lines, vertical"
+          }
+        }
+      }
+    },
+    "Weiße Linien, waagrecht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White lines, horizontal"
+          }
+        }
+      }
+    },
+    "Weitere Inks" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other inks"
+          }
+        }
+      }
+    },
+    "Welche Farbe des PDF gedruckt wird" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which colour of the PDF is printed"
+          }
+        }
+      }
+    },
     "Weniger" : {
       "localizations" : {
         "en" : {
@@ -5222,6 +6479,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How far the ink spreads into the paper; compensated in the tone curve"
+          }
+        }
+      }
+    },
+    "Wie weit die Farbe ins Papier läuft. Höher lässt dunkle Stellen offener, bei 1 px bis %lld µm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How far the ink spreads into the paper. Higher keeps dark areas more open, at 1 px up to %lld µm."
+          }
+        }
+      }
+    },
+    "Wie weit die Farbe ins Papier läuft. Höher lässt dunkle Stellen offener." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How far the ink spreads into the paper. Higher keeps dark areas more open."
           }
         }
       }
@@ -5306,6 +6583,36 @@
         }
       }
     },
+    "Zeichnung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clarity"
+          }
+        }
+      }
+    },
+    "Zeichnung %lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clarity %lld %%"
+          }
+        }
+      }
+    },
+    "Zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show"
+          }
+        }
+      }
+    },
     "Zeigen …" : {
       "localizations" : {
         "en" : {
@@ -5317,6 +6624,7 @@
       }
     },
     "Zeigt den Master der gewählten Trommel" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5326,12 +6634,12 @@
         }
       }
     },
-    "Zeigt die Übersicht ungefähr so, wie der Druck aussieht: jeder Punkt wächst rundum um den Farbzulauf aus den Raster-Details (Vorgabe 25 µm, beim Korn einstellbar), so wie die Farbe ins Papier läuft. Sie wird dadurch dunkler und ruhiger als die Punkte auf dem Master. Der Wert ist geschätzt und noch nicht am Gerät bestätigt. Die Lupe zeigt immer die Punkte auf dem Master; am Druck ändert sich nichts." : {
+    "Zeigt die Vorschau auf Wunsch so, wie der Druck ungefähr aussieht, druckt einen Ausschnitt der Seite mit sechs Rastern nebeneinander und misst, wie weit die Farbe ins Papier läuft." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows the overview roughly as the print will look: every dot grows on all sides by the ink spread from the screen details (25 µm by default, adjustable for grain), the way ink soaks into paper. The overview becomes darker and calmer than the dots on the master. The value is an estimate and not yet confirmed on the machine. The loupe always shows the dots on the master; the print does not change."
+            "value" : "Shows the preview roughly as the print will look, prints a crop of the page with six halftones side by side, and measures how far the ink runs into the paper."
           }
         }
       }
@@ -5346,12 +6654,22 @@
         }
       }
     },
-    "Zulauf der Farbe zeigen" : {
+    "Zulauf %lld µm" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show ink spread"
+            "value" : "Spread %lld µm"
+          }
+        }
+      }
+    },
+    "Zurück auf %lld µm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to %lld µm"
           }
         }
       }
@@ -5372,6 +6690,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reset to “%@”"
+          }
+        }
+      }
+    },
+    "Zwei Master aus zwei PDF-Seiten: die erste auf Trommel 1, die zweite auf Trommel 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two masters from two PDF pages: the first on drum 1, the second on drum 2"
+          }
+        }
+      }
+    },
+    "Zwei Master je Seite: auf jede Trommel die Farben ihrer Ink" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two masters per page: each drum gets the colours of its ink"
           }
         }
       }

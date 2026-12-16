@@ -79,11 +79,11 @@ the filter button at the top of the sidebar greys out pages that were already se
 
 ### two colours: which page lands where
 
-on the mz 7 with two colours switched on, every two printed pages go onto one sheet, the first on drum 1 and the second on drum 2: pages 1 and 2, then 3 and 4, and so on. under each thumbnail the sidebar says “Sheet n · Drum t” in the ink's colour, and a line joins the two pages of a sheet. at the top it says for example “5 of 6 on 3 sheets”.
+on the mz 7 with “Print on: Both”, every two printed pages go onto one sheet, the first on drum 1 and the second on drum 2: pages 1 and 2, then 3 and 4, and so on. under each thumbnail the sidebar says “Sheet n · Drum t” in the ink's colour, and a line joins the two pages of a sheet. at the top it says for example “5 of 6 on 3 sheets”.
 
 if the number of pages is odd, the last page goes on drum 1 alone and “Drum 2 empty” stands under it. drummer still sends an empty master for drum 2, so the machine gets two masters for every sheet. a note in the sidebar and above the print button tells you.
 
-in simple mode you choose the two pages yourself: click the first, then ⌘-click or shift-click a second one. the smaller page number goes on drum 1. more than two pages are not possible there.
+in simple mode, choosing “Both” selects two pages for you: the page you see and the next one (on the last page, the one before), the smaller page number on drum 1. a plain click adds a page or takes one away, no ⌘ needed. each page keeps its drum: when you take one away, its drum gets an empty master, even drum 1, while the other page stays on drum 2. a new page goes on the empty drum, or else replaces the page picked earlier. more than two pages are not possible there. above the button it says what each drum gets, for example “Drum 1: PDF page 2” and “Drum 2: empty master”.
 
 ## simple and advanced mode
 
@@ -91,9 +91,9 @@ every start of drummer opens in **simple mode**. it shows only what you need to 
 
 - “Halftone” (without the “Smiley” screen type)
 - “Sheet” (without “Position”)
-- on the mz 7, under “Print” only the two-colour switch, “Print on” and the inks of the drums
+- on the mz 7, under “Print” only “Print on” (“Drum 1”, “Drum 2” or “Both”) and the inks of the drums
 
-there is one button, “Make Master” (“Make 2 masters” with two colours). the riso makes the master and then waits; copies and start stay at the machine. after sending, the message says “Sent to the Riso”. below it, “No master being made?” with a question mark: a click shows the riso display with the “Pause” button at the bottom right, which you tap to create the master in the menu that follows. in simple mode drummer uses fixed defaults for everything it hides: one copy, density and speed as set on the machine, not rotated, no offset, halftone dots instead of smileys, the sheet in portrait and rotation on “Auto”. a size that only exists in landscape stays landscape. the values you set in advanced mode are kept and come back when you switch.
+there is one button, “Make Master”. on the mz 7 it names the drum, “Make Master for Drum 2”, and with “Both” it says “Make 2 masters”. the riso makes the master and then waits; copies and start stay at the machine. after sending, the message says “Sent to the Riso”. below it, “No master being made?” with a question mark: a click shows the riso display with the “Pause” button at the bottom right, which you tap to create the master in the menu that follows. in simple mode drummer uses fixed defaults for everything it hides: one copy, density and speed as set on the machine, not rotated, no offset, halftone dots instead of smileys, the sheet in portrait and rotation on “Auto”. a size that only exists in landscape stays landscape. the values you set in advanced mode are kept and come back when you switch.
 
 “Advanced Mode” (⌘+ in the View menu, or a tick in Settings › General) adds “Print” (copies, density, speed, flow), “Position”, “Portrait | Landscape”, “Rotate”, the “Smiley” screen type, ticks in the sidebar and the “Consumption” line above the print button. when you switch to advanced mode, the pages you had selected are ticked and the others are not.
 
@@ -125,13 +125,14 @@ below the presets is a strip called “Details”. it shows a summary like “Ph
 - **“Algorithm”** (with “Grain”): which grain method is used. a list follows below. Floyd-Steinberg is the default.
 - **“Grain size”** (with “Grain”): 1 to 4 px. 1 px is one dot of the machine. from 2 px the grains are square, coarser and calmer, and they hold up better in print.
 - **“Noise”**: a little randomness that breaks up patterns. it has no effect with “Blue Noise”.
-- **“Ink spread”**: how far you expect the ink to run into the paper. drummer compensates for it in the tone curve, so a grey does not come out darker than it should. the default is 25 µm. with the curve “Line” it is fixed.
+- **“Ink spread”** (with “Grain”): how far you expect the ink to run into the paper. the default is 25 µm, or the value you measured with the ink spread chart (see below). it works the same with both curves. with grain from 2 px, higher prints more ink: coarse grain fills in less than grain of 1 px, and drummer makes up for that so both come out about equally dark on paper. with “Ink-Spread Diffusion”, higher prints less ink and leaves dark areas more open; at 1 px that method uses 50 µm at most. with the other methods at 1 px it does not change the print on the ez 5 and mz 7, so the slider is greyed out there; it keeps its value, and the print view still uses it. on the sf 9 it has a little effect at 1 px and stays active.
+- **“Clarity”** (with “Grain”): boosts weak local contrast before the grain is made, for flat and dark images. it works with every grain method. 0 %, the default, leaves the picture as it is; around 50 % is a good start. pure black and pure white do not change.
 
 things that do not apply to your current choice are hidden or greyed out.
 
 ## screens and grain explained
 
-this section is the same text as Settings › About › “About the screens”.
+this section is the same text as the window “About the screens”, which the small i after the heading “Halftone” in the main window opens. there every screen also shows a sample, worked out like a master: a ball with a shadow on white and a gradient from white to black.
 
 ### screen
 
@@ -157,6 +158,7 @@ grain scatters single grains without a grid. their density is the tone. the meth
 - **Adaptive FS 3×3**: Floyd-Steinberg that sharpens at edges. areas like Floyd-Steinberg, crisper edges, a slight halo. good for photos with type, drawings and screenshots.
 - **Atkinson**: passes on only three quarters of the error. hard and open: highlights white, shadows black. good for graphics and high-contrast motifs; it has the look of early macs.
 - **Blue Noise**: a fixed mask spreads the grains as evenly as possible. very calm, no worms, no direction, a little soft. good for areas, gradients and two-colour printing.
+- **Ink-Spread Diffusion**: takes into account how the ink spreads on the paper. single white dots in dark areas would fill in, so it gathers the white into holes that stay open. dark areas stay open and sharp, light ones are slightly grainier. good for dark and flat photos, brickwork and foliage.
 - **Jarvis-Judice-Ninke**: spreads the error widely, over twelve neighbours. soft and calm, a little less sharp. good for portraits and large calm areas.
 - **Riemersma**: follows a curve through the picture and remembers the last 16 errors. no direction, organic, slightly cloudy. good for textures, nature and artistic effect.
 - **Sierra**: spreads over ten neighbours. calmer than Floyd-Steinberg, sharper than Jarvis-Judice-Ninke. good for photos when Floyd-Steinberg is too busy.
@@ -227,24 +229,64 @@ if turning the page 90° and swapping columns and rows fits 1:1 (two A4 portrait
 
 Settings › Inks lists 22 riso inks. the last entry is “Custom”, a wildcard for any other ink: it has no name and no colour of its own and shows black in the preview. next to each ink is a tick, “I have this as a drum”. only ticked inks appear in the choices. black and red are ticked at the start, and the last tick cannot be removed. if you remove the tick of an ink that is in use, drummer takes the first ticked one.
 
+for inks that are not from riso (other makers, your own mixes), add your own: “+” below the list adds a row with a tick, a swatch and a name, right before “Custom”, and lets you type the name straight away. click the swatch to pick the colour drummer uses for the preview. click the name to change it: it then sits on a line; return or a click elsewhere ends editing, escape undoes it. the small × behind the name, or a right-click on the row, deletes the ink. a name must not be empty and must not match another ink (case does not matter, and “Riso ” in front counts as the same name); otherwise the line turns red and the old name stays. your own inks work like any other: as the ink of a drum, in the preview in their colour, in “Assign Colours…” and in the swatches. to the machine they are “Custom”: it gets riso's code for custom, and the log shows name, colour and code, for example “Gold #C9A13B, Code 1063”. if you remove an ink that is in a drum, drummer takes the first ticked one.
+
 inks and drums belong to the machine, not to your presets. they are stored in the app's settings.
 
 ### one colour
 
-on the mz 7, under “Print”, “Print on” says which drum prints: drum 1 or drum 2. each drum has its ink (“Ink in drum 1”, “Ink in drum 2”), and above the print button it says for example “On drum 2: Red”. with drum 2 the print density counts as the density of colour 2.
+on the mz 7, under “Print”, “Print on” says which drum prints: “Drum 1”, “Drum 2” or “Both” (see two colours below). each drum has its ink (“Ink in drum 1”, “Ink in drum 2”), and above the print button it says for example “On drum 2: Red”. with drum 2 the print density counts as the density of colour 2.
 
 on the ez 5 and the sf 9 you can also choose “Ink in the drum”. this goes into the log only. the machine is told black, until it has been tried on a machine with a colour drum.
 
 ### two colours on the mz 7
 
-on the mz 7, “Two colours” in the “Print” section prints two pages on one sheet. the first page prints with drum 1, the second with drum 2. you read how the pages are paired in the sidebar section above.
+on the mz 7, “Print on: Both” in the “Print” section prints two pages on one sheet. the first page prints with drum 1, the second with drum 2. you read how the pages are paired in the sidebar section above. a pdf with only one page cannot use “Both”: it is greyed out, and drummer prints on the drum you picked last. with the next pdf of two or more pages, “Both” is back. in the “Colours” view of a pdf with spot colours, “Both” works with one page too: there every page gets one separation per drum (see spot colours).
 
 - format, size, rotation, offset, n-up and crop marks are the same for both pages so that they match.
 - each drum has its own screen angle (“Angle drum 1” and “Angle drum 2”). the defaults are 45° and 15°. a difference of 30° avoids moiré. this works with halftone dots, supercell and the hybrid screens; smiley, grain and solid have no angle.
 - each drum has its own density (“Density drum 1” and “Density drum 2”).
 - the ink of each drum comes from the ink list. above the print button it says for example “Two colours: Blue and Fluorescent Pink”, and the button says “Print 3 Sheets”.
-- “Two colours” and the values of drum 2 are part of your presets. if you pick a two-colour preset on a machine with one drum, drummer prints in one colour and says so, with a button “Turn off two colours”.
+- “Both” (two colours) and the values of drum 2 are part of your presets; the drum you pick for one colour belongs to the machine and comes back when you switch from “Both” to one drum. if you pick a two-colour preset on a machine with one drum, drummer prints in one colour and says so, with a button “Turn off two colours”.
 - the machine receives two masters per sheet, one for each drum.
+
+## spot colours
+
+a pdf from illustrator, indesign or affinity can carry its colours as spot colours (separations): one named colour for each ink, such as “Teal” or “Riso Fluorescent Pink”. drummer can print each of them as its own master. it uses MuPDF for this, which keeps knockouts and overprinting as the pdf says. pages without spot colours, and the whole “Pages” view, stay with macOS as before.
+
+### pages | colours
+
+if at least one page has two or more separations (two spot colours, or one spot colour and other colours), the top of the sidebar shows “Pages | Colours”. such a pdf opens in “Colours”.
+
+- “Pages” shows and prints the whole pages, as with any pdf.
+- “Colours” shows every page as the separation that will be printed. a page with nothing in those colours is grey, for example “without Teal”, and is not printed.
+
+colours that are not spot colours (grey, rgb, cmyk) together form one more entry, “Other colours”. they are converted to grey as usual. the colour “All” of registration marks goes into every separation.
+
+### overprint all
+
+below “Pages | Colours” there is a tick, “Overprint All”. without it, overlapping colours knock each other out as the pdf says: where purple lies over teal, the teal master has a hole. with the tick, every colour prints in full, as if the whole file were set to overprint. it works in both views and on every machine; in “Pages” it changes only pages with spot colours.
+
+### one drum: ez 5 and sf 9
+
+in “Colours”, a menu “Colour” picks one colour for the whole pdf, with its swatch from the pdf. “Other colours” is last, if there are any. the list shows each page as the separation of that colour in black and white; selecting, ticks and printing work as usual. print one colour, change the drum, pick the next colour and print again.
+
+### two drums: mz 7
+
+in “Colours”, the button “Assign Colours…” opens a small window next to the mouse. it has one row for each colour of the pdf. click the field next to a colour and pick its ink: first “Don't print”, then the ink of drum 1 and of drum 2 (a small 1 or 2 in the field shows it), then the other ticked inks in Settings › Inks. typing a name jumps to it in the menu. changes show at once in the preview and the sidebar.
+
+- the colours go to inks, not to drums. which ink sits in which drum you set as usual under “Print”; each drum prints the colours of its ink. with more than two inks in a pdf, master two drums, then put in the others, set their inks, and print again: there is no need to assign anything again.
+- a colour whose name matches an ink starts on that ink (case does not matter, and “Riso ” in front is fine). everything else starts under “Not assigned”, and what is not assigned is not printed.
+- several colours on one ink become one master.
+- under the button a short summary says what each drum gets, such as “1 Teal, Purple” and “2 Red”.
+- with “Print on: Both”, every page is one sheet with two masters, one per drum. if a drum has no colour on a page, it gets an empty master, and a note above the print button says so, for example “Drum 2: no colour for Red”. if both drums have the same ink, both get the same separation.
+- “Custom” is a target like any ink, but drummer cannot tell two different custom inks apart. your own inks it can, by their names.
+
+### swatches for your layout
+
+Settings › Inks › “Save as Swatches…” writes the ticked inks as spot colours into an .ase file (adobe swatch exchange), with the names of the ink list, your own inks included. load it into illustrator, indesign or affinity and use these swatches in the layout: when you print the pdf, every colour is already on its ink. “Custom” is left out, as it has no name or colour of its own.
+
+black and yellow are called “Riso Black” and “Riso Yellow” in the file. a spot colour called just “Black” or “Yellow” has the name of a process colour, and the pdf standard treats it as that process colour: it would land in “Other colours”.
 
 ## print settings
 
@@ -276,7 +318,7 @@ the “Loupe” floats in a corner above the sheet and shows the real dots. it f
 
 the magnification of the loupe starts at **100 % (actual size)**: 1 mm on the sheet is 1 mm on your screen, measured on the screen the window is on. if macOS does not know the screen's size, 100 % is only approximate, and the tooltip says so. the loupe also goes 4× to 25×.
 
-the loupe is black and white. with two colours, Settings › General › “Show two colours” decides what you see: “Black and white per drum” shows the dots of one master, and you switch between “Drum 1” and “Drum 2” with the switch in the bar below the preview. “Overlaid in the ink colours” mixes both masters like translucent ink on white. when you change an ink colour, the preview recolours without rendering again.
+the loupe is black and white. with two colours, Settings › General › “Show two colours” decides what you see: “Overlaid in the ink colours” (the default) mixes both masters like translucent ink on white. “Black and white” lays both masters on top of each other in black. in both modes, “Both”, “Drum 1” and “Drum 2” in the bar below the preview let you look at one master on its own, always in black and white; only “Both” shows the ink colours. when you change an ink colour, the preview recolours without rendering again.
 
 ### zoom
 
@@ -284,9 +326,11 @@ pinch with two fingers on the trackpad to zoom the sheet, around the spot under 
 
 when you zoom in, drummer redraws the visible part from the existing dot picture after a short pause, so every dot is sharp from the point where one dot is one pixel. nothing is rendered again for that, and the print is not touched.
 
-### ink spread view
+### print view
 
-“Show ink spread” is a switch in Settings › Experimental, off by default. with it on, the overview and the zoomed parts show roughly how the print will look: every dot grows a little in all directions by the “Ink spread” value from the halftone details. a Floyd-Steinberg grey of 50 % then comes out at about 55 % coverage instead of 19 %, a 71 lpi screen at 50 % instead of 33 %. the loupe still shows the dots as they are on the master. the view is only a picture; what is sent to the riso does not change.
+the print view belongs to “Print view and proof sheet”, a switch at the bottom of Settings › General under “Experimental”. it is off by default. with it on, the bar below the preview has the switch “Master | Print”, in simple and advanced mode.
+
+“Master” shows the dots on the master. “Print” shows roughly how the print will look: every dot grows a little in all directions by the “Ink spread” value from the halftone details. a Floyd-Steinberg grey of 50 % then comes out at about 65 % coverage instead of 19 %, a 71 lpi screen at 55 % instead of 33 %. the loupe still shows the dots as they are on the master. the view is only a picture; what is sent to the riso does not change.
 
 ## consumption
 
@@ -329,8 +373,8 @@ Settings › General › Device has “Print Test Page (A3)”. it prints one A3
 
 - “Photo screened”, “Text screened”, “Supercell” and “Smiley” (small)
 - “XM” and “Spekta”, both at 71 lpi and 45°, “Photo grainy” and “Text grainy”
-- the other eight grain methods at 1 px
-- Floyd-Steinberg at 2, 3 and 4 px
+- the other nine grain methods at 1 px
+- Floyd-Steinberg at 2 and 4 px
 - “Solid”
 
 every field shows the same picture: a gradient from 0 to 100 %, highlights from 0 to 25 %, shadows from 75 to 100 %, steps from 5 to 95 %, a sphere and clouds, text from 6 to 16 pt, a line of 50 % grey, and lines from 0.1 to 1 pt. above each field is its name; at the bottom left, small, are the date, time and the machine.
@@ -339,9 +383,40 @@ drummer uses density, speed and flow as you have set them, makes one copy and pr
 
 use the test page to find the screen and grain you like on your paper and your riso.
 
+## the proof sheet
+
+the proof sheet compares settings on your own picture. it needs “Print view and proof sheet” in Settings › General › Experimental, and advanced mode.
+
+click “Proof Sheet…” in the “Halftone” section. a frame appears on the preview: drag it to the part you want to see, or click next to it and it jumps there. zooming still works. the right column lists six fields. field 1 is your current setting. the other five are filled in for you:
+
+- halftone dots at 71 lpi
+- supercell at 106 lpi
+- Floyd-Steinberg at 1 px
+- Ink-Spread Diffusion at 1 px
+- the same with “Clarity” at 50 %
+
+they use the curve, angle and ink spread you have set. if one of them is already your current setting, Stucki at 2 px takes its place. open a field to change it, with the same controls as in the halftone details.
+
+“Print Proof Sheet” puts the crop on one sheet of the chosen paper six times, each field with its number and name. it costs one master and prints one copy. the crop has the size it will have in print (139 × 124 mm per field on A3). every field shows exactly the dots the whole page would have at that spot with that setting, and drummer checks this before sending. with two colours only the page you look at is printed, on its own drum.
+
+afterwards “Last proof sheet” appears in the “Halftone” section, with the six fields laid out as on the paper. click the best one and its settings are yours. the last proof sheet stays there after a restart. drummer stores the settings, the time and the machine, no picture and no file name.
+
+## measuring the ink spread
+
+the 25 µm drummer assumes are an estimate. the ink spread chart tells you the real value for your riso. you find it in Settings › General › Experimental, below the switch “Print view and proof sheet”.
+
+1. click “Print Ink Spread Chart (A3)”. it prints one copy with density, speed and flow as you have set them. let the riso make about 20 copies and take the last one.
+2. look at it in daylight from about two metres away. there are thirteen fields, from 10 to 70 µm. in each one, fine dots on the left meet thick lines on the right.
+3. find the field whose dividing line disappears. the number below it is your ink spread. where the left half is darker, the ink spreads further than that field says; where it is lighter, less far. if the line disappears between two fields, take the middle.
+4. type the value into “Ink spread”. it is stored for each machine. “Back to 25 µm” discards it.
+
+the white lines in the black blocks are a cross-check: a line is closed once the ink spread is half as wide as the line.
+
+the value holds for this ink, density and kind of paper. it becomes the default for “Ink spread” in the halftone details, and so it also counts for the print view. it changes the print too: with grain from 2 px, with Ink-Spread Diffusion, and on the sf 9 with any grain. your own presets and values you set by hand stay as they are. choose one of the four presets to get back to the default. with the switch off, the measured value is kept but has no effect.
+
 ## the settings window
 
-open it with ⌘, (or “Settings…”). it has its own window with a row of tabs: “General”, “Sizes”, “Inks”, “About” and “Experimental”.
+open it with ⌘, (or “Settings…”). it has its own window with a row of tabs: “General”, “Sizes”, “Inks” and “About”.
 
 ### appearance
 
@@ -360,11 +435,13 @@ from the top:
 - “Language”: “System” (as macOS, the default), “Deutsch” or “English”. it takes effect after you restart drummer. the language of the display on the riso follows it.
 - “Mode”: “Advanced Mode” (⌘+), “Always start drummer in Advanced Mode” and the note about what advanced mode adds.
 - “Device”: the choice, the line “Now”, the id (“ID”) read from the machine and “Print Test Page (A3)”.
-- “Preview” › “Show two colours”: “Black and white per drum” (default) or “Overlaid in the ink colours”.
+- “Preview” › “Show two colours”: “Overlaid in the ink colours” (default) or “Black and white”.
 - “Show my presets” and “Lock presets (choose only)”.
 - “Sending”: “Always stop after the master” (off by default; the riso makes the master and waits until you tap “Pause” on the machine, in advanced mode too) and “Wait if busy”.
+- “New Versions”: “Check for a new version at launch”, off by default. see [new versions](#new-versions).
 - “Log”: “Verbose” and “Keep last job”. see below.
 - “Save Error Report…”.
+- “Experimental”: “Print view and proof sheet”, off by default. with it on, the ink spread chart and the measured ink spread appear below it. see the print view, the proof sheet and measuring the ink spread.
 
 ### Sizes
 
@@ -372,17 +449,13 @@ every paper size of the machine, each with a tick. only ticked sizes appear in t
 
 ### Inks
 
-the list of inks with their ticks, as described above.
+the list of inks with their ticks, as described above, with your own inks before “Custom” and “+” to add one. “Save as Swatches…” below it saves the ticked inks as an .ase file for your layout program (see spot colours).
 
 ### About
 
-at the top is the name. below, in rows: “Development” (windpark soft, with a link to www.windparkbooks.de), “GitHub” (windparksoft/drummer), “Version”, and “Thanks to” Felix, for the name idea. the licence is GPL-3.0.
+at the top is a photo of a drum, with the name and version beside it, such as “0.7 (78)”. below, in rows: “Development” (windpark soft, with a link to www.windparkbooks.de), “GitHub” (windparksoft/drummer), “Thanks to” Felix, for the name idea, and Johannes, “Master” with the number of masters drummer has sent and the day of the first one, and “Licences”, folded away: “Show” lists drummer and everything it contains (MuPDF and the libraries and fonts that come with it), each name a link to its website, with the licence as a tooltip. the last entry, “Licence Texts”, opens one file with all licence texts.
 
-move the mouse over the name and “drummer” turns into “ドラ間”; over “name idea” the words “Thanks to” turn into “ba-dum-tss”. hold alt to show the row “History” with “Show…”. below, folded away, is “About the screens”: one click opens an explanation of every screen and grain, as in the section above.
-
-### Experimental
-
-“Show ink spread”, off by default. see the ink spread view.
+move the mouse over the name and “drummer” turns into “ドラ間”; over “Felix” the words “Thanks to” turn into “ba-dum-tss”. a click on the photo opens “Skeuomorph” in the wikipedia. hold alt to show the row “History” with “Show…”.
 
 ## the log and the error report
 
@@ -412,13 +485,21 @@ with “Keep last job” on, drummer keeps the data of the last job next to the 
 
 ## history
 
-in Settings › About, hold alt and the row “History” appears; “Show…” opens it. it is a plain list with one line for each master sent to the riso: the date (only on the first line of a day) and the time as hh:mm:ss. the test page is marked quietly.
+in Settings › About, hold alt and the row “History” appears; “Show…” opens it. it is a plain list with one line for each master sent to the riso: the date (only on the first line of a day) and the time as hh:mm:ss. the test page, proof sheets and ink spread charts are marked quietly.
 
 the time is when sending ended. a job with several masters gives several lines with the same time, because drummer does not know when the riso makes each one. above the list there are weeks (monday to sunday, with the date) and years, each with a sum, and one sum over everything. you can fold years open and shut; the newest is open. weeks and years follow ISO 8601: a week around new year stays whole and belongs to the year its thursday falls in.
 
-a master is counted when sending has gone through completely: one per page sent. with two colours it is two per sheet, including the empty master of drum 2 on an odd page count. copies and n-up are not counted extra; the test page counts as one.
+a master is counted when sending has gone through completely: one per page sent. with two colours it is two per sheet, including an empty master (drum 2 on an odd page count, or drum 1 in simple mode). copies and n-up are not counted extra; the test page, a proof sheet and an ink spread chart count as one each.
 
-drummer stores the time, the number of masters, whether it was the test page and the machine, never a file name, in `~/Library/Application Support/drummer/Verlauf.json`. it is separate from the log, which you can clear.
+drummer stores the time, the number of masters, whether it was the test page, a proof sheet or an ink spread chart, and the machine, never a file name, in `~/Library/Application Support/drummer/Verlauf.json`. it is separate from the log, which you can clear.
+
+## new versions
+
+with “Check for a new version at launch” on (Settings › General › “New Versions”, off by default), drummer asks github for the latest release every time it starts, and once when you switch it on. if there is a newer one, a yellow banner appears at the top of the main window. “Download new version” opens the download of the signed and notarized `drummer.dmg` in your browser; drummer itself downloads and installs nothing. to update, quit drummer, open the dmg and drag drummer into Applications over the old one.
+
+the × hides the banner for this version, after a restart too; the next version shows it again. as long as the check is on, “Download New Version …” stays in the “drummer” menu. without a network nothing happens, except for a line in the log.
+
+drummer sends nothing about you, your mac or your jobs. github sees your ip address, as with any web page. with the check off, drummer never goes online.
 
 ## keyboard shortcuts
 
@@ -441,14 +522,14 @@ drummer stores the time, the number of masters, whether it was the test page and
 
 ## files drummer writes
 
-drummer runs locally and never goes online: no statistics, no crash reports, no account.
+drummer runs locally: no statistics, no crash reports, no account. it goes online only for the check for [new versions](#new-versions), if you switch that on.
 
 | what | where |
 |---|---|
 | log | `~/Library/Logs/drummer/drummer.log` (at most 5 MB, then `drummer.1.log`) |
 | last job, if you keep it | next to the log |
 | history | `~/Library/Application Support/drummer/Verlauf.json` |
-| settings, presets, chosen inks and sizes | the app's user defaults, one set per macOS user |
+| settings, presets, chosen inks and sizes, measured ink spread, last proof sheet | the app's user defaults, one set per macOS user |
 | error report | only where you save it |
 
 the folder names still carry the app's old name, from before it was called drummer. the history and the log hold no file names. a kept last job does hold them.
@@ -459,7 +540,7 @@ drummer speaks english and german. in Settings › General › “Language” ch
 
 ## not done yet
 
-- the engine behind drummer has printed on an ez 570. the app itself, and the sf 9 and mz 7 profiles (two-colour printing included), still wait for their first run on a real machine. treat them with care.
+- the engine behind drummer has printed on an ez 570 and an mz 770. the app itself and the sf 9 profile still wait for their first run on a real machine. treat them with care.
 - there is no print dialog. other apps reach drummer through a pdf.
 - usb only. no network printing.
 - a print queue for the same riso in macOS can hold the usb port.

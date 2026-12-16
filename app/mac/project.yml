@@ -42,8 +42,8 @@ targets:
         PRODUCT_NAME: drummer
         PRODUCT_MODULE_NAME: drummer
         PRODUCT_BUNDLE_IDENTIFIER: de.windparksoft.drummer
-        MARKETING_VERSION: "0.6"
-        CURRENT_PROJECT_VERSION: "56"
+        MARKETING_VERSION: "0.7"
+        CURRENT_PROJECT_VERSION: "78"
         SWIFT_OBJC_BRIDGING_HEADER: drummer/Bruecke.h
         INFOPLIST_FILE: drummer/Info.plist
         GENERATE_INFOPLIST_FILE: NO
@@ -53,6 +53,8 @@ targets:
         DEVELOPMENT_TEAM: ""
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         OTHER_CFLAGS: "-Wno-unused-const-variable"
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/../../extern/mupdf-1.28.7-source/include"
+        OTHER_LDFLAGS: "$(SRCROOT)/../../extern/mupdf-1.28.7-source/build/drummer/libmupdf.a $(SRCROOT)/../../extern/mupdf-1.28.7-source/build/drummer/libmupdf-third.a"
     postBuildScripts:
       - name: Rasterdateien
         script: |
@@ -67,3 +69,49 @@ targets:
           - $(SRCROOT)/../../tools/neuraster.py
         outputFiles:
           - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/screens/ht6.hft
+      - name: Lizenzen
+        script: |
+          set -e
+          M="$SRCROOT/../../extern/mupdf-1.28.7-source"
+          T="$M/thirdparty"
+          ZIEL="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Lizenzen.txt"
+          abschnitt() {
+            printf '\n\n==============================================================================\n%s\n==============================================================================\n\n' "$1"
+          }
+          {
+            printf 'drummer: licences of drummer and of the software it contains\n'
+            printf 'drummer: Lizenzen von drummer und der enthaltenen Software\n\n'
+            printf 'drummer is free software under the GNU General Public License, version 3\n'
+            printf 'or later. For spot colours it contains MuPDF 1.28.7 by Artifex Software,\n'
+            printf 'under the GNU Affero General Public License, version 3. The unchanged MuPDF\n'
+            printf 'source archive (mupdf-1.28.7-source.tar.gz) is attached to every drummer\n'
+            printf 'release: https://github.com/windparksoft/drummer/releases\n\n'
+            printf 'Portions of this software are copyright (c) The FreeType Project\n'
+            printf '(https://freetype.org). All rights reserved.\n'
+            printf 'This software is based in part on the work of the Independent JPEG Group.\n'
+            abschnitt "drummer: GNU General Public License, version 3"
+            cat "$SRCROOT/../../LICENSE"
+            abschnitt "MuPDF 1.28.7 (Artifex Software) and jbig2dec: GNU Affero General Public License, version 3"
+            cat "$M/COPYING"
+            abschnitt "jbig2dec"
+            cat "$T/jbig2dec/LICENSE"
+            abschnitt "FreeType: FreeType License"
+            cat "$T/freetype/LICENSE.TXT"
+            printf '\n'
+            cat "$T/freetype/docs/FTL.TXT"
+            abschnitt "Little CMS (lcms2mt, Artifex's version): MIT License"
+            cat "$T/lcms2/LICENSE"
+            abschnitt "libjpeg (Independent JPEG Group): IJG License"
+            sed -n '/^LEGAL ISSUES$/,/^REFERENCES$/p' "$T/libjpeg/README" | sed '$d'
+            abschnitt "OpenJPEG: BSD 2-Clause License"
+            cat "$T/openjpeg/LICENSE"
+            abschnitt "zlib: zlib License"
+            cat "$T/zlib/LICENSE"
+            abschnitt "URW++ base fonts (Nimbus, Standard Symbols, Dingbats): SIL Open Font License 1.1"
+            cat "$M/resources/fonts/urw/OFL.txt"
+          } > "$ZIEL"
+        inputFiles:
+          - $(SRCROOT)/../../LICENSE
+          - $(SRCROOT)/../../extern/mupdf-1.28.7-source/COPYING
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Lizenzen.txt

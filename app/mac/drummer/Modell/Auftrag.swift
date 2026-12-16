@@ -12,6 +12,10 @@ nonisolated struct Auftrag: @unchecked Sendable {
     var rasterdatei: String? = nil
     var rasterdatei2: String? = nil
     var farbe: Farbauftrag = .vorgabe
+    var trommel1Leer = false
+    var wahlen: [Auszugwahl?]? = nil
+    var auszuege: Auszugdokument? = nil
+    var analyse: Farbanalyse? = nil
     let jobname: String
     let host: String
     let langcode: Int32
@@ -50,6 +54,8 @@ nonisolated struct Auftrag: @unchecked Sendable {
         let meldungen: [String]
     }
 
+    private var leer1: Bool { trommel1Leer && farbe.zweifarbig && !seiten.isEmpty }
+
     func strom(screens: String = rasterVerzeichnis(),
                fortschritt: (Int, Int) -> Void = { _, _ in },
                abbrechen: @escaping () -> Bool = { false },
@@ -73,12 +79,29 @@ nonisolated struct Auftrag: @unchecked Sendable {
         }
         var deckung: [Double] = []
         var trommeln: [Int] = []
+        let versatz = leer1 ? 1 : 0
+        let quelle = Seitenquelle(dokument: dokument, auszuege: auszuege, analyse: analyse)
+        if protokoll, let analyse { Protokoll.shared.schreib(.auftrag, analyse.protokollText) }
         for (i, nr) in seiten.enumerated() {
             if abbrechen() { throw KernFehler.abgebrochen }
             fortschritt(i, seiten.count)
-            guard let p = dokument.page(at: nr),
-                  let grau = Raster.seite(p, format: format, layout: layout, aufloesung: aufloesung)
-            else { throw KernFehler.rastern(nr) }
+            let wahl = wahlen.flatMap { $0.indices.contains(i) ? $0[i] : nil }
+            guard let p = dokument.page(at: nr) else { throw KernFehler.rastern(nr) }
+            if let wahl, wahl.leer {
+                let (w, h) = format.rastermass(aufloesung)
+                let weiss = Graubild(breite: w, hoehe: h, aufloesung: aufloesung,
+                                     pixel: [UInt8](repeating: 255, count: w * h))
+                if protokoll {
+                    Protokoll.shared.schreib(.auftrag, "Seite \(i + 1) von \(seiten.count) (PDF-Seite \(nr))"
+                        + (farbe.zweifarbig ? ", Blatt \((i + versatz) / 2 + 1), Trommel \((i + versatz) % 2 + 1)" : "")
+                        + ": keine Farbe dafür, leerer Master")
+                }
+                try lauf.leererAuszug(weiss, format: format)
+                deckung.append(0)
+                trommeln.append(farbe.zweifarbig ? (i + versatz) % 2 + 1 : farbe.trommel)
+                continue
+            }
+            let grau = try quelle.grau(nr, wahl: wahl, format: format, layout: layout, aufloesung: aufloesung)
             if protokoll {
                 let (l, g) = Raster.wirksam(p, format: format, layout: layout)
                 let a = Raster.anordnung(seite: g, format: format, layout: l)
@@ -87,7 +110,13 @@ nonisolated struct Auftrag: @unchecked Sendable {
                     i + 1, seiten.count, nr, g.width, g.height, l.drehung, layout.automatischDrehen ? " (automatisch)" : "",
                     a.massstab * 100, a.lagen.count,
                     format.name, format.ppd, format.mmBreite, format.mmLaenge)
-                    + (farbe.zweifarbig ? ", Blatt \(i / 2 + 1), Trommel \(i % 2 + 1)" : ""))
+                    + (farbe.zweifarbig ? ", Blatt \((i + versatz) / 2 + 1), Trommel \((i + versatz) % 2 + 1)" : "")
+                    + (wahl.map { ", Auszug: \($0.protokollText)"
+                        + (quelle.ueberCoreGraphics(nr, $0) ? " (über CoreGraphics)" : " (über MuPDF)") } ?? ""))
+            }
+            if i == 0 && leer1 {
+                if protokoll { Protokoll.shared.schreib(.auftrag, "Blatt 1, Trommel 1: leerer Master") }
+                try lauf.leererAuszug(grau, format: format)
             }
             let pb = try lauf.seite(grau, format: format)
             if protokoll {
@@ -101,12 +130,14 @@ nonisolated struct Auftrag: @unchecked Sendable {
         fortschritt(seiten.count, seiten.count)
         if protokoll {
             if farbe.zweifarbig {
-                let b = Self.blaetter(seiten).count
+                let stellen = seiten.count + versatz
+                let b = (stellen + 1) / 2
                 Protokoll.shared.schreib(.auftrag, String(
                     format: "Strom: %d Byte (%@), %d Seite%@ auf %d Blatt, je Blatt 2 Auszüge (Trommel 1 Farbcode %d, Raster %@; Trommel 2 Farbcode %d, Raster %@)%@, Profil %@, %@, gerechnet in %.1f s",
                     lauf.strom.count, Protokoll.mb(lauf.strom.count), seiten.count, seiten.count == 1 ? "" : "n", b,
                     farbe.ink.code, lauf.rastername, farbe.ink2.code, lauf.rastername2,
-                    seiten.count % 2 == 1 ? ", auf dem letzten Blatt Trommel 2 leer" : "",
+                    (leer1 ? ", auf Blatt 1 Trommel 1 leer" : "")
+                        + (stellen % 2 == 1 ? ", auf dem letzten Blatt Trommel 2 leer" : ""),
                     geraet.profil.name, aufloesung.description, Date().timeIntervalSince(t0)))
             } else {
                 Protokoll.shared.schreib(.auftrag, String(
@@ -143,7 +174,7 @@ nonisolated struct Auftrag: @unchecked Sendable {
             "  Gerät: \(p.name) (\(geraet.grund)), \(gerechnet), \(p.trommeln) Trommel\(p.trommeln == 1 ? "" : "n")"
                 + (geraet.sperre == nil ? "" : ", Drucken gesperrt"),
             "  Raster: \(raster.halbton), Kurve \(raster.kurve), \(raster.lpi) lpi, \(raster.winkel)° (Trommel 2 zweifarbig \(raster.winkel2)°), Rasterform \(raster.form), "
-                + "Smiley \(raster.smiley), Korn \(raster.verfahren.rawValue) \(raster.korn) px, Rauschen \(raster.rauschen) %, Zulauf \(raster.zulauf) µm, "
+                + "Smiley \(raster.smiley), Korn \(raster.verfahren.rawValue) \(raster.korn) px, Rauschen \(raster.rauschen) %, Zulauf \(raster.zulauf) µm, Zeichnung \(raster.zeichnung) %, "
                 + "Rasterdatei \(rasterdatei ?? raster.rasterdatei(p.rechenaufloesung) ?? "aus Kurve, lpi und Winkel")"
                 + (farbe.zweifarbig ? ", Trommel 2 \(Self.rasterdateien(raster: raster, aufloesung: p.rechenaufloesung, farbe: farbe, rasterdatei: rasterdatei, rasterdatei2: rasterdatei2).1 ?? (rasterdatei == nil ? "aus Kurve, lpi und Winkel 2" : "wie Trommel 1"))" : ""),
             "  Blatt: Format \(format.name) (\(format.ppd), \(format.mmBreite) × \(format.mmLaenge) mm, "
@@ -152,7 +183,9 @@ nonisolated struct Auftrag: @unchecked Sendable {
                 + "Nutzen \(n.spalten) × \(n.reihen), Abstand \(n.abstand) mm, Schnittmarken \(n.schnittmarken ? "ja" : "nein")",
             "  Trommel: \(farbe.protokollText)"
                 + (druck.zweifarbig && !farbe.zweifarbig ? " (zweifarbig gewählt, aber der \(p.name) hat eine Trommel)" : "")
-                + (farbe.zweifarbig ? ", \(Self.blaetter(seiten).count) Blatt" + (seiten.count % 2 == 1 ? ", auf dem letzten bleibt Trommel 2 leer" : "") : ""),
+                + (farbe.zweifarbig ? ", \((seiten.count + (leer1 ? 1 : 0) + 1) / 2) Blatt"
+                   + (leer1 ? ", Trommel 1 bekommt einen leeren Master" : "")
+                   + ((seiten.count + (leer1 ? 1 : 0)) % 2 == 1 ? ", auf dem letzten bleibt Trommel 2 leer" : "") : ""),
             "  Drucken: \(druck.kopien) Kopie\(druck.kopien == 1 ? "" : "n"), Dichte \(druck.dichte)"
                 + (farbe.zweifarbig ? " (Trommel 2: \(druck.dichte2))" : "") + ", Tempo \(druck.tempo) "
                 + "(0 = wie am Gerät), Ablauf \(druck.ablauf), 180° \(druck.drehen180 ? "ja" : "nein"), Geräteanzeige \(langcode)",
