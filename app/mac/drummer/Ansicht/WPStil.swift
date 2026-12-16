@@ -112,6 +112,8 @@ nonisolated struct WPFarben: Equatable, Sendable {
     static let ampelGelb = hex(0xFEBC2E)
     static let ampelGruen = hex(0x28C840)
 
+    static let bannerGelb = hex(0xFFE24A)
+
     static func hex(_ v: UInt32, _ deckkraft: Double = 1) -> Color {
         Color(.sRGB, red: Double((v >> 16) & 0xFF) / 255, green: Double((v >> 8) & 0xFF) / 255,
               blue: Double(v & 0xFF) / 255, opacity: deckkraft)
@@ -176,6 +178,12 @@ private struct OberflaecheWaehlen: ViewModifier {
 extension View {
     func oberflaeche() -> some View { modifier(OberflaecheWaehlen()) }
 
+    func zeigerHand() -> some View {
+        onHover { ueber in
+            if ueber { NSCursor.pointingHand.push() } else { NSCursor.pop() }
+        }
+    }
+
     func hakenStil() -> some View { toggleStyle(WPHakenStil()) }
 
     func hilfe(_ text: String?) -> some View { modifier(Hilfe(text: text)) }
@@ -208,6 +216,7 @@ struct Abschnitt<Inhalt: View, Fuss: View>: View {
     let titel: Text?
     let inhalt: Inhalt
     let fuss: Fuss
+    var info: (hilfe: LocalizedStringKey, aktion: () -> Void)?
 
     init(_ titel: LocalizedStringKey, @ViewBuilder inhalt: () -> Inhalt, @ViewBuilder fuss: () -> Fuss) {
         self.titel = Text(titel)
@@ -217,7 +226,23 @@ struct Abschnitt<Inhalt: View, Fuss: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let titel { titel.font(.system(size: 13, weight: .semibold)) }
+            if let titel {
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    titel.font(.system(size: 13, weight: .semibold))
+                    if let info {
+                        Button(action: info.aktion) {
+                            Image(systemName: "info.circle")
+                                .font(.system(size: 12))
+                                .foregroundStyle(wp.leise)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .zeigerHand()
+                        .help(Text(info.hilfe))
+                        .accessibilityLabel(Text(info.hilfe))
+                    }
+                }
+            }
             inhalt
             fuss
         }
@@ -230,6 +255,12 @@ struct Abschnitt<Inhalt: View, Fuss: View>: View {
 extension Abschnitt where Fuss == EmptyView {
     init(_ titel: LocalizedStringKey, @ViewBuilder inhalt: () -> Inhalt) {
         self.init(titel, inhalt: inhalt, fuss: { EmptyView() })
+    }
+
+    init(_ titel: LocalizedStringKey, info hilfe: LocalizedStringKey, aktion: @escaping () -> Void,
+         @ViewBuilder inhalt: () -> Inhalt) {
+        self.init(titel, inhalt: inhalt, fuss: { EmptyView() })
+        self.info = (hilfe, aktion)
     }
 
     init(@ViewBuilder ohneTitel inhalt: () -> Inhalt) {
@@ -378,6 +409,8 @@ struct WPZeilenStil: LabeledContentStyle {
 }
 
 private struct WPZeile: View {
+    @Environment(\.wp) private var wp
+    @Environment(\.isEnabled) private var aktiv
     @Environment(\.wpKante) private var kante
     let configuration: LabeledContentStyleConfiguration
 
@@ -385,6 +418,7 @@ private struct WPZeile: View {
         if let kante {
             HStack(spacing: 0) {
                 configuration.label
+                    .foregroundStyle(aktiv ? wp.tinte : wp.leise)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.trailing, 6)
@@ -396,6 +430,7 @@ private struct WPZeile: View {
         } else {
             HStack(spacing: 8) {
                 configuration.label
+                    .foregroundStyle(aktiv ? wp.tinte : wp.leise)
                     .lineLimit(1)
                     .fixedSize()
                 Spacer(minLength: 8)
@@ -612,11 +647,14 @@ struct WPEintrag {
     var bild: NSImage?
     var an = false
     var trenner = false
+    var ueberschrift = false
     var hilfe: String?
     var aus = false
     var aktion: () -> Void = {}
 
     static var linie: WPEintrag { WPEintrag(trenner: true) }
+
+    static func kopf(_ titel: String) -> WPEintrag { WPEintrag(titel: titel, ueberschrift: true) }
 
     static func wahl<T: Hashable>(_ auswahl: Binding<T>, _ optionen: [(T, String)]) -> [WPEintrag] {
         optionen.map { wert, titel in
@@ -672,11 +710,16 @@ final class WPMenueAnker {
                 menue.addItem(.separator())
                 continue
             }
+            if e.ueberschrift {
+                menue.addItem(.sectionHeader(title: e.titel))
+                continue
+            }
             let z = WPMenueZiel(e.aktion)
             ziele.append(z)
             let item = NSMenuItem(title: e.titel, action: #selector(WPMenueZiel.los(_:)), keyEquivalent: "")
             item.target = z
             item.image = e.bild
+            if e.bild != nil, #available(macOS 27, *) { item.preferredImageVisibility = .visible }
             item.toolTip = e.hilfe
             item.isEnabled = !e.aus
             item.state = e.an ? .on : .off
@@ -745,6 +788,34 @@ struct WPPlusMinus: View {
             .disabled(wert >= bereich.upperBound)
             .accessibilityLabel(Text("Mehr"))
         }
+    }
+}
+
+struct WPRegler: View {
+    @Environment(\.wp) private var wp
+    @Environment(\.isEnabled) private var aktiv
+    @Binding var wert: Int
+    let einheit: String
+    var breite: CGFloat = 44
+
+    var body: some View {
+        HStack {
+            if aktiv {
+                regler
+            } else {
+                regler
+                    .colorMultiply(Color(white: wp.dunkel ? 0.6 : 0.7))
+                    .opacity(0.5)
+            }
+            Text(verbatim: "\(wert) \(einheit)")
+                .monospacedDigit()
+                .foregroundStyle(aktiv ? wp.tinte : wp.leise)
+                .frame(width: breite, alignment: .trailing)
+        }
+    }
+
+    private var regler: some View {
+        Slider(value: Binding(get: { Double(wert) }, set: { wert = Int($0.rounded()) }), in: 0...100, step: 5)
     }
 }
 
@@ -898,6 +969,62 @@ final class FensterSpaeher: NSView {
             w.standardWindowButton(k)?.isHidden = !zeigen
         }
     }
+}
+
+struct WPFensterLeiste: View {
+    @Environment(\.wp) private var wp
+    let titel: String
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 16) {
+                WPAmpel()
+                Text(verbatim: titel)
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer(minLength: 0)
+            }
+            .padding(.leading, fensterEcke - WPAmpel.durchmesser / 2)
+            .frame(height: 2 * fensterEcke)
+            .background { wp.papier.modifier(FensterZiehen()) }
+            WPLinie(farbe: wp.linie)
+        }
+        .background(FensterStil(wp: wp, ganzOben: true))
+    }
+}
+
+struct WPFensterRahmen<Inhalt: View>: View {
+    let titel: String
+    @ViewBuilder let inhalt: Inhalt
+
+    var body: some View {
+        VStack(spacing: 0) {
+            WPFensterLeiste(titel: titel).oberflaeche()
+            inhalt
+        }
+        .ignoresSafeArea(.container, edges: .top)
+    }
+}
+
+@MainActor
+func wpFensterAnlegen<Inhalt: View>(_ titel: String, stil: NSWindow.StyleMask, panel: Bool = false,
+                                    sizing: NSHostingSizingOptions = [],
+                                    @ViewBuilder inhalt: () -> Inhalt) -> NSWindow {
+    let wurzel = WPFensterRahmen(titel: titel, inhalt: inhalt)
+    let vc = NSHostingController(rootView: wurzel)
+    if !sizing.isEmpty { vc.sizingOptions = sizing }
+    let maske = stil.union([.titled, .fullSizeContentView])
+    let f: NSWindow = panel
+        ? NSPanel(contentRect: .zero, styleMask: maske, backing: .buffered, defer: false)
+        : NSWindow(contentRect: .zero, styleMask: maske, backing: .buffered, defer: true)
+    f.contentViewController = vc
+    f.title = titel
+    f.isReleasedWhenClosed = false
+    vc.view.layoutSubtreeIfNeeded()
+    let g = vc.view.fittingSize
+    if g.width > 0, g.height > 0 { f.setContentSize(g) }
+    return f
 }
 
 let fensterEcke: CGFloat = 16

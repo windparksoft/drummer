@@ -43,6 +43,11 @@ private struct HauptInhalt: View {
             WPKopfleiste(einstellungenZeigen: $einstellungenZeigen)
                 .zIndex(1)
             WPLinie(farbe: f.linie)
+            if let v = Versionspruefung.shared.banner {
+                VersionsBanner(version: v)
+                    .zIndex(1)
+                WPLinie(farbe: f.linie)
+            }
             HStack(spacing: 0) {
                 Seitenleiste()
                     .frame(width: Hauptfenster.seitenleisteBreite)
@@ -83,6 +88,41 @@ private struct HauptInhalt: View {
         .frame(maxWidth: 360)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(wp.nebel)
+    }
+}
+
+private struct VersionsBanner: View {
+    let version: String
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text("drummer \(version) ist da.")
+                .fontWeight(.semibold)
+            Link(destination: Versionspruefung.download) {
+                Text("Neue Version laden").underline()
+            }
+            .buttonStyle(.plain)
+            .zeigerHand()
+            .help(Versionspruefung.download.absoluteString)
+            Spacer(minLength: 0)
+            Button { Versionspruefung.shared.wegklicken() } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11, weight: .semibold))
+                    .frame(width: 24, height: 24)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("Ausblenden. Die neue Version bleibt im Menü „drummer“.")
+            .accessibilityLabel(Text("Ausblenden"))
+        }
+        .font(.system(size: 12))
+        .lineLimit(1)
+        .foregroundStyle(WPFarben.blattTinte)
+        .padding(.leading, 16)
+        .padding(.trailing, fensterEcke - 12)
+        .frame(height: 32)
+        .frame(maxWidth: .infinity)
+        .background(WPFarben.bannerGelb)
     }
 }
 

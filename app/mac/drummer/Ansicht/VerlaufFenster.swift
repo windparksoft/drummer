@@ -7,13 +7,12 @@ enum VerlaufFenster {
     static func zeigen() {
         Verlauf.shared.laden()
         if fenster == nil {
-            let inhalt = NSHostingController(rootView: VerlaufAnsicht().oberflaeche())
-            let f = NSWindow(contentViewController: inhalt)
-            f.title = String(localized: "Verlauf")
-            f.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+            let f = wpFensterAnlegen(String(localized: "Verlauf"),
+                                     stil: [.closable, .miniaturizable, .resizable]) {
+                VerlaufAnsicht().oberflaeche()
+            }
             f.setContentSize(NSSize(width: 520, height: 560))
             f.minSize = NSSize(width: 420, height: 300)
-            f.isReleasedWhenClosed = false
             f.setFrameAutosaveName("Verlauf")
             if !f.setFrameUsingName("Verlauf") { f.center() }
             fenster = f
@@ -57,7 +56,7 @@ struct VerlaufAnsicht: View {
         let id: String
         let datum: Date?
         let zeit: Date
-        let testseite: Bool
+        let blatt: Sonderblatt.Art?
     }
 
     private func zeilen(_ t: Verlauf.Tag) -> [MasterZeile] {
@@ -65,7 +64,7 @@ struct VerlaufAnsicht: View {
         for e in t.eintraege {
             for i in 0..<max(e.master, 0) {
                 z.append(MasterZeile(id: "\(e.id.uuidString)-\(i)", datum: z.isEmpty ? t.datum : nil,
-                                     zeit: e.zeit, testseite: e.testseite))
+                                     zeit: e.zeit, blatt: e.blatt))
             }
         }
         return z
@@ -184,8 +183,8 @@ struct VerlaufAnsicht: View {
                 .lineLimit(1)
                 .frame(width: Self.datumBreite, alignment: .leading)
             Text(verbatim: Self.uhrzeit.string(from: z.zeit))
-            if z.testseite {
-                Text("Testseite")
+            if let b = z.blatt {
+                Text(verbatim: b.name)
                     .font(.caption)
                     .foregroundStyle(leise)
                     .padding(.leading, 8)

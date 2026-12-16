@@ -14,6 +14,26 @@ nonisolated struct Ink: Hashable, Sendable, Identifiable {
     var protokollText: String { "\(name) \(hex), Code \(code)" }
 
     static let eigenID = "eigen"
+    static let eigeneVorsilbe = "ink-"
+    var istEigene: Bool { id.hasPrefix(Self.eigeneVorsilbe) }
+
+    static func eigene(id: String = eigeneVorsilbe + UUID().uuidString.lowercased(), name: String,
+                       farbe: UInt32) -> Ink {
+        Ink(id: id, name: name, farbe: farbe & 0xFFFFFF, code: custom.code)
+    }
+
+    static func vergleichsname(_ s: String) -> String {
+        var t = s.trimmingCharacters(in: .whitespaces).lowercased()
+        if t.hasPrefix("riso ") { t.removeFirst(5) }
+        return t.trimmingCharacters(in: .whitespaces)
+    }
+
+    static func farbe(hex: String) -> UInt32? {
+        var t = hex.trimmingCharacters(in: .whitespaces)
+        if t.hasPrefix("#") { t.removeFirst() }
+        guard t.count == 6, let v = UInt32(t, radix: 16) else { return nil }
+        return v
+    }
     static let altVioletID = "violet"
 
     static let custom = Ink(id: eigenID, name: "Custom", farbe: 0x000000, code: 1063)
@@ -56,8 +76,9 @@ nonisolated struct Ink: Hashable, Sendable, Identifiable {
 
 nonisolated struct InkListe: Hashable, Sendable {
     var angehakt: Set<String> = [Ink.schwarz.id, Ink.rot.id]
+    var eigene: [Ink] = []
 
-    var alle: [Ink] { Ink.standard + [Ink.custom] }
+    var alle: [Ink] { Ink.standard + eigene + [Ink.custom] }
 
     var zurWahl: [Ink] {
         let l = alle.filter { angehakt.contains($0.id) }
@@ -77,14 +98,69 @@ nonisolated struct InkListe: Hashable, Sendable {
 
     var protokollText: String {
         "Inks zur Wahl: " + zurWahl.map(\.protokollText).joined(separator: "; ")
+            + (eigene.isEmpty ? "" : "\nEigene Inks: " + eigene.map(\.protokollText).joined(separator: "; "))
+    }
+
+    @discardableResult
+    mutating func eigeneHinzufuegen(name: String, farbe: UInt32) -> String {
+        var n = name
+        var k = 2
+        while !nameFrei(n, ohne: nil) {
+            n = "\(name) \(k)"
+            k += 1
+        }
+        let ink = Ink.eigene(name: n, farbe: farbe)
+        eigene.append(ink)
+        angehakt.insert(ink.id)
+        return ink.id
+    }
+
+    @discardableResult
+    mutating func eigeneAendern(_ id: String, name: String? = nil, farbe: UInt32? = nil) -> Bool {
+        guard let i = eigene.firstIndex(where: { $0.id == id }) else { return false }
+        let alt = eigene[i]
+        var neuerName = alt.name
+        if let name {
+            let n = name.trimmingCharacters(in: .whitespaces)
+            guard nameFrei(n, ohne: id) else { return false }
+            neuerName = n
+        }
+        eigene[i] = Ink.eigene(id: id, name: neuerName, farbe: farbe ?? alt.farbe)
+        return true
+    }
+
+    mutating func eigeneEntfernen(_ id: String) {
+        eigene.removeAll { $0.id == id }
+        angehakt.remove(id)
+        if angehakt.isEmpty { angehakt = [Ink.schwarz.id] }
+    }
+
+    func nameFrei(_ name: String, ohne id: String?) -> Bool {
+        let n = Ink.vergleichsname(name)
+        guard !n.isEmpty else { return false }
+        return !alle.contains { $0.id != id && Ink.vergleichsname($0.name) == n }
     }
 
     private static let angehaktSchluessel = "inksAngehakt"
+    private static let eigeneSchluessel = "eigeneInks"
 
     static func geladen() -> InkListe {
+        aus { UserDefaults.standard.object(forKey: $0) }
+    }
+
+    static func aus(_ wert: (String) -> Any?) -> InkListe {
         var l = InkListe()
-        let d = UserDefaults.standard
-        if let a = d.stringArray(forKey: angehaktSchluessel) {
+        if let liste = wert(eigeneSchluessel) as? [[String: Any]] {
+            for e in liste {
+                guard let id = e["id"] as? String, id.hasPrefix(Ink.eigeneVorsilbe),
+                      let name = e["name"] as? String, !name.trimmingCharacters(in: .whitespaces).isEmpty,
+                      let farbe = (e["farbe"] as? String).flatMap(Ink.farbe(hex:)),
+                      !l.eigene.contains(where: { $0.id == id })
+                else { continue }
+                l.eigene.append(Ink.eigene(id: id, name: name, farbe: farbe))
+            }
+        }
+        if let a = wert(angehaktSchluessel) as? [String] {
             let bekannt = Set(l.alle.map(\.id))
             var s = Set(a).intersection(bekannt)
             if a.contains(Ink.altVioletID) { s.insert(Ink.eigenID) }
@@ -93,9 +169,14 @@ nonisolated struct InkListe: Hashable, Sendable {
         return l
     }
 
+    var werte: [String: Any] {
+        [Self.angehaktSchluessel: alle.map(\.id).filter { angehakt.contains($0) },
+         Self.eigeneSchluessel: eigene.map { ["id": $0.id, "name": $0.name, "farbe": $0.hex] }]
+    }
+
     func sichern() {
         if Einstellungssatz.nurImSpeicher { return }
-        UserDefaults.standard.set(alle.map(\.id).filter { angehakt.contains($0) }, forKey: Self.angehaktSchluessel)
+        for (k, v) in werte { UserDefaults.standard.set(v, forKey: k) }
     }
 }
 

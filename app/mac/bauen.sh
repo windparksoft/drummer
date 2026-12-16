@@ -17,6 +17,11 @@ fi
 
 BAUNUMMER=()
 
+MUPDF="$HIER/../../extern/mupdf-1.28.7-source/build/drummer"
+if [ ! -f "$MUPDF/libmupdf.a" ] || [ ! -f "$MUPDF/libmupdf-third.a" ]; then
+    "$HIER/../../tools/mupdf-holen.sh"
+fi
+
 xcodegen generate --quiet --spec project.yml
 xcodebuild -project drummer.xcodeproj -scheme drummer -configuration "$KONF" \
     -derivedDataPath "$HIER/build/DerivedData" \

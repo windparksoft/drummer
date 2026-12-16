@@ -29,10 +29,23 @@ struct Blattbereich: View {
         }
     }
 
+    private var lupeZeigen: Bool { lupeAn && m.probeblatt == nil }
+
+    private func probeRahmen(_ v: Vorschau) -> ProbeRahmen? {
+        guard let p = m.probeblatt, let a = m.probeblattAnordnung, a.format == v.format,
+              a.aufloesung == v.punkte.aufloesung else { return nil }
+        let o = a.ausschnitt(mitte: p.mitte, punkte: v.punkte)
+        return ProbeRahmen(rahmen: CGRect(x: o.x, y: o.y, width: a.breite, height: a.hoehe)) { neu in
+            let x = Int(neu.x.rounded()) - a.breite / 2, y = Int(neu.y.rounded()) - a.hoehe / 2
+            let g = a.ausschnitt(mitte: a.mitte(x: x, y: y, punkte: v.punkte), punkte: v.punkte)
+            m.probeblatt?.mitte = a.mitte(x: g.x, y: g.y, punkte: v.punkte)
+        }
+    }
+
     private var bereich: some View {
         ZStack {
             if let v = m.vorschau {
-                Blatt(vorschau: v, lupeAn: lupeAn,
+                Blatt(vorschau: v, lupeAn: lupeZeigen, probe: probeRahmen(v),
                       zeile: Lupe.zeilenhoehe(lupenStufe, aufloesung: v.punkte.aufloesung, ptJeMM: ptJeMM),
                       lupenMitte: $lupenMitte, lupeFest: $lupeFest, ueberstand: ueberstand,
                       kopfUnten: m.rechenDruck.drehen180,
@@ -53,7 +66,7 @@ struct Blattbereich: View {
         .coordinateSpace(.named(Self.raum))
         .onGeometryChange(for: CGSize.self) { $0.size } action: { bereichGroesse = $0 }
         .overlay(alignment: ecke.ausrichtung) {
-            if lupeAn, let v = m.vorschau {
+            if lupeZeigen, let v = m.vorschau {
                 let z = Lupe.zeilenhoehe(lupenStufe, aufloesung: v.punkte.aufloesung, ptJeMM: ptJeMM)
                 Lupe(vorschau: v, stufe: lupenStufe, zeile: z, fest: lupeFest,
                      mitte: lupenMitte ?? CGPoint(x: v.punkte.breite / 2, y: v.punkte.zeilen / 2),
@@ -177,8 +190,16 @@ struct Blattbereich: View {
                 .truncationMode(.tail)
             Spacer(minLength: 0)
             if m.vorschau != nil {
-                BlattWerkzeuge()
-                    .fixedSize()
+                if m.druckansichtAn {
+                    ViewThatFits(in: .horizontal) {
+                        BlattWerkzeuge().fixedSize()
+                        BlattWerkzeuge(knapp: true).fixedSize()
+                    }
+                    .layoutPriority(1)
+                } else {
+                    BlattWerkzeuge()
+                        .fixedSize()
+                }
                 HStack(spacing: 2) { zoomRegler }
                     .fixedSize()
             }
@@ -192,9 +213,11 @@ struct Blattbereich: View {
     private func blattText(_ v: Vorschau, _ b: Zweifarbblatt) -> String {
         func p(_ d: Double) -> String { d.formatted(.number.precision(.fractionLength(1))) }
         if b.farbig {
-            let seiten = b.seiten.map(String.init).joined(separator: " + ")
-            let d2 = b.punkte2.map { p($0.deckung) } ?? "–"
-            return String(localized: "Blatt \(b.nummer) (Seite \(seiten)) · \(v.format.name) · Deckung \(p(v.punkte.deckung)) % und \(d2) %")
+            let seiten = (m.farbBlatt ? Array(Set(b.seiten)).sorted() : b.seiten).map(String.init).joined(separator: " + ")
+            var d1 = p(v.punkte.deckung)
+            var d2 = b.punkte2.map { p($0.deckung) } ?? "–"
+            if m.blattStellen(b.nummer)[0] == nil { (d1, d2) = ("–", d1) }
+            return String(localized: "Blatt \(b.nummer) (Seite \(seiten)) · \(v.format.name) · Deckung \(d1) % und \(d2) %")
         }
         let t = v.punkte.trommel
         return String(localized: "Blatt \(b.nummer), Trommel \(t) (Seite \(v.seite)) · \(v.format.name) · Deckung \(p(v.punkte.deckung)) %")
@@ -397,6 +420,7 @@ private struct Blatt: View {
     @Environment(\.wp) private var wp
     let vorschau: Vorschau
     let lupeAn: Bool
+    let probe: ProbeRahmen?
     let zeile: Double
     @Binding var lupenMitte: CGPoint?
     @Binding var lupeFest: Bool
@@ -409,6 +433,7 @@ private struct Blatt: View {
 
     @Environment(\.displayScale) private var displayScale
     @State private var detail: Detail?
+    @State private var griff: CGSize?
     #if DEBUG
     @State private var fotoZoomGesetzt = false
     #endif
@@ -518,6 +543,12 @@ private struct Blatt: View {
                         .allowsHitTesting(false)
                 }
             }
+            .overlay(alignment: .topLeading) {
+                if let p = probe {
+                    ProbeRahmenAnsicht(flaeche: CGRect(origin: ursprung, size: blatt), rahmen: ansicht(p.rahmen, bild: bild))
+                        .allowsHitTesting(false)
+                }
+            }
             .frame(width: w, height: h, alignment: .topLeading)
             .clipShape(Rectangle().inset(by: -8))
             .rotationEffect(.degrees(Double(dreh)))
@@ -535,6 +566,11 @@ private struct Blatt: View {
                 lupenMitte = punkt(Self.zurueck(q, dreh, w: w, h: h), bild: bild)
             }
             .onTapGesture { q in
+                if let probe {
+                    let p = punkt(Self.zurueck(q, dreh, w: w, h: h), bild: bild)
+                    if !probe.rahmen.contains(p) { probe.setzen(p) }
+                    return
+                }
                 guard lupeAn else { return }
                 let p = Self.zurueck(q, dreh, w: w, h: h)
                 if lupeFest && rahmen.insetBy(dx: -6, dy: -6).contains(p) {
@@ -545,6 +581,17 @@ private struct Blatt: View {
                     lupeFest = true
                 }
             }
+            .gesture(DragGesture(minimumDistance: 0)
+                .onChanged { g in
+                    guard let p = probe else { return }
+                    let q = punkt(Self.zurueck(g.location, dreh, w: w, h: h), bild: bild)
+                    let halten = griff ?? (p.rahmen.contains(q)
+                        ? CGSize(width: p.rahmen.midX - q.x, height: p.rahmen.midY - q.y) : .zero)
+                    griff = halten
+                    p.setzen(CGPoint(x: q.x + halten.width, y: q.y + halten.height))
+                }
+                .onEnded { _ in griff = nil },
+                including: probe == nil ? .subviews : .all)
             .overlay(alignment: .topLeading) {
                 let r = Self.richtung(laufrichtung)
                 Kopfpfeil(laufrichtung: laufrichtung)
@@ -713,10 +760,34 @@ private struct Blatt: View {
         let pb = vorschau.punkte
         let a = Lupe.ausschnitt(zeile: zeile, mitte: lupenMitte ?? CGPoint(x: pb.breite / 2, y: pb.zeilen / 2),
                                 breite: pb.breite, zeilen: pb.zeilen, aufloesung: pb.aufloesung)
+        return ansicht(a, bild: bild)
+    }
+
+    private func ansicht(_ a: CGRect, bild: CGRect) -> CGRect {
+        let pb = vorschau.punkte
         return CGRect(x: bild.minX + a.minX / Double(pb.breite) * bild.width,
                       y: bild.minY + a.minY / Double(pb.zeilen) * bild.height,
                       width: max(4, a.width / Double(pb.breite) * bild.width),
                       height: max(4, a.height / Double(pb.zeilen) * bild.height))
+    }
+}
+
+private struct ProbeRahmenAnsicht: View {
+    let flaeche: CGRect
+    let rahmen: CGRect
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Path { p in
+                p.addRect(flaeche)
+                p.addRect(rahmen)
+            }
+            .fill(WPFarben.blattTinte.opacity(0.28), style: FillStyle(eoFill: true))
+            Rectangle()
+                .strokeBorder(WPFarben.blattTinte, lineWidth: 2)
+                .frame(width: rahmen.width, height: rahmen.height)
+                .offset(x: rahmen.minX, y: rahmen.minY)
+        }
     }
 }
 
@@ -904,29 +975,54 @@ struct Lupe: View {
 }
 
 struct BlattWerkzeuge: View {
+    var knapp = false
     @Environment(AppModell.self) private var m
     @AppStorage("lupeAn") private var lupeAn = true
     @AppStorage("lupenStufe") private var lupenStufe = 2
     @State private var ptJeMM: Double?
 
     var body: some View {
+        @Bindable var m = m
         HStack(spacing: 12) {
-            if let b = m.vorschau?.blatt, !b.farbig {
-                WPSegment(auswahl: Binding(get: { m.blattUndTrommel(m.aktuelleSeite)?.trommel ?? 1 },
-                                           set: { m.vorschauTrommel($0) }),
-                          optionen: [WPOption(1, "Trommel 1"), WPOption(2, "Trommel 2")],
-                          breite: 160)
-                    .disabled(b.seiten.count < 2)
-                    .help(b.seiten.count < 2
-                          ? String(localized: "Auf diesem Blatt bleibt Trommel 2 leer.")
-                          : String(localized: "Zeigt den Master der gewählten Trommel"))
+            if m.druckansichtAn {
+                WPSegment(auswahl: $m.vorschauansicht, optionen: [
+                    WPOption(.master, text: Vorschauansicht.master.name,
+                             hilfe: String(localized: "Die Punkte auf dem Master")),
+                    WPOption(.druck, text: Vorschauansicht.druck.name,
+                             hilfe: String(localized: "Ungefähr der Druck: jeder Punkt um \(m.rechenRaster.zulauf) µm Farbzulauf gewachsen")),
+                ], breite: knapp ? 104 : 120)
+            }
+            if let b = m.vorschau?.blatt {
+                let st = m.blattStellen(b.nummer)
+                WPSegment(auswahl: Binding(get: { b.farbig ? 0 : m.farbBlatt ? m.farbTrommelGezeigt
+                                                          : m.blattUndTrommel(m.aktuelleSeite)?.trommel ?? 1 },
+                                           set: { t in
+                                               if t == 0 {
+                                                   m.vorschauEinMaster = false
+                                               } else {
+                                                   m.vorschauTrommel(t)
+                                                   m.vorschauEinMaster = true
+                                               }
+                                           }),
+                          optionen: [WPOption(0, "Beide", hilfe: m.zweifarbvorschau == .farbig
+                                                  ? String(localized: "Beide Master übereinander in den Ink-Farben")
+                                                  : String(localized: "Beide Master übereinander")),
+                                     WPOption(1, "Trommel 1", hilfe: st[0] == nil
+                                                  ? String(localized: "Auf diesem Blatt bekommt Trommel 1 einen leeren Master.")
+                                                  : String(localized: "Nur der Master für Trommel 1, schwarz-weiß")),
+                                     WPOption(2, "Trommel 2", hilfe: st[1] == nil
+                                                  ? String(localized: "Auf diesem Blatt bleibt Trommel 2 leer.")
+                                                  : String(localized: "Nur der Master für Trommel 2, schwarz-weiß"))],
+                          breite: knapp ? 176 : 216,
+                          gesperrt: Set([1, 2].filter { st[$0 - 1] == nil }))
             }
             HStack(spacing: -1) {
                 Button("Lupe") { lupeAn.toggle() }
                     .buttonStyle(WPKnopfStil(an: lupeAn))
                     .help("Lupe ein- oder ausblenden. Klicken fixiert sie.")
                     .accessibilityAddTraits(lupeAn ? .isSelected : [])
-                WPMenue(text: Lupe.stufenName(lupenStufe), breite: nil, pfeil: true) {
+                WPMenue(text: knapp && lupenStufe == Lupe.echtgroesse ? "100 %" : Lupe.stufenName(lupenStufe),
+                        breite: nil, pfeil: true) {
                     Lupe.stufenwahl.map { i in
                         WPEintrag(titel: Lupe.stufenName(i), an: i == lupenStufe) {
                             lupenStufe = i

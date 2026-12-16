@@ -26,16 +26,25 @@ struct Einstellungsleiste: View {
     }
 
     @ViewBuilder private var abschnitte: some View {
+        if m.probeblatt != nil {
+            ProbeblattWahl()
+        } else {
+            einstellungen
+        }
+    }
+
+    @ViewBuilder private var einstellungen: some View {
         if eigeneVorlagenZeigen {
             Abschnitt(ohneTitel: { EigeneVorlagen() })
         }
-        Abschnitt("Raster") {
+        Abschnitt("Raster", info: "Über die Raster", aktion: { RasterInfoFenster.zeigen(m) }) {
             VorlagenWahl()
             DisclosureGroup(isExpanded: $detailsOffen) {
                 RasterDetails()
             } label: {
                 RasterTitel()
             }
+            if m.probeblattZeigen { ProbeblattZeile() }
         }
         Abschnitt("Blatt") { BlattWahl(positionOffen: $positionOffen) }
         Abschnitt("Mehrfachnutzen") { NutzenWahl() }
@@ -79,11 +88,11 @@ private struct VorlagenWahl: View {
     var body: some View { wpKacheln(wp) }
 
     private func wpKacheln(_ f: WPFarben) -> some View {
-        let aktuell = Vorlage.zu(m.rechenRaster)
+        let aktuell = m.rasterVorlage(m.rechenRaster)
         return LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible())], spacing: 8) {
             ForEach(Vorlage.allCases) { v in
                 let an = aktuell == v
-                Button { m.raster = v.raster } label: {
+                Button { m.vorlageWaehlen(v) } label: {
                     VStack(spacing: 7) {
                         RasterKreis(v, groesse: 26, farbe: an ? f.wahlText : f.tinte, grund: an ? f.wahl : f.papier)
                         Text(v.name).font(.system(size: 12)).lineLimit(1)
@@ -109,7 +118,7 @@ private struct RasterTitel: View {
 
     var body: some View {
         let r = m.rechenRaster
-        WPAufklappTitel(titel: "Details", custom: Vorlage.zu(r) == nil) {
+        WPAufklappTitel(titel: "Details", custom: m.rasterVorlage(r) == nil) {
             ViewThatFits(in: .horizontal) {
                 Text(verbatim: zeile(r, kurve: true, form: true))
                 Text(verbatim: zeile(r, kurve: false, form: true))
@@ -145,93 +154,124 @@ private struct RasterDetails: View {
     @Environment(AppModell.self) private var m
 
     var body: some View {
-        @Bindable var m = m
+        RasterRegler(raster: Binding(get: { m.raster }, set: { m.rasterVonHand($0) }),
+                     aufloesung: m.profil.rechenaufloesung, einfach: m.einfach, winkel: m.zweifarbig ? .beide : .einer)
+        if m.rasterVorlage(m.rechenRaster) == nil {
+            let v = m.letzteVorlage
+            Button("Zurück zu „\(v.name)“") { m.vorlageWaehlen(v) }
+                .anDerKante()
+        }
+    }
+}
+
+struct RasterRegler: View {
+    enum Winkel {
+        case einer
+        case beide
+        case trommel2
+    }
+
+    @Binding var raster: Rasterwahl
+    let aufloesung: Aufloesung
+    var einfach = false
+    var winkel = Winkel.einer
+
+    var body: some View {
         LabeledContent("Tonwertkurve") {
-            WPSegment(auswahl: $m.raster.kurve, optionen: Tonkurve.allCases.map { WPOption($0, text: $0.name) }, breite: nil)
+            WPSegment(auswahl: $raster.kurve, optionen: Tonkurve.allCases.map { WPOption($0, text: $0.name) }, breite: nil)
         }
         LabeledContent("Verfahren") {
-            WPSegment(auswahl: $m.raster.halbton, optionen: Halbton.allCases.map { WPOption($0, text: $0.name) }, breite: nil)
+            WPSegment(auswahl: $raster.halbton, optionen: Halbton.allCases.map { WPOption($0, text: $0.name) }, breite: nil)
         }
-        let r = m.rechenRaster
-        if m.raster.halbton == .gerastert {
+        let r = rechenRaster
+        if raster.halbton == .gerastert {
             LabeledContent("Rasterform") {
                 WPMenue(text: r.form.name) {
-                    WPEintrag.wahl(Binding(get: { r.form }, set: { m.raster.form = $0 }),
-                                   Rasterform.allCases.filter { !m.einfach || $0 != .smiley }.map { ($0, $0.name) })
+                    WPEintrag.wahl(Binding(get: { r.form }, set: { raster.form = $0 }),
+                                   Rasterform.allCases.filter { !einfach || $0 != .smiley }.map { ($0, $0.name) })
                 }
             }
             .help(formHilfe)
             if r.smileyWirkt {
                 LabeledContent("Smiley-Größe") {
-                    WPMenue(text: m.raster.smiley.name) {
-                        WPEintrag.wahl($m.raster.smiley, Smileygroesse.allCases.map { ($0, $0.name) })
+                    WPMenue(text: raster.smiley.name) {
+                        WPEintrag.wahl($raster.smiley, Smileygroesse.allCases.map { ($0, $0.name) })
                     }
                 }
                 .help("Größe der Gesichter; am besten erkennbar bei „Groß“")
             } else {
                 LabeledContent("Rasterweite") {
-                    WPSegment(auswahl: $m.raster.lpi, optionen: Rasterwahl.rasterweiten.map { WPOption($0, "\($0) lpi") }, breite: nil)
+                    WPSegment(auswahl: $raster.lpi, optionen: Rasterwahl.rasterweiten.map { WPOption($0, "\($0) lpi") }, breite: nil)
                 }
                 .disabled(!r.lpiWirkt)
                 .help(r.lpiWirkt ? "" : "Bei der Kurve „Linie“ fest")
-                LabeledContent(m.zweifarbig ? "Winkel Trommel 1" : "Winkel") {
-                    WPSegment(auswahl: $m.raster.winkel, optionen: Rasterwahl.winkel.map { WPOption($0, "\($0)°") }, breite: nil)
+                LabeledContent(winkel == .beide ? "Winkel Trommel 1" : "Winkel") {
+                    WPSegment(auswahl: winkel == .trommel2 ? $raster.winkel2 : $raster.winkel, optionen: Rasterwahl.winkel.map { WPOption($0, "\($0)°") }, breite: nil)
                 }
                 .help("Rasterwinkel")
-                if m.zweifarbig {
+                if winkel == .beide {
                     LabeledContent("Winkel Trommel 2") {
-                        WPSegment(auswahl: $m.raster.winkel2, optionen: Rasterwahl.winkel.map { WPOption($0, "\($0)°") }, breite: nil)
+                        WPSegment(auswahl: $raster.winkel2, optionen: Rasterwahl.winkel.map { WPOption($0, "\($0)°") }, breite: nil)
                     }
                     .help("Rasterwinkel der Trommel 2. 30° Abstand zu Trommel 1 vermeidet Moiré.")
                 }
             }
         }
-        if m.raster.halbton == .gekoernt {
+        if raster.halbton == .gekoernt {
             LabeledContent("Algorithmus") {
-                WPMenue(text: m.raster.verfahren.name) {
-                    WPEintrag.wahl($m.raster.verfahren, Kornverfahren.allCases.map { ($0, $0.name) })
+                WPMenue(text: raster.verfahren.name) {
+                    WPEintrag.wahl($raster.verfahren, Kornverfahren.allCases.map { ($0, $0.name) })
                 }
             }
-            .help(m.raster.verfahren.hilfe)
+            .help(raster.verfahren.hilfe)
             LabeledContent("Korn") {
-                WPSegment(auswahl: $m.raster.korn, optionen: Rasterwahl.koerner.map { WPOption($0, text: Rasterwahl.kornName($0)) }, breite: nil)
+                WPSegment(auswahl: $raster.korn, optionen: Rasterwahl.koerner.map { WPOption($0, text: Rasterwahl.kornName($0)) }, breite: nil)
             }
             .help("1 px ist ein Gerätepixel; ab 2 px quadratische Körner, gröber und ruhiger")
             LabeledContent("Rauschen") {
-                HStack {
-                    Slider(value: intBinding($m.raster.rauschen), in: 0...100, step: 5)
-                    Text("\(m.raster.rauschen) %").monospacedDigit().frame(width: 44, alignment: .trailing)
-                }
+                WPRegler(wert: $raster.rauschen, einheit: "%")
             }
-            .disabled(!m.raster.rauschenWirkt)
-            .help(m.raster.rauschenWirkt ? "" : "Bei Blauem Rauschen ohne Wirkung")
+            .disabled(!raster.rauschenWirkt)
+            .help(raster.rauschenWirkt ? "" : "Bei Blauem Rauschen ohne Wirkung")
             LabeledContent("Farbzulauf") {
-                HStack {
-                    Slider(value: intBinding($m.raster.zulauf), in: 0...100, step: 5)
-                    Text("\(m.raster.zulauf) µm").monospacedDigit().frame(width: 52, alignment: .trailing)
-                }
+                WPRegler(wert: $raster.zulauf, einheit: "µm", breite: 52)
             }
-            .help("Wie weit die Farbe ins Papier läuft; wird in der Tonwertkurve ausgeglichen")
+            .disabled(!raster.zulaufWirkt(aufloesung))
+            .help(zulaufHilfe)
+            LabeledContent("Zeichnung") {
+                WPRegler(wert: $raster.zeichnung, einheit: "%")
+            }
+            .help("Hebt schwachen Kontrast an, für flache und dunkle Bilder")
         }
-        if Vorlage.zu(r) == nil {
-            let v = m.letzteVorlage
-            Button("Zurück zu „\(v.name)“") { m.raster = v.raster }
-                .anDerKante()
+    }
+
+    private var rechenRaster: Rasterwahl {
+        guard einfach, raster.form == .smiley else { return raster }
+        var r = raster
+        r.form = .punkt
+        return r
+    }
+
+    private var zulaufHilfe: String {
+        if !raster.zulaufWirkt(aufloesung) {
+            String(localized: "Bei Korn 1 px ohne Wirkung auf den Druck")
+        } else if raster.verfahren != .zulauf {
+            String(localized: "Wie weit die Farbe ins Papier läuft; wird in der Tonwertkurve ausgeglichen")
+        } else if raster.korn == 1 {
+            String(localized: "Wie weit die Farbe ins Papier läuft. Höher lässt dunkle Stellen offener, bei 1 px bis \(Rasterwahl.zulaufGrenze) µm.")
+        } else {
+            String(localized: "Wie weit die Farbe ins Papier läuft. Höher lässt dunkle Stellen offener.")
         }
     }
 
     private var formHilfe: String {
-        switch m.raster.form {
+        switch raster.form {
         case .punkt: String(localized: "Ein Punkt je Rasterzelle")
         case .superzelle: String(localized: "Punkte wachsen versetzt, für mehr Tonstufen (bis 255)")
         case .xm: String(localized: "Rasterpunkte in der Mitte, in Lichtern und Tiefen fehlen Punkte statt zu schrumpfen")
         case .spekta: String(localized: "Rasterpunkte in der Mitte, Lichter und Tiefen gestreut wie gekörnt")
         case .smiley: String(localized: "Kleine Gesichter statt Punkten")
         }
-    }
-
-    private func intBinding(_ b: Binding<Int>) -> Binding<Double> {
-        Binding(get: { Double(b.wrappedValue) }, set: { b.wrappedValue = Int($0.rounded()) })
     }
 }
 
@@ -520,15 +560,26 @@ private struct TrommelWahl: View {
     var body: some View {
         @Bindable var m = m
         if m.profil.trommeln >= 2 {
-            Toggle("Zweifarbig", isOn: $m.druck.zweifarbig)
-                .help("Je zwei Seiten auf ein Blatt: die erste auf Trommel 1, die zweite auf Trommel 2")
-                .anDerKante()
-            if !m.druck.zweifarbig {
-                LabeledContent("Drucken auf") {
-                    WPSegment(auswahl: $m.trommelwahl.trommel,
-                              optionen: [WPOption(1, "Trommel 1"), WPOption(2, "Trommel 2")], breite: nil)
-                }
-                .help("Trommel für den einfarbigen Druck")
+            LabeledContent("Drucken auf") {
+                WPSegment(auswahl: Binding(get: { m.zweifarbigGewaehlt ? Self.beide : m.trommelwahl.trommel },
+                                           set: { wert in
+                                               if wert == Self.beide {
+                                                   m.druck.zweifarbig = true
+                                               } else {
+                                                   if m.beideGeht { m.druck.zweifarbig = false }
+                                                   m.trommelwahl.trommel = wert
+                                               }
+                                           }),
+                          optionen: [WPOption(1, "Trommel 1", hilfe: String(localized: "Ein Master für Trommel 1")),
+                                     WPOption(2, "Trommel 2", hilfe: String(localized: "Ein Master für Trommel 2")),
+                                     WPOption(Self.beide, "Beide",
+                                              hilfe: m.farbmodus
+                                                  ? String(localized: "Zwei Master je Seite: auf jede Trommel die Farben ihrer Ink")
+                                                  : m.beideGeht
+                                                  ? String(localized: "Zwei Master aus zwei PDF-Seiten: die erste auf Trommel 1, die zweite auf Trommel 2")
+                                                  : String(localized: "Geht erst ab zwei PDF-Seiten. Dieses PDF hat eine."))],
+                          breite: nil, gesperrt: m.beideGeht ? [] : [Self.beide])
+                .hilfe(m.beideGeht ? nil : String(localized: "Geht erst ab zwei PDF-Seiten. Dieses PDF hat eine."))
             }
             InkPicker(titel: "Ink in Trommel 1", nummer: 1)
             InkPicker(titel: "Ink in Trommel 2", nummer: 2)
@@ -545,6 +596,8 @@ private struct TrommelWahl: View {
             }
         }
     }
+
+    private static let beide = 3
 }
 
 private struct InkPicker: View {
@@ -624,7 +677,7 @@ private struct DruckWahl: View {
 
 private enum Verbrauch {
     static func zeilenName(_ nr: Int, _ m: AppModell) -> String {
-        if m.zweifarbig, let bt = m.blattUndTrommel(nr) {
+        if m.zweifarbig, !m.farbBlatt, let bt = m.blattUndTrommel(nr) {
             return String(localized: "Seite \(nr) (T\(bt.trommel))")
         }
         return String(localized: "Seite \(nr)")
@@ -658,8 +711,7 @@ private struct VerbrauchZeile: View {
     private var zeile: String {
         var t: [String] = []
         if m.zweifarbig, let bt = m.blattUndTrommel(m.aktuelleSeite) {
-            let b = m.blaetter[bt.blatt - 1]
-            t.append(String(localized: "Deckung \(deckung(b, 0)) und \(deckung(b, 1))"))
+            t.append(String(localized: "Deckung \(deckung(bt.blatt, 1)) und \(deckung(bt.blatt, 2))"))
         } else {
             let d = m.vorschau.map { Verbrauch.prozent($0.punkte.deckung) } ?? "–"
             t.append(String(localized: "Deckung \(d)"))
@@ -672,9 +724,9 @@ private struct VerbrauchZeile: View {
         return t.joined(separator: " · ")
     }
 
-    private func deckung(_ b: [Int], _ i: Int) -> String {
-        guard b.indices.contains(i) else { return "–" }
-        return m.deckung(seite: b[i]).map(Verbrauch.prozent) ?? "…"
+    private func deckung(_ b: Int, _ t: Int) -> String {
+        guard m.blattStellen(b)[t - 1] != nil else { return "–" }
+        return m.deckung(blatt: b, trommel: t).map(Verbrauch.prozent) ?? "…"
     }
 
     private var hilfe: String {
@@ -699,7 +751,12 @@ private struct VerbrauchZeile: View {
                 z.append(String(localized: "Im Mittel: wird gerechnet (\(m.deckungGerechnet) von \(masters))"))
             }
             for nr in seiten.prefix(Self.hoechstensSeiten) {
-                z.append(Verbrauch.zeilenName(nr, m) + ": " + (m.deckung(seite: nr).map(Verbrauch.prozent) ?? "…"))
+                if m.farbBlatt, let bt = m.blattUndTrommel(nr) {
+                    z.append(Verbrauch.zeilenName(nr, m) + ": "
+                             + String(localized: "\(deckung(bt.blatt, 1)) und \(deckung(bt.blatt, 2))"))
+                } else {
+                    z.append(Verbrauch.zeilenName(nr, m) + ": " + (m.deckung(seite: nr).map(Verbrauch.prozent) ?? "…"))
+                }
             }
             if seiten.count > Self.hoechstensSeiten { z.append("…") }
         }
@@ -718,7 +775,10 @@ struct Druckleiste: View {
     private func wpLeiste(_ f: WPFarben) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             status
-            if m.zweifarbig, m.geraet.sperre == nil, !m.sendezustand.laeuft {
+            if m.einfach, m.profil.trommeln >= 2, m.dokument != nil, m.probeblatt == nil,
+               m.geraet.sperre == nil, !m.sendezustand.laeuft {
+                einfachZuordnung
+            } else if m.zweifarbig, m.geraet.sperre == nil, !m.sendezustand.laeuft {
                 let a = m.farbauftrag
                 HStack(spacing: 6) {
                     Image(nsImage: Inkmuster.bild(a.ink, groesse: 10, eckig: true))
@@ -727,7 +787,7 @@ struct Druckleiste: View {
                 }
                 .font(.system(size: 12))
                 .help(String(localized: "Farbcodes: Trommel 1 \(a.ink.code), Trommel 2 \(a.ink2.code). Ändern unter „Drucken“."))
-                if m.gedruckteSeiten.count % 2 == 1 {
+                if !m.farbBlatt, m.gedruckteSeiten.count % 2 == 1 {
                     Text("Ungerade Seitenzahl: auf dem letzten Blatt bleibt Trommel 2 leer.")
                         .font(.system(size: 11))
                         .foregroundStyle(f.leise)
@@ -741,25 +801,50 @@ struct Druckleiste: View {
                 .font(.system(size: 12))
                 .help(String(localized: "Trommel \(a.trommel), Farbcode \(a.farbcode). Ändern unter „Drucken“."))
             }
+            if !m.sendezustand.laeuft, m.probeblatt == nil {
+                ForEach(m.farbHinweise, id: \.self) { h in
+                    Text(verbatim: h)
+                        .font(.system(size: 11))
+                        .foregroundStyle(f.leise)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
             if let s = m.geraet.sperre, !m.sendezustand.laeuft {
                 Text(s)
                     .font(.system(size: 11))
                     .foregroundStyle(f.leise)
             }
-            if !m.einfach, !m.sendezustand.laeuft {
+            if m.probeblatt != nil {
+                if !m.sendezustand.laeuft {
+                    Text("1 Master · 1 Blatt")
+                        .font(.system(size: 11))
+                        .foregroundStyle(f.leise)
+                }
+            } else if !m.einfach, !m.sendezustand.laeuft {
                 VerbrauchZeile(f: f)
             }
             HStack(spacing: 8) {
                 if m.sendezustand.laeuft {
                     Button("Abbrechen", role: .cancel) { m.druckenAbbrechen() }
                         .buttonStyle(WPKnopfStil(hoehe: 36))
+                } else if m.probeblatt != nil {
+                    Button("Abbrechen", role: .cancel) { m.probeblatt = nil }
+                        .buttonStyle(WPKnopfStil(hoehe: 36))
+                        .keyboardShortcut(.cancelAction)
                 }
-                Button { m.druckenStarten() } label: {
-                    Text(druckText)
+                if m.probeblatt != nil {
+                    Button("Probeblatt drucken") { m.probeblattDrucken() }
+                        .buttonStyle(WPDruckknopfStil())
+                        .keyboardShortcut(.defaultAction)
+                        .disabled(!m.kannProbeblattDrucken)
+                } else {
+                    Button { m.druckenStarten() } label: {
+                        Text(druckText)
+                    }
+                    .buttonStyle(WPDruckknopfStil())
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(!m.kannDrucken)
                 }
-                .buttonStyle(WPDruckknopfStil())
-                .keyboardShortcut(.defaultAction)
-                .disabled(!m.kannDrucken)
             }
         }
         .padding(EdgeInsets(top: 12, leading: 16, bottom: 16, trailing: 16))
@@ -768,9 +853,38 @@ struct Druckleiste: View {
     }
 
 
+    private var einfachZuordnung: some View {
+        let a = m.farbauftrag
+        let st = m.blattStellen(1)
+        func seite(_ s: Int?, _ t: Int) -> Int? {
+            guard let s, m.farbBlatt else { return s }
+            return m.wahl(seite: s, stelle: t)?.leer == true ? nil : s
+        }
+        let zeilen: [(trommel: Int, ink: Ink, seite: Int?)] = a.zweifarbig
+            ? [(1, a.ink, seite(st[0], 1)), (2, a.ink2, seite(st[1], 2))]
+            : [(a.trommel, a.ink, m.gedruckteSeiten.first)]
+        return VStack(alignment: .leading, spacing: 4) {
+            ForEach(zeilen, id: \.trommel) { z in
+                HStack(spacing: 6) {
+                    Image(nsImage: Inkmuster.bild(z.ink, groesse: 10, eckig: true))
+                    if let s = z.seite {
+                        Text("Trommel \(z.trommel): PDF-Seite \(s)")
+                    } else {
+                        Text("Trommel \(z.trommel): leerer Master")
+                    }
+                }
+                .help(String(localized: "Trommel \(z.trommel): \(z.ink.name), Farbcode \(z.ink.code). Ändern unter „Drucken“."))
+            }
+        }
+        .font(.system(size: 12))
+        .monospacedDigit()
+    }
+
     private var druckText: String {
         if m.einfach {
-            return m.zweifarbig ? String(localized: "2 Master erstellen") : String(localized: "Master erstellen")
+            if m.zweifarbig { return String(localized: "2 Master erstellen") }
+            let t = m.farbauftrag.trommel
+            return t > 0 ? String(localized: "Master für Trommel \(t) erstellen") : String(localized: "Master erstellen")
         }
         if m.zweifarbig {
             let b = m.blaetter.count
@@ -789,9 +903,9 @@ struct Druckleiste: View {
                 Text("Rechne Seite \(min(fertig + 1, gesamt)) von \(gesamt) …").font(.callout)
                 ProgressView(value: Double(fertig), total: Double(max(gesamt, 1)))
             }
-        case .testseite(let fertig, let gesamt):
+        case .blatt(let art, let fertig, let gesamt):
             VStack(alignment: .leading, spacing: 4) {
-                Text("Rechne die Testseite …").font(.callout)
+                Text(verbatim: art.rechnet).font(.callout)
                 ProgressView(value: Double(fertig), total: Double(max(gesamt, 1)))
             }
         case .verbinden:

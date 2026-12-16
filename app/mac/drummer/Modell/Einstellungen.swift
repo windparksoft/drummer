@@ -45,6 +45,7 @@ nonisolated enum Kornverfahren: String, CaseIterable, Codable, Sendable {
     case adaptiv
     case atkinson
     case blaurauschen
+    case zulauf
     case jarvisJudiceNinke = "jjn"
     case riemersma
     case sierra
@@ -57,6 +58,7 @@ nonisolated enum Kornverfahren: String, CaseIterable, Codable, Sendable {
         case .adaptiv: String(localized: "Adaptives FS 3×3")
         case .atkinson: String(localized: "Atkinson")
         case .blaurauschen: String(localized: "Blaues Rauschen")
+        case .zulauf: String(localized: "Diffusion mit Zulauf")
         case .jarvisJudiceNinke: String(localized: "Jarvis-Judice-Ninke")
         case .riemersma: String(localized: "Riemersma")
         case .sierra: String(localized: "Sierra")
@@ -76,6 +78,7 @@ nonisolated enum Kornverfahren: String, CaseIterable, Codable, Sendable {
         case .riemersma: 7
         case .sierraLite: 8
         case .sierra: 9
+        case .zulauf: 10
         }
     }
 
@@ -87,6 +90,7 @@ nonisolated enum Kornverfahren: String, CaseIterable, Codable, Sendable {
         case .adaptiv: String(localized: "Wie Floyd-Steinberg, an Kanten nachgeschärft")
         case .atkinson: String(localized: "Kontrastreich, Lichter und Tiefen laufen aus")
         case .blaurauschen: String(localized: "Gleichmäßig gestreut, ohne Würmer und Muster")
+        case .zulauf: String(localized: "Rechnet den Farbzulauf mit ein, dunkle Stellen bleiben offen und scharf")
         case .jarvisJudiceNinke: String(localized: "Weich und ruhig, Fehler weit verteilt")
         case .riemersma: String(localized: "Entlang einer Kurve, ohne Richtung, leicht wolkig")
         case .sierra: String(localized: "Ruhig wie Jarvis-Judice-Ninke, etwas schärfer")
@@ -118,6 +122,7 @@ nonisolated struct Rasterwahl: Hashable, Sendable {
     var korn = 1
     var rauschen = 15
     var zulauf = 25
+    var zeichnung = 0
     var form: Rasterform = .punkt
     var smiley: Smileygroesse = .mittel
 
@@ -135,6 +140,10 @@ nonisolated struct Rasterwahl: Hashable, Sendable {
     var winkelWirkt: Bool { halbton == .gerastert && form != .smiley }
     var kornWirkt: Bool { halbton == .gekoernt }
     var rauschenWirkt: Bool { kornWirkt && verfahren.rauschenWirkt }
+    func zulaufWirkt(_ a: Aufloesung) -> Bool {
+        kornWirkt && (korn > 1 || verfahren == .zulauf || a == .sf)
+    }
+    static let zulaufGrenze = 50
     var formWirkt: Bool { halbton == .gerastert }
     var smileyWirkt: Bool { halbton == .gerastert && form == .smiley }
 
@@ -154,7 +163,17 @@ nonisolated struct Rasterwahl: Hashable, Sendable {
         if !formWirkt { r.form = .punkt }
         if !r.smileyWirkt { r.smiley = .mittel }
         if !r.winkelWirkt { r.winkel2 = Rasterwahl().winkel2 }
-        if !r.kornWirkt { r.verfahren = .floydSteinberg; r.korn = 1 }
+        if !r.kornWirkt { r.verfahren = .floydSteinberg; r.korn = 1; r.zeichnung = 0 }
+        return r
+    }
+
+    var punktgleich: Rasterwahl {
+        var r = normiert
+        let v = Rasterwahl()
+        if !r.lpiWirkt { r.lpi = v.lpi }
+        if !r.winkelWirkt { r.winkel = v.winkel }
+        if !r.kornWirkt { r.zulauf = v.zulauf }
+        if !r.rauschenWirkt { r.rauschen = v.rauschen }
         return r
     }
 }
@@ -202,9 +221,15 @@ nonisolated enum Vorlage: String, CaseIterable, Identifiable, Sendable {
         return r
     }
 
-    static func zu(_ r: Rasterwahl) -> Vorlage? {
+    func raster(zulauf: Int) -> Rasterwahl {
+        var r = raster
+        r.zulauf = zulauf
+        return r
+    }
+
+    static func zu(_ r: Rasterwahl, zulauf: Int = Rasterwahl().zulauf) -> Vorlage? {
         let n = r.normiert
-        return allCases.first { $0.raster == n }
+        return allCases.first { $0.raster(zulauf: zulauf) == n }
     }
 }
 
@@ -299,6 +324,7 @@ nonisolated extension riso_optionen {
         o.grain = Int32(raster.korn * 10)
         o.noise = Int32(raster.rauschen)
         o.spread = Int32(raster.zulauf)
+        o.zeichnung = Int32(raster.zeichnung)
         o.copies = Int32(druck.kopien)
         o.density = Int32(25 + druck.dichte)
         o.speed = Int32(19 + druck.tempo)
@@ -335,6 +361,7 @@ nonisolated extension KeyedDecodingContainer {
 nonisolated extension Rasterwahl: Codable {
     private enum CodingKeys: String, CodingKey {
         case kurve, halbton, lpi, winkel, winkel2, korn, rauschen, zulauf, form, smiley, verfahren, kornPx
+        case zeichnung
     }
 
     init(from decoder: Decoder) throws {
@@ -357,6 +384,7 @@ nonisolated extension Rasterwahl: Codable {
         form = c.wert(.form, sonst: v.form)
         smiley = c.wert(.smiley, sonst: v.smiley)
         winkel2 = c.wert(.winkel2, sonst: v.winkel2)
+        zeichnung = c.wert(.zeichnung, sonst: v.zeichnung)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -371,6 +399,7 @@ nonisolated extension Rasterwahl: Codable {
         try c.encode(verfahren == .stucki ? korn * 10 : 0, forKey: .korn)
         try c.encode(rauschen, forKey: .rauschen)
         try c.encode(zulauf, forKey: .zulauf)
+        try c.encode(zeichnung, forKey: .zeichnung)
         try c.encode(form, forKey: .form)
         try c.encode(smiley, forKey: .smiley)
     }
@@ -383,6 +412,7 @@ nonisolated extension Rasterwahl: Codable {
         if !Self.koerner.contains(r.korn) { r.korn = 1 }
         r.rauschen = min(100, max(0, r.rauschen))
         r.zulauf = min(100, max(0, r.zulauf))
+        r.zeichnung = min(100, max(0, r.zeichnung))
         return r
     }
 }

@@ -6,7 +6,10 @@ nonisolated struct VerlaufEintrag: Codable, Identifiable, Hashable, Sendable {
     var zeit: Date
     var master: Int
     var testseite = false
+    var art: String? = nil
     var geraet: String
+
+    var blatt: Sonderblatt.Art? { testseite ? .testseite : art.flatMap(Sonderblatt.Art.init) }
 }
 
 @Observable
@@ -56,11 +59,12 @@ final class Verlauf {
         return liste.contains { $0["name"] != nil }
     }
 
-    func eintragen(master: Int, testseite: Bool = false, geraet: String) {
+    func eintragen(master: Int, blatt: Sonderblatt.Art? = nil, geraet: String) {
         laden()
-        let e = VerlaufEintrag(zeit: Date(), master: master, testseite: testseite, geraet: geraet)
+        let e = VerlaufEintrag(zeit: Date(), master: master, testseite: blatt == .testseite,
+                               art: blatt == .testseite ? nil : blatt?.rawValue, geraet: geraet)
         eintraege.insert(e, at: 0)
-        Protokoll.shared.schreib(.app, "Verlauf: \(master) Master\(testseite ? " (Testseite)" : ""), \(geraet)")
+        Protokoll.shared.schreib(.app, "Verlauf: \(master) Master\(blatt.map { " (\($0.rawValue.capitalized))" } ?? ""), \(geraet)")
         sichern()
     }
 

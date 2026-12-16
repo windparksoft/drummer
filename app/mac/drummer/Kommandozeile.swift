@@ -26,16 +26,25 @@ nonisolated enum Kommandozeile {
         var rasterdatei: String?
         var von = 0, bis = 0, zeitlimit = 60.0
         var status = false
-        var testseite = false
+        var sonderblatt: Sonderblatt.Art?
+        var probeMitte: CGPoint?, probefelder: [Rasterwahl] = []
+        var planDatei: String?
         var formateZeigen = false
         var wahl = Geraetewahl.automatisch
         var raster = Rasterwahl()
         var druck = Druckwahl()
         var layout = Layout.wieRisoDruck
-        var trommel: Int?, farbcode: Int?
-        var zweifarbigGesetzt = false, farbcode2: Int?, rasterdatei2: String?
+        var trommel: Int?, farbwahl: String?
+        var zweifarbigGesetzt = false, farbwahl2: String?, rasterdatei2: String?
+        var inkListe = InkListe(angehakt: [], eigene: [])
+        func inkAus(_ s: String) -> Ink? {
+            if let code = Int(s) { return (1000...1063).contains(code) ? Ink.zumCode(code) : nil }
+            return inkListe.eigene.first { Ink.vergleichsname($0.name) == Ink.vergleichsname(s) }
+        }
         var nurZweifarbig = false
         var verfahrenGesetzt = false
+        var farbenZeigen = false, ueberdrucken = false
+        var auszug1: [PDFFarbe] = [], auszug2: [PDFFarbe] = []
 
         var i = 0
         func wert() -> String? {
@@ -51,8 +60,30 @@ nonisolated enum Kommandozeile {
             var gut = true
             switch a {
             case "--status": status = true
-            case "--testseite": testseite = true
+            case "--testseite": sonderblatt = .testseite
+            case "--messblatt": sonderblatt = .messblatt
+            case "--probeblatt":
+                let t = wert()?.split(separator: ",").compactMap { Double($0) } ?? []
+                if t.count == 2 { probeMitte = CGPoint(x: t[0], y: t[1]) } else { gut = false }
+            case "--probefelder":
+                guard let pfad = wert() else { gut = false; break }
+                do {
+                    probefelder = try Einstellungssatz.lesen(Data(contentsOf: URL(fileURLWithPath: pfad))).compactMap(\.raster)
+                } catch {
+                    meld("drummer: \(pfad): \(error.localizedDescription)")
+                    return 1
+                }
+            case "--plan": planDatei = wert(); gut = planDatei != nil
             case "--formate": formateZeigen = true
+            case "--farben-zeigen": farbenZeigen = true
+            case "--auszug":
+                if let n = wert() { auszug1.append(.schmuck(n)) } else { gut = false }
+            case "--auszug-uebrige": auszug1.append(.uebrige)
+            case "--auszug2":
+                if let n = wert() { auszug2.append(.schmuck(n)) } else { gut = false }
+                nurZweifarbig = true
+            case "--auszug2-uebrige": auszug2.append(.uebrige); nurZweifarbig = true
+            case "--alles-ueberdrucken": ueberdrucken = true
             case "--geraet", "--gerät":
                 if let w = wert().flatMap(Geraetewahl.init(text:)) { wahl = w } else { gut = false }
             case "--kennung-pruefen", "--kennung-prüfen":
@@ -64,6 +95,61 @@ nonisolated enum Kommandozeile {
                 print(e.text)
                 print(b.protokollText)
                 return 0
+            case "--version-pruefen", "--version-prüfen":
+                guard let pfad = wert(), let eigene = wert() else { gut = false; break }
+                do {
+                    let neue = try Versionspruefung.neuere(als: eigene, antwort: Data(contentsOf: URL(fileURLWithPath: pfad)))
+                    print(neue ?? "keine neuere")
+                    return 0
+                } catch {
+                    meld("drummer: \(error.localizedDescription)")
+                    return 1
+                }
+            case "--eigene-ink":
+                guard let w = wert(), let k = w.lastIndex(of: ","),
+                      let f = Ink.farbe(hex: String(w[w.index(after: k)...])) else { gut = false; break }
+                let n = String(w[..<k]).trimmingCharacters(in: .whitespaces)
+                guard inkListe.nameFrei(n, ohne: nil) else {
+                    meld("drummer: --eigene-ink: „\(n)“ ist leer oder heißt wie eine andere Ink")
+                    return 1
+                }
+                inkListe.eigeneHinzufuegen(name: n, farbe: f)
+            case "--inks-lesen":
+                guard let pfad = wert() else { gut = false; break }
+                guard let d = try? Data(contentsOf: URL(fileURLWithPath: pfad)),
+                      let werte = try? PropertyListSerialization.propertyList(from: d, format: nil) as? [String: Any]
+                else {
+                    meld("drummer: \(pfad) ist keine Property-Liste")
+                    return 1
+                }
+                let l = InkListe.aus { werte[$0] }
+                for ink in l.alle {
+                    print(["ink", ink.id, ink.name, ink.hex, "\(ink.code)",
+                           l.angehakt.contains(ink.id) ? "an" : "aus"].joined(separator: "\t"))
+                }
+                let zurueck = l.werte
+                print("rundlauf\t\(InkListe.aus { zurueck[$0] } == l ? "gleich" : "anders")")
+                return 0
+            case "--ase":
+                guard let pfad = wert(), let ids = wert() else { gut = false; break }
+                let alle = inkListe.alle
+                var liste: [Ink] = []
+                for id in ids.split(separator: ",").map(String.init) {
+                    guard let ink = alle.first(where: { $0.id == id })
+                        ?? inkListe.eigene.first(where: { Ink.vergleichsname($0.name) == Ink.vergleichsname(id) })
+                    else {
+                        meld("drummer: --ase: keine Ink „\(id)“")
+                        return 1
+                    }
+                    liste.append(ink)
+                }
+                do {
+                    try ASE.daten(liste).write(to: URL(fileURLWithPath: pfad))
+                    return 0
+                } catch {
+                    meld("drummer: \(error.localizedDescription)")
+                    return 1
+                }
             case "--eigene-vorlage":
                 guard let pfad = wert() else { gut = false; break }
                 do {
@@ -121,6 +207,8 @@ nonisolated enum Kommandozeile {
                 if let v = zahl(wert(), 0...100) { raster.rauschen = v } else { gut = false }
             case "--zulauf":
                 if let v = zahl(wert(), 0...100) { raster.zulauf = v } else { gut = false }
+            case "--zeichnung":
+                if let v = zahl(wert(), 0...100) { raster.zeichnung = v } else { gut = false }
             case "--kopien":
                 if let v = zahl(wert(), 1...9999) { druck.kopien = v } else { gut = false }
             case "--dichte":
@@ -134,10 +222,10 @@ nonisolated enum Kommandozeile {
             case "--trommel":
                 if let v = zahl(wert(), 1...2) { trommel = v } else { gut = false }
             case "--farbe":
-                if let v = zahl(wert(), 1000...1063), Ink.zumCode(v) != nil { farbcode = v } else { gut = false }
+                farbwahl = wert(); gut = farbwahl != nil
             case "--zweifarbig": druck.zweifarbig = true; zweifarbigGesetzt = true
             case "--farbe2":
-                if let v = zahl(wert(), 1000...1063), Ink.zumCode(v) != nil { farbcode2 = v } else { gut = false }
+                farbwahl2 = wert(); gut = farbwahl2 != nil
                 nurZweifarbig = true
             case "--winkel2":
                 if let v = zahl(wert(), 0...90), Rasterwahl.winkel.contains(v) { raster.winkel2 = v } else { gut = false }
@@ -204,6 +292,15 @@ nonisolated enum Kommandozeile {
             i += 1
         }
 
+        var ink1: Ink?, ink2: Ink?
+        for (option, w) in [("--farbe", farbwahl), ("--farbe2", farbwahl2)] {
+            guard let w else { continue }
+            guard let ink = inkAus(w) else {
+                meld("drummer: \(option) \(w): weder ein Farbcode RISOs noch eine eigene Ink (--eigene-ink)")
+                return 1
+            }
+            if option == "--farbe" { ink1 = ink } else { ink2 = ink }
+        }
         if let probeMB { return protokollProbe(mb: probeMB) }
         if let fehlerbericht { return fehlerberichtSichern(fehlerbericht) }
         if let protokollDatei {
@@ -223,13 +320,13 @@ nonisolated enum Kommandozeile {
             for f in b.profil.formate { print(f.ppd) }
             return 0
         }
-        if testseite {
-            return testseiteLaufen(wahl: wahl, formatName: formatName, druck: druck, trommel: trommel,
-                                   farbcode: farbcode, nurDatei: nurDatei, punkte: punkte, screens: screens,
-                                   zeitlimit: zeitlimit)
+        if let sonderblatt {
+            return sonderblattLaufen(sonderblatt, wahl: wahl, formatName: formatName, druck: druck, trommel: trommel,
+                                     ink: ink1, nurDatei: nurDatei, punkte: punkte, plan: planDatei,
+                                     screens: screens, zeitlimit: zeitlimit)
         }
         guard let pdf else {
-            meld("Aufruf: drummer \(erkennung) datei.pdf [Optionen wie riso-druck] | --testseite | --status")
+            meld("Aufruf: drummer \(erkennung) datei.pdf [Optionen wie riso-druck] | --testseite | --messblatt | --status")
             return 1
         }
         guard let doc = CGPDFDocument(URL(fileURLWithPath: pdf) as CFURL) else {
@@ -243,7 +340,37 @@ nonisolated enum Kommandozeile {
             meld("drummer: \(pdf) hat \(n) Seiten, nichts zu drucken")
             return 1
         }
-        let nurRechnen = nurDatei != nil || punkte != nil || grauDatei != nil || vorschauSeite != nil
+        let farbmodus = !auszug1.isEmpty || !auszug2.isEmpty
+        var auszuege: Auszugdokument?
+        var analyse: Farbanalyse?
+        if farbenZeigen || farbmodus || ueberdrucken {
+            do {
+                let d = try Auszugdokument(url: URL(fileURLWithPath: pdf))
+                analyse = try d.analysieren()
+                auszuege = d
+            } catch {
+                meld("drummer: \(error.localizedDescription)")
+                return 1
+            }
+            Protokoll.shared.schreib(.app, analyse!.protokollText)
+        }
+        if farbenZeigen, let analyse {
+            for f in analyse.farben {
+                var ink = "-"
+                if case .schmuck(let n) = f.farbe,
+                   let i = (Ink.standard + inkListe.eigene).first(where: { Farbzuordnung.passt(n, $0) }) {
+                    ink = i.name
+                }
+                print("farbe\t\(f.name)\t#\(String(format: "%06X", f.ersatz))\t\(ink)")
+            }
+            for (i, s) in analyse.jeSeite.enumerated() {
+                print((["seite", "\(i + 1)"] + analyse.farben.map(\.farbe).filter(s.contains).map(\.name)).joined(separator: "\t"))
+            }
+            print("umschalter\t\(analyse.umschalter ? "ja" : "nein")")
+            return 0
+        }
+        let nurRechnen = nurDatei != nil || punkte != nil || planDatei != nil || grauDatei != nil
+            || (vorschauSeite != nil && probeMitte == nil)
         var erkennung: Geraeteprofil.Erkennung?
         var risoDa = false
         if case .automatisch = wahl, !nurRechnen {
@@ -281,14 +408,15 @@ nonisolated enum Kommandozeile {
         }
         let farbe: Farbauftrag = {
             if profil.trommeln >= 2 && druck.zweifarbig {
-                return Farbauftrag(trommel: 0, ink: Ink.zumCode(farbcode ?? Ink.schwarz.code) ?? .schwarz,
-                                   zweifarbig: true, ink2: Ink.zumCode(farbcode2 ?? Ink.rot.code) ?? .rot)
+                return Farbauftrag(trommel: 0, ink: ink1 ?? .schwarz, zweifarbig: true, ink2: ink2 ?? .rot)
             }
             let t = profil.trommeln >= 2 ? (trommel ?? 1) : 0
-            let code = farbcode ?? (t == 2 ? Ink.rot.code : Ink.schwarz.code)
-            return Farbauftrag(trommel: t, ink: Ink.zumCode(code) ?? .schwarz)
+            return Farbauftrag(trommel: t, ink: ink1 ?? (t == 2 ? .rot : .schwarz))
         }()
-        if trommel != nil || farbcode != nil || profil.trommeln >= 2 { meld("  Trommel: \(farbe.protokollText)") }
+        if !inkListe.eigene.isEmpty {
+            Protokoll.shared.schreib(.app, "Eigene Inks: " + inkListe.eigene.map(\.protokollText).joined(separator: "; "))
+        }
+        if trommel != nil || ink1 != nil || profil.trommeln >= 2 { meld("  Trommel: \(farbe.protokollText)") }
 
         let format: Papierformat
         if let formatName {
@@ -323,16 +451,40 @@ nonisolated enum Kommandozeile {
         let jobname = umgebung["RISO_FILE"].flatMap { $0.isEmpty ? nil : $0 }
             ?? name ?? (pdf as NSString).lastPathComponent
         let host = umgebung["RISO_HOST"].flatMap { $0.isEmpty ? nil : $0 } ?? NSUserName()
-        let auftrag = Auftrag(dokument: doc, seiten: Array(erste...letzte), format: format,
+        var auftrag = Auftrag(dokument: doc, seiten: Array(erste...letzte), format: format,
                               layout: layout, raster: raster, druck: druck, geraet: geraet, rasterdatei: rasterdatei,
                               rasterdatei2: rasterdatei2,
                               farbe: farbe, jobname: jobname, host: host, langcode: riso_langcode())
+        auftrag.auszuege = auszuege
+        auftrag.analyse = analyse
+        if farbmodus, let analyse {
+            let plan = Auszugplan.stellen(seiten: auftrag.seiten, analyse: analyse, trommel1: Set(auszug1),
+                                          trommel2: farbe.zweifarbig ? Set(auszug2) : nil, ueberdrucken: ueberdrucken)
+            let weg = auftrag.seiten.filter { !plan.seiten.contains($0) }
+            if !weg.isEmpty {
+                meld("  ohne diese Farben, nicht gedruckt: Seite " + weg.map(String.init).joined(separator: ", "))
+            }
+            guard !plan.seiten.isEmpty else {
+                meld("drummer: keine Seite hat diese Farben")
+                return 1
+            }
+            auftrag = Auftrag(dokument: doc, seiten: plan.seiten, format: format,
+                              layout: layout, raster: raster, druck: druck, geraet: geraet, rasterdatei: rasterdatei,
+                              rasterdatei2: rasterdatei2,
+                              farbe: farbe, wahlen: plan.wahlen, auszuege: auszuege, analyse: analyse,
+                              jobname: jobname, host: host, langcode: riso_langcode())
+        } else if ueberdrucken {
+            auftrag.wahlen = auftrag.seiten.map { _ in Auszugwahl(farben: nil, ueberdrucken: true) }
+        }
+        let quelle = Seitenquelle(dokument: doc, auszuege: auszuege, analyse: analyse)
+        func auszugAn(_ k: Int) -> Auszugwahl? { auftrag.wahlen.flatMap { $0.indices.contains(k) ? $0[k] : nil } }
         let verz = screens ?? rasterVerzeichnis()
 
         if let grauDatei {
-            guard let p = doc.page(at: erste),
-                  let g = Raster.seite(p, format: format, layout: layout, aufloesung: profil.rechenaufloesung) else {
-                meld("drummer: Seite \(erste) lässt sich nicht rastern")
+            let nr = auftrag.seiten[0]
+            guard let g = try? quelle.grau(nr, wahl: auszugAn(0), format: format, layout: layout,
+                                           aufloesung: profil.rechenaufloesung) else {
+                meld("drummer: Seite \(nr) lässt sich nicht rastern")
                 return 1
             }
             var aus = "P5\n\(g.breite) \(g.hoehe)\n255\n".data(using: .ascii)!
@@ -345,9 +497,39 @@ nonisolated enum Kommandozeile {
             return 0
         }
 
+        if let probeMitte {
+            let nr = vorschauSeite ?? erste
+            guard let stelle = auftrag.seiten.firstIndex(of: nr), let p = doc.page(at: nr),
+                  let grau = try? quelle.grau(nr, wahl: auszugAn(stelle), format: format, layout: layout,
+                                              aufloesung: profil.rechenaufloesung) else {
+                meld("drummer: Seite \(nr) ist nicht im Auftrag oder lässt sich nicht rastern")
+                return 1
+            }
+            if !nurRechnen, let sperre = geraet.sperre {
+                meld("drummer: mit dem \(profil.name) wird nicht gedruckt\n\(sperre)")
+                return 5
+            }
+            var felder = Probeblatt.vorbelegt(aktuell: raster)
+            for (k, r) in probefelder.prefix(Probeblatt.anzahl - 1).enumerated() { felder[k + 1] = r }
+            let (blattfarbe, blattdruck) = Probeblatt.blattfarbe(farbe, druck: druck, position: stelle + 1)
+            let rahmen = Sonderblatt.Rahmen(
+                format: format, druck: blattdruck, farbe: blattfarbe, geraet: geraet,
+                fuss: Sonderblatt.fusszeile(datum: pruefzeit(), drucker: Sonderblatt.drucker(erkennung: erkennung, profil: profil)),
+                jobname: umgebung["RISO_FILE"].flatMap { $0.isEmpty ? nil : $0 } ?? Sonderblatt.Art.probeblatt.name,
+                host: host, langcode: riso_langcode(), screens: verz)
+            let auswahl = Probeblatt.Auswahl(felder: felder, mitte: probeMitte,
+                                             drehung: Raster.wirksam(p, format: format, layout: layout).layout.drehung,
+                                             position: stelle + 1, seitenfarbe: farbe)
+            return blattAusgeben(.probeblatt, rahmen, nurDatei: nurDatei, punkte: punkte, plan: planDatei, zeitlimit: zeitlimit) { pb, pl in
+                try Probeblatt.strom(rahmen, grau: grau, auswahl: auswahl, punkte: pb,
+                                     plan: pl.map { schreiben in { try schreiben(JSONEncoder().encode($0)) } }, protokoll: true)
+            }
+        }
+
         if let vs = vorschauSeite {
-            guard let punkte, auftrag.seiten.contains(vs), let p = doc.page(at: vs),
-                  let grau = Raster.seite(p, format: format, layout: layout, aufloesung: profil.rechenaufloesung)
+            guard let punkte, let k = auftrag.seiten.firstIndex(of: vs),
+                  let grau = try? quelle.grau(vs, wahl: auszugAn(k), format: format, layout: layout,
+                                              aufloesung: profil.rechenaufloesung)
             else {
                 meld("drummer: --vorschau-seite braucht --punkte und eine Seite im Auftrag")
                 return 1
@@ -410,10 +592,10 @@ nonisolated enum Kommandozeile {
         return senden(ergebnis.strom, zeitlimit: zeitlimit, geraet: geraet)
     }
 
-    static func testseiteLaufen(wahl: Geraetewahl, formatName: String?, druck: Druckwahl, trommel: Int?,
-                                farbcode: Int?, nurDatei: String?, punkte: String?, screens: String?,
-                                zeitlimit: Double) -> Int32 {
-        let nurRechnen = nurDatei != nil || punkte != nil
+    static func sonderblattLaufen(_ art: Sonderblatt.Art, wahl: Geraetewahl, formatName: String?, druck: Druckwahl,
+                                  trommel: Int?, ink: Ink?, nurDatei: String?, punkte: String?, plan: String?,
+                                  screens: String?, zeitlimit: Double) -> Int32 {
+        let nurRechnen = nurDatei != nil || punkte != nil || plan != nil
         var erkennung: Geraeteprofil.Erkennung?
         var risoDa = false
         if case .automatisch = wahl, !nurRechnen {
@@ -446,48 +628,60 @@ nonisolated enum Kommandozeile {
             format = f
         }
         let t = profil.trommeln >= 2 ? (trommel ?? 1) : 0
-        let code = farbcode ?? (t == 2 ? Ink.rot.code : Ink.schwarz.code)
-        let farbe = Farbauftrag(trommel: t, ink: Ink.zumCode(code) ?? .schwarz)
+        let farbe = Farbauftrag(trommel: t, ink: ink ?? (t == 2 ? .rot : .schwarz))
         if !nurRechnen, let sperre = geraet.sperre {
             meld("drummer: mit dem \(profil.name) wird nicht gedruckt\n\(sperre)")
             return 5
         }
         let umgebung = ProcessInfo.processInfo.environment
-        var datum = Date()
-        if let z = umgebung["RISO_TIME"], !z.isEmpty {
-            let f = DateFormatter()
-            f.locale = Locale(identifier: "en_US_POSIX")
-            f.dateFormat = "yyyy/MM/dd HH:mm"
-            datum = f.date(from: z) ?? datum
+        let drucker = Sonderblatt.drucker(erkennung: erkennung, profil: profil)
+        let rahmen = Sonderblatt.Rahmen(
+            format: format, druck: druck, farbe: farbe, geraet: geraet,
+            fuss: art == .messblatt
+                ? Messblatt.fusszeile(datum: pruefzeit(), drucker: drucker, farbe: farbe, dichte: druck.dichte)
+                : Sonderblatt.fusszeile(datum: pruefzeit(), drucker: drucker),
+            jobname: umgebung["RISO_FILE"].flatMap { $0.isEmpty ? nil : $0 } ?? art.name,
+            host: umgebung["RISO_HOST"].flatMap { $0.isEmpty ? nil : $0 } ?? NSUserName(),
+            langcode: riso_langcode(), screens: screens ?? rasterVerzeichnis())
+        return blattAusgeben(art, rahmen, nurDatei: nurDatei, punkte: punkte, plan: plan, zeitlimit: zeitlimit) { pb, pl in
+            guard art == .messblatt else { return try Testseite.strom(rahmen, punkte: pb, protokoll: true) }
+            for f in Messblatt.werte.map({ Messblatt.muster($0, rahmen.aufloesung) }) {
+                meld(String(format: "  %d µm: 1 Pixel je %d × %d, Linien %@ und Lücken %@ Pixel, Deckung %.2f / %.2f %%, Abweichung %+.3f Prozentpunkte = %+.2f µm",
+                            f.wert, f.fx, f.fy, f.linien.description, f.luecken.description,
+                            100 * f.fein(Double(f.wert)), 100 * f.grob(Double(f.wert)), f.abweichung.punkte, f.abweichung.um))
+            }
+            return try Messblatt.strom(rahmen, punkte: pb, plan: pl.map { schreiben in { try schreiben(JSONEncoder().encode($0)) } }, protokoll: true)
         }
-        let fuss = Testseite.fusszeile(datum: datum, drucker: Testseite.drucker(erkennung: erkennung, profil: profil))
-        let jobname = umgebung["RISO_FILE"].flatMap { $0.isEmpty ? nil : $0 } ?? String(localized: "Testseite")
-        let host = umgebung["RISO_HOST"].flatMap { $0.isEmpty ? nil : $0 } ?? NSUserName()
-        var pbm = Data()
-        let ergebnis: Auftrag.Ergebnis
+    }
+
+    private static func pruefzeit() -> Date {
+        guard let z = ProcessInfo.processInfo.environment["RISO_TIME"], !z.isEmpty else { return Date() }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy/MM/dd HH:mm"
+        return f.date(from: z) ?? Date()
+    }
+
+    private static func blattAusgeben(_ art: Sonderblatt.Art, _ r: Sonderblatt.Rahmen, nurDatei: String?, punkte: String?,
+                                      plan: String?, zeitlimit: Double,
+                                      rechnen: (((Punktbild) throws -> Void)?, ((Data) throws -> Void)?) throws -> Auftrag.Ergebnis) -> Int32 {
+        var pbm = Data(), planDaten = Data()
         let t0 = Date()
         do {
-            ergebnis = try Testseite.strom(format: format, druck: druck, farbe: farbe, geraet: geraet, fuss: fuss,
-                                           jobname: jobname, host: host, langcode: riso_langcode(),
-                                           screens: screens ?? rasterVerzeichnis(),
-                                           punkte: punkte == nil ? nil : { pbmAnhaengen($0, an: &pbm) },
-                                           protokoll: true)
-        } catch {
-            meld("drummer: \(error.localizedDescription)")
-            return 1
-        }
-        ergebnis.meldungen.forEach { meld("  " + $0) }
-        meld(String(format: "Testseite auf %@: „%@“, Deckung %.2f %%, Strom %d Byte, %.1f s", format.name, fuss,
-                    ergebnis.deckung.first ?? 0, ergebnis.strom.count, Date().timeIntervalSince(t0)))
-        do {
+            let ergebnis = try rechnen(punkte == nil ? nil : { pbmAnhaengen($0, an: &pbm) },
+                                       plan == nil ? nil : { planDaten = $0 })
+            ergebnis.meldungen.forEach { meld("  " + $0) }
+            meld(String(format: "%@ auf %@: „%@“, Deckung %.2f %%, Strom %d Byte, %.1f s", art.name, r.format.name, r.fuss,
+                        ergebnis.deckung.first ?? 0, ergebnis.strom.count, Date().timeIntervalSince(t0)))
             if let punkte { try pbm.write(to: URL(fileURLWithPath: punkte)) }
+            if let plan { try planDaten.write(to: URL(fileURLWithPath: plan)) }
             if let nurDatei { try ergebnis.strom.write(to: URL(fileURLWithPath: nurDatei)) }
+            if nurDatei != nil || punkte != nil || plan != nil { return 0 }
+            return senden(ergebnis.strom, zeitlimit: zeitlimit, geraet: r.geraet)
         } catch {
             meld("drummer: \(error.localizedDescription)")
             return 1
         }
-        if nurRechnen { return 0 }
-        return senden(ergebnis.strom, zeitlimit: zeitlimit, geraet: geraet)
     }
 
     static func pbmAnhaengen(_ pb: Punktbild, an d: inout Data) {
